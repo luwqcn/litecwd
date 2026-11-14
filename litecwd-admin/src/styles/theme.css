@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+
+  /* LiteCWD Admin design tokens */
+  --admin-font-sans: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --admin-font-mono: "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --admin-bg: #fafafa;
+  --admin-surface: #ffffff;
+  --admin-surface-secondary: #f5f5f5;
+  --admin-surface-tertiary: #ededed;
+  --admin-text: #171717;
+  --admin-text-secondary: #666666;
+  --admin-text-tertiary: #8f8f8f;
+  --admin-text-inverse: #ffffff;
+  --admin-border: #e5e5e5;
+  --admin-border-strong: #d4d4d4;
+  --admin-primary: #0070f3;
+  --admin-primary-hover: #0060df;
+  --admin-primary-active: #0053c7;
+  --admin-primary-soft: rgba(0, 112, 243, 0.1);
+  --admin-success: #15803d;
+  --admin-success-soft: rgba(21, 128, 61, 0.1);
+  --admin-warning: #b45309;
+  --admin-warning-soft: rgba(180, 83, 9, 0.1);
+  --admin-danger: #dc2626;
+  --admin-danger-soft: rgba(220, 38, 38, 0.1);
+  --admin-focus-ring: 0 0 0 3px rgba(0, 112, 243, 0.2);
+  --admin-overlay: rgba(0, 0, 0, 0.42);
+
+  --admin-space-1: 4px;
+  --admin-space-2: 8px;
+  --admin-space-3: 12px;
+  --admin-space-4: 16px;
+  --admin-space-5: 20px;
+  --admin-space-6: 24px;
+  --admin-space-8: 32px;
+  --admin-radius-sm: 6px;
+  --admin-radius-md: 8px;
+  --admin-control-height: 36px;
+  --admin-control-height-lg: 44px;
+
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --admin-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --admin-transition: 160ms ease;
+
+  /* Backward-compatible aliases used by existing views */
+  --bg-body: var(--admin-bg);
+  --bg-card: var(--admin-surface);
+  --bg-header: var(--admin-surface);
+  --bg-sider: var(--admin-bg);
+  --bg-input: var(--admin-surface);
+  --bg-hover: var(--admin-surface-secondary);
+  --bg-active: var(--admin-primary-soft);
+  --bg-select: var(--admin-surface-secondary);
+  --bg-primary: var(--admin-primary);
+  --bg-secondary: var(--admin-surface-secondary);
+
+  --primary-color: var(--admin-primary);
+  --text-primary: var(--admin-text);
+  --text-secondary: var(--admin-text-secondary);
+  --text-tertiary: var(--admin-text-tertiary);
+  --text-inverse: var(--admin-text-inverse);
+  --text-link: var(--admin-primary);
+
+  --border-color: var(--admin-border);
+  --border-input: var(--admin-border);
+  --border-header: var(--admin-border);
+  --border-hover: var(--admin-border-strong);
+
+  --color-success: var(--admin-success);
+  --color-warning: var(--admin-warning);
+  --color-danger: var(--admin-danger);
+
+  --chart-line: #0ea5e9;
+  --chart-area-start: rgba(56, 189, 248, 0.8);
+  --chart-area-end: rgba(56, 189, 248, 0.2);
+
+  --shadow-card: var(--admin-shadow-sm);
+  --shadow-login: var(--admin-shadow-md);
+
+  --litecwd-primary: var(--admin-primary);
+  --litecwd-primary-hover: var(--admin-primary-hover);
+  --litecwd-text: var(--admin-text);
+  --litecwd-text-secondary: var(--admin-text-secondary);
+  --litecwd-bg: var(--admin-surface);
+  --litecwd-bg-input: var(--admin-surface);
+  --litecwd-bg-secondary: var(--admin-surface-secondary);
+  --litecwd-bg-reply: var(--admin-surface-secondary);
+  --litecwd-bg-hover: var(--admin-surface-secondary);
+  --litecwd-bg-disabled: var(--admin-surface-secondary);
+  --litecwd-bg-avatar: var(--admin-surface-secondary);
+  --litecwd-border: var(--admin-border);
+  --litecwd-border-light: #ededed;
+  --litecwd-error: var(--admin-danger);
+  --litecwd-bg-error: #fef2f2;
+  --litecwd-border-error: #fca5a5;
+  --litecwd-radius: var(--admin-radius-sm);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --admin-bg: #000000;
+  --admin-surface: #0a0a0a;
+  --admin-surface-secondary: #111111;
+  --admin-surface-tertiary: #171717;
+  --admin-text: #ededed;
+  --admin-text-secondary: #a1a1aa;
+  --admin-text-tertiary: #737373;
+  --admin-text-inverse: #ffffff;
+  --admin-border: #262626;
+  --admin-border-strong: #404040;
+  --admin-primary: #3291ff;
+  --admin-primary-hover: #66b3ff;
+  --admin-primary-active: #99ccff;
+  --admin-primary-soft: rgba(50, 145, 255, 0.14);
+  --admin-success: #4ade80;
+  --admin-success-soft: rgba(74, 222, 128, 0.12);
+  --admin-warning: #fbbf24;
+  --admin-warning-soft: rgba(251, 191, 36, 0.12);
+  --admin-danger: #f87171;
+  --admin-danger-soft: rgba(248, 113, 113, 0.12);
+  --admin-focus-ring: 0 0 0 3px rgba(50, 145, 255, 0.28);
+  --admin-overlay: rgba(0, 0, 0, 0.68);
+
+  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --admin-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --litecwd-border-light: #1f1f1f;
+  --litecwd-bg-error: #2a0f10;
+  --litecwd-border-error: #7f1d1d;
+}

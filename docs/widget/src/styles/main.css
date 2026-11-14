@@ -1,0 +1,1292 @@
+/**
+ * 主样式文件
+ *
+ * 所有组件样式，在 Shadow DOM 中生效。
+ * 默认外观是一套「纸感」布局：表单无边框无底色、输入框透明底描边、
+ * label 视觉隐藏靠 placeholder 提示、按钮药丸形、头像圆形留白。
+ * 站点如需改动，在自己的 CSS 里重写 --litecwd-* 变量即可，不必再外挂一份样式文件。
+ *
+ * 字号约定：容器上设 font-size 基准，子项按需覆盖；
+ * 正文/按钮 1.1875rem，标题 1.125rem，小字 1.0625rem，元信息 1rem，输入框 1rem。
+ */
+
+@import './variables.css';
+
+/* ========== 全局重置 ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== 容器 ========== */
+.litecwd-comments-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Droid Sans Fallback', 'WenQuanYi Micro Hei', Helvetica, Arial, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  line-height: 1.5;
+  color: var(--litecwd-text);
+  background: transparent;
+  word-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 域名未授权提示 */
+.litecwd-domain-block {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--litecwd-text-secondary);
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+}
+
+/* ========== 留言数统计 ========== */
+.litecwd-count,
+.litecwd-comments-count {
+  font-size: var(--litecwd-font-size-title, 1.125rem);
+  font-weight: 600;
+  color: var(--litecwd-text);
+}
+
+.litecwd-comments-count {
+  margin: 0 0 1rem;
+}
+
+/* ========== Loading 组件 ========== */
+.litecwd-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: var(--litecwd-text-secondary);
+}
+
+.litecwd-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--litecwd-border);
+  border-top-color: var(--litecwd-primary);
+  border-radius: 50%;
+  animation: litecwd-spin 0.6s linear infinite;
+}
+
+@keyframes litecwd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.litecwd-loading-text {
+  font-size: var(--litecwd-font-size, 1.1875rem);
+}
+
+/* ========== CommentForm 组件 ========== */
+.litecwd-comment-form {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+.litecwd-form-title {
+  margin: 0 0 0.875rem;
+  font-size: var(--litecwd-font-size-title, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--litecwd-text);
+}
+
+.litecwd-preview-container {
+  margin-top: 1rem;
+  border-top: 1px solid var(--litecwd-border);
+  padding-top: 1rem;
+}
+
+.litecwd-preview-title {
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  font-weight: 600;
+  color: var(--litecwd-text-secondary);
+  margin-bottom: 8px;
+}
+
+.litecwd-preview-content {
+  padding: 0.75rem 0.875rem;
+  min-height: 80px;
+  background: transparent;
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+}
+
+.litecwd-btn-active {
+  background: var(--litecwd-bg-hover);
+  color: var(--litecwd-text);
+  border-color: var(--litecwd-border-active);
+}
+
+.litecwd-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.litecwd-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.litecwd-form-field {
+  position: relative;
+  display: block;
+}
+
+/* 视觉隐藏 label：保留无障碍名字，界面上只露 placeholder */
+.litecwd-form-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  color: var(--litecwd-text-secondary);
+  line-height: 1.4;
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+}
+
+.litecwd-form-field input,
+.litecwd-form-field textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--litecwd-font-size-input, 0.875rem);
+  line-height: 1.6;
+  color: var(--litecwd-text);
+  background: var(--litecwd-bg-input);
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+/* 单行输入框：固定高度，别让 line-height 把它撑得比按钮还高 */
+.litecwd-form-field input {
+  height: 2.25rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.litecwd-form-field input::placeholder,
+.litecwd-form-field textarea::placeholder {
+  color: var(--litecwd-text-secondary);
+  opacity: 1;
+}
+
+/* 聚焦后藏掉 placeholder，避免和光标重叠 */
+.litecwd-form-field input:focus::placeholder,
+.litecwd-form-field textarea:focus::placeholder {
+  color: transparent;
+}
+
+.litecwd-form-field input:focus,
+.litecwd-form-field textarea:focus {
+  outline: none;
+  border-color: var(--litecwd-primary);
+  box-shadow: none;
+}
+
+.litecwd-form-field input:disabled,
+.litecwd-form-field textarea:disabled {
+  background: var(--litecwd-bg-disabled);
+  cursor: not-allowed;
+}
+
+.litecwd-form-field input.litecwd-input-error,
+.litecwd-form-field textarea.litecwd-input-error {
+  border-color: var(--litecwd-error);
+}
+
+.litecwd-form-field textarea {
+  resize: vertical;
+  min-height: 6.875rem;
+  padding-top: 0.5625rem;
+  padding-bottom: 0.5625rem;
+}
+
+.litecwd-emotion-picker-container {
+  position: relative;
+  min-height: 28px;
+  margin-top: 0.25rem;
+}
+
+/* 空的时候不占位：表情组没配置时这里就是个空 div，
+   留 28px 会把文本框和按钮之间撑出一道空白 */
+.litecwd-emotion-picker-container:empty {
+  min-height: 0;
+  margin-top: 0;
+}
+
+.litecwd-reply-emotion-picker-container {
+  margin-top: 6px;
+}
+
+.litecwd-emotion-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.litecwd-emotion-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--litecwd-text-secondary);
+  cursor: pointer;
+}
+
+.litecwd-emotion-trigger:hover {
+  color: var(--litecwd-primary-ink);
+  background: transparent;
+}
+
+.litecwd-emotion-trigger-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.litecwd-emotion-popover {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: min(360px, calc(100vw - 48px));
+  max-height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+  background: var(--litecwd-bg);
+  box-shadow: 0 12px 28px rgba(61, 43, 31, 0.16);
+}
+
+.litecwd-emotion-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--litecwd-border);
+}
+
+.litecwd-emotion-tab {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--litecwd-radius);
+  background: transparent;
+  color: var(--litecwd-text-secondary);
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  cursor: pointer;
+}
+
+.litecwd-emotion-tab-active {
+  border-color: var(--litecwd-border);
+  background: var(--litecwd-bg-hover);
+  color: var(--litecwd-text);
+}
+
+.litecwd-emotion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 4px;
+  max-height: 238px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.litecwd-emotion-grid-emoticon {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  grid-template-columns: none;
+}
+
+.litecwd-emotion-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--litecwd-radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.litecwd-emotion-grid-emoticon .litecwd-emotion-item {
+  width: auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+}
+
+.litecwd-emotion-item:hover {
+  border-color: var(--litecwd-border);
+  background: var(--litecwd-bg-hover);
+}
+
+.litecwd-emotion-image {
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.litecwd-emotion-text {
+  max-width: none;
+  overflow: visible;
+  color: var(--litecwd-text);
+  font-size: 18px;
+  line-height: 1;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .litecwd-emotion-popover {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: min(70vh, 420px);
+    border-radius: 8px;
+    z-index: 2147483647;
+  }
+
+  .litecwd-emotion-grid {
+    max-height: calc(min(70vh, 420px) - 48px);
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  }
+}
+
+.litecwd-error-text {
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  color: var(--litecwd-error);
+  margin-top: 0.25rem;
+}
+
+.litecwd-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 0.5rem;
+  gap: 0.625rem;
+}
+
+/* ========== 按钮 ========== */
+/* 尺寸按老大给的截图还原：字号 15px、左右内边距 12.5px、圆角 4px。
+   高度定死 2.25rem，与单行输入框等高，一行排开才齐。 */
+.litecwd-btn {
+  padding: 0 0.7812rem;
+  height: 2.25rem;
+  font-size: var(--litecwd-font-size-btn, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  font-family: inherit;
+}
+
+.litecwd-btn-primary {
+  color: var(--litecwd-primary-text, #fffdfb);
+  background: var(--litecwd-primary);
+  border-color: var(--litecwd-primary);
+}
+
+.litecwd-btn-primary:hover:not(:disabled) {
+  background: var(--litecwd-primary-hover);
+  border-color: var(--litecwd-primary-hover);
+}
+
+.litecwd-btn-primary:active:not(:disabled) {
+  background: var(--litecwd-primary-active);
+  border-color: var(--litecwd-primary-active);
+}
+
+/* 禁用时底色仍是实心主色，只让文字淡一档 —— 整块降 opacity 会把
+   底色一起洗白，看着像按钮"掉了色"；退成灰底又像坏了。 */
+.litecwd-btn:disabled {
+  cursor: not-allowed;
+}
+
+.litecwd-btn.litecwd-btn-primary:disabled {
+  /* 85% 而不是 80%：深色下主色本来就压深了，再淡两成文字会糊在底色里 */
+  color: color-mix(in srgb, var(--litecwd-primary-text, #fffdfb) 85%, var(--litecwd-primary));
+  background: var(--litecwd-primary);
+  border-color: var(--litecwd-primary);
+  opacity: 1;
+}
+
+.litecwd-btn-secondary {
+  color: var(--litecwd-text-secondary);
+  background: transparent;
+  border: 1px solid var(--litecwd-border);
+}
+
+.litecwd-btn-secondary:hover:not(:disabled) {
+  color: var(--litecwd-text);
+  border-color: var(--litecwd-text-secondary);
+}
+
+/* ========== ReplyEditor 组件 ========== */
+.litecwd-reply-editor {
+  margin-top: 0.75rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.litecwd-reply-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.litecwd-reply-to {
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  font-weight: 500;
+  color: var(--litecwd-text-secondary);
+}
+
+.litecwd-btn-close {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  color: var(--litecwd-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.litecwd-btn-close:hover {
+  color: var(--litecwd-text);
+}
+
+.litecwd-reply-textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: var(--litecwd-font-size-input, 1rem);
+  line-height: 1.7;
+  color: var(--litecwd-text);
+  background: var(--litecwd-bg-input);
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 0.5rem;
+}
+
+.litecwd-reply-textarea::placeholder {
+  color: var(--litecwd-text-secondary);
+  opacity: 1;
+}
+
+.litecwd-reply-textarea:focus::placeholder {
+  color: transparent;
+}
+
+.litecwd-reply-textarea:focus {
+  outline: none;
+  border-color: var(--litecwd-primary);
+}
+
+.litecwd-reply-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.litecwd-btn-small {
+  padding: 0 0.8125rem;
+  height: 1.875rem;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+}
+
+/* ========== CommentItem 组件 ========== */
+.litecwd-comment-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--litecwd-border);
+}
+
+.litecwd-comment-item:last-child {
+  border-bottom: none;
+}
+
+.litecwd-comment-reply {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.litecwd-comment-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--litecwd-bg-avatar);
+}
+
+.litecwd-comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.litecwd-comment-reply .litecwd-comment-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.litecwd-comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.litecwd-comment-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.litecwd-author-name {
+  font-size: var(--litecwd-font-size-title, 1.125rem);
+  font-weight: 600;
+  color: var(--litecwd-text);
+}
+
+.litecwd-author-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.litecwd-author-name a:hover {
+  color: var(--litecwd-primary-ink);
+}
+
+.litecwd-comment-author {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.litecwd-admin-badge {
+  background: #db850d;
+  color: #fff;
+  border-radius: 3px;
+  padding: 0.0625rem 0.3125rem;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  margin: 0 0.25rem;
+}
+
+.litecwd-pin-badge {
+  background: #fff8c5;
+  color: #9a6700;
+  border-radius: 3px;
+  padding: 0 0.375rem;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  margin: 0 0.25rem;
+  border: 1px solid #9a6700;
+}
+
+.litecwd-reply-to-separator {
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: var(--litecwd-text-secondary);
+  margin: 0 0.25rem;
+}
+
+.litecwd-reply-to-author {
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  font-style: italic;
+  color: var(--litecwd-text-secondary);
+}
+
+.litecwd-comment-time {
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  color: var(--litecwd-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========== 留言正文 ========== */
+.litecwd-comment-content {
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  line-height: 1.6;
+  color: var(--litecwd-text);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  margin-top: 0.625rem;
+}
+
+.litecwd-comment-content p,
+.litecwd-comment-content li,
+.litecwd-comment-content blockquote {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.litecwd-comment-content p {
+  margin: 0 0 0.5rem;
+}
+
+.litecwd-comment-content p:last-child {
+  margin-bottom: 0;
+}
+
+.litecwd-comment-content a {
+  color: var(--litecwd-primary-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.litecwd-comment-content a:hover {
+  text-decoration: underline;
+}
+
+.litecwd-comment-content h1,
+.litecwd-comment-content h2,
+.litecwd-comment-content h3,
+.litecwd-comment-content h4,
+.litecwd-comment-content h5,
+.litecwd-comment-content h6 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.litecwd-comment-content h1 {
+  font-size: 1.5em;
+}
+
+.litecwd-comment-content h2 {
+  font-size: 1.3em;
+}
+
+.litecwd-comment-content h3 {
+  font-size: 1.1em;
+}
+
+.litecwd-comment-content ul,
+.litecwd-comment-content ol {
+  padding-left: 1.7em;
+  margin: 0 0 0.5rem;
+}
+
+.litecwd-comment-content li + li {
+  margin-top: 0.25rem;
+}
+
+.litecwd-comment-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9em;
+  background: var(--litecwd-bg-secondary);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+}
+
+.litecwd-comment-content pre {
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  background: var(--litecwd-bg-secondary);
+  border-radius: var(--litecwd-radius);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.litecwd-comment-content pre code {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  display: block;
+}
+
+.litecwd-comment-content blockquote {
+  margin: 0.5rem 0;
+  padding: 0 0.75rem;
+  border-left: 3px solid var(--litecwd-border-active);
+  color: var(--litecwd-text-secondary);
+}
+
+.litecwd-comment-content hr {
+  border: 0;
+  border-top: 1px solid var(--litecwd-border);
+  margin: 1rem 0;
+}
+
+.litecwd-comment-content table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 1.125rem;
+  margin: 0.75rem 0;
+}
+
+.litecwd-comment-content th,
+.litecwd-comment-content td {
+  border: 1px solid var(--litecwd-border);
+  padding: 0.375rem 0.75rem;
+  text-align: left;
+}
+
+.litecwd-comment-content th {
+  background: var(--litecwd-bg-secondary);
+}
+
+.litecwd-comment-content img,
+.litecwd-comment-content video,
+.litecwd-comment-content iframe {
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+  border-radius: var(--litecwd-radius);
+}
+
+/* ========== 留言操作区 ========== */
+.litecwd-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.litecwd-comment-like {
+  display: flex;
+  align-items: center;
+}
+
+.litecwd-comment-like-button {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--litecwd-text-secondary);
+  cursor: pointer;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  font-family: inherit;
+  transition: color 0.2s, transform 0.15s;
+}
+
+.litecwd-comment-like-button:hover {
+  color: var(--litecwd-primary-ink);
+}
+
+.litecwd-comment-like-button-liked {
+  color: var(--litecwd-primary-ink);
+}
+
+.litecwd-comment-like-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.litecwd-comment-like-icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.litecwd-comment-like-count {
+  white-space: nowrap;
+  padding-left: 5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.litecwd-action-btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  color: var(--litecwd-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+  font-family: inherit;
+}
+
+.litecwd-action-btn:hover {
+  color: var(--litecwd-primary-ink);
+}
+
+.litecwd-replies,
+.litecwd-reply-form,
+.litecwd-reply-box {
+  background: transparent;
+}
+
+.litecwd-replies {
+  margin-top: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--litecwd-border);
+}
+
+/* ========== CommentList 组件 ========== */
+.litecwd-comment-list {
+  min-height: 100px;
+}
+
+.litecwd {
+  display: flex;
+  flex-direction: column;
+}
+
+.litecwd-error {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--litecwd-error);
+  background: var(--litecwd-bg-error);
+  border: 1px solid var(--litecwd-border-error);
+  border-radius: var(--litecwd-radius);
+}
+
+.litecwd-error-retry {
+  margin-left: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  color: #fff;
+  background: var(--litecwd-primary);
+  border: none;
+  border-radius: 1.25rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.litecwd-error-retry:hover {
+  background: var(--litecwd-primary-hover);
+}
+
+.litecwd-empty {
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+}
+
+.litecwd-empty-icon {
+  font-size: 48px;
+  margin-bottom: 0.75rem;
+}
+
+.litecwd-empty-text {
+  margin: 0;
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: var(--litecwd-text-secondary);
+}
+
+/* ========== Pagination 组件 ========== */
+.litecwd-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+}
+
+.litecwd-page-btn,
+.litecwd-page-num {
+  min-width: 32px;
+  padding: 0.375rem 0.625rem;
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  color: var(--litecwd-text);
+  background: transparent;
+  border: 1px solid var(--litecwd-border);
+  border-radius: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.litecwd-page-btn:hover:not(:disabled),
+.litecwd-page-num:hover {
+  background: var(--litecwd-bg-hover);
+}
+
+.litecwd-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.litecwd-page-numbers {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.litecwd-page-num-active {
+  color: #fff;
+  background: var(--litecwd-primary);
+  border-color: var(--litecwd-primary);
+}
+
+.litecwd-comments-container[data-theme='dark'] .litecwd-page-num-active {
+  color: var(--litecwd-bg);
+}
+
+/* ========== 行内提示条 ========== */
+.litecwd-error-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: var(--litecwd-error);
+  background: var(--litecwd-bg-error);
+  border: 1px solid var(--litecwd-border-error);
+  border-radius: var(--litecwd-radius);
+}
+
+.litecwd-error-inline.litecwd-error-small {
+  padding: 0.375rem 0.75rem;
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  margin: 0.25rem 0 0;
+}
+
+.litecwd-error-close {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.litecwd-error-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.litecwd-success-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: #477a56;
+  background: #eaf3ec;
+  border: 1px solid #b7d3bf;
+  border-radius: var(--litecwd-radius);
+}
+
+.litecwd-comments-container[data-theme='dark'] .litecwd-success-inline {
+  color: #7cc47f;
+  background: #1e2a21;
+  border-color: #33523a;
+}
+
+/* ========== 其他 ========== */
+.litecwd-load-more {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin: 1rem 0;
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: var(--litecwd-primary-ink);
+  background: transparent;
+  border: 1px solid var(--litecwd-border);
+  border-radius: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.litecwd-load-more:hover {
+  background: var(--litecwd-bg-hover);
+}
+
+/* 过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ========== Modal ========== */
+.litecwd-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(2px);
+}
+
+.litecwd-modal {
+  background: var(--litecwd-bg);
+  border-radius: var(--litecwd-radius);
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 24px rgba(61, 43, 31, 0.2);
+  border: 1px solid var(--litecwd-border);
+  overflow: hidden;
+  animation: litecwd-modal-in 0.2s ease-out;
+}
+
+@keyframes litecwd-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.litecwd-modal-title {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--litecwd-border);
+  font-size: var(--litecwd-font-size-sm, 1.0625rem);
+  font-weight: 600;
+  color: var(--litecwd-text);
+}
+
+.litecwd-modal-body {
+  padding: 1.25rem;
+}
+
+.litecwd-modal-desc {
+  margin: 0 0 1rem;
+  font-size: var(--litecwd-font-size, 1.1875rem);
+  color: var(--litecwd-text-secondary);
+}
+
+.litecwd-form-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: var(--litecwd-font-size-input, 1rem);
+  line-height: 1.7;
+  color: var(--litecwd-text);
+  background: var(--litecwd-bg-input);
+  border: 1px solid var(--litecwd-border);
+  border-radius: var(--litecwd-radius);
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.litecwd-form-input::placeholder {
+  color: var(--litecwd-text-secondary);
+  opacity: 1;
+}
+
+.litecwd-form-input:focus {
+  outline: none;
+  border-color: var(--litecwd-primary);
+}
+
+.litecwd-modal-actions {
+  padding: 1rem 1.25rem;
+  background: var(--litecwd-bg-secondary);
+  border-top: 1px solid var(--litecwd-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* ========== Admin Controls ========== */
+.litecwd-form-field-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.litecwd-admin-controls {
+  position: absolute;
+  top: -0.2rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--litecwd-font-size-xs, 1rem);
+}
+
+.litecwd-admin-verified {
+  color: #477a56;
+  font-weight: 500;
+}
+
+.litecwd-btn-text {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--litecwd-text-secondary);
+  font-size: var(--litecwd-font-size-xs, 1rem);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.litecwd-btn-text:hover {
+  color: var(--litecwd-primary-ink);
+}
+
+.litecwd-admin-badge.litecwd-admin-badge-icon {
+  background: transparent;
+  padding: 0;
+  color: #db850d;
+}
+
+/* 兼容其他框架导入的样式 */
+.litecwd-comment-content .tk-owo-emotion {
+  display: inline-block;
+  vertical-align: bottom;
+  max-width: 40px;
+}
+
+/* ========== Image Preview Modal ========== */
+.litecwd-image-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647;
+  animation: litecwd-fade-in 0.2s ease-out;
+  cursor: zoom-out;
+}
+
+.litecwd-image-preview-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.litecwd-image-preview-img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  cursor: default;
+  animation: litecwd-zoom-in 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.litecwd-image-preview-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.litecwd-image-preview-close:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes litecwd-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes litecwd-zoom-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ========== 窄屏 ========== */
+@media screen and (max-width: 600px) {
+  .litecwd-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .litecwd-comments-container,
+  .litecwd-comment-content,
+  .litecwd-comment-content p,
+  .litecwd-comment-content li {
+    font-size: 1.125rem;
+  }
+
+  /* 按钮字号已在 .litecwd-btn 上定死，窄屏不再跟着正文放大 */
+}
+
+@media (max-width: 768px) {
+  .litecwd-image-preview-close {
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}

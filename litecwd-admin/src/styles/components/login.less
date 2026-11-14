@@ -1,0 +1,234 @@
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.9fr);
+  min-height: 100dvh;
+  padding: 20px;
+  gap: 20px;
+  background-color: var(--bg-body);
+}
+
+.login-container {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--admin-radius-md);
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.login-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.login-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  background: url(https://cwd.js.org/icon.png) no-repeat center / cover;
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow-sm);
+}
+
+.login-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.login-subtitle {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--admin-radius-sm);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color var(--admin-transition),
+    box-shadow var(--admin-transition),
+    background-color var(--admin-transition);
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.form-input:hover {
+  border-color: var(--border-hover);
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: var(--admin-focus-ring);
+}
+
+.form-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-wrapper .form-input {
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--admin-radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--admin-transition),
+    background-color var(--admin-transition);
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.form-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-button {
+  display: inline-flex;
+  width: 100%;
+  min-height: var(--admin-control-height-lg);
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 0 16px;
+  color: var(--text-inverse);
+  background-color: var(--admin-text);
+  border: 1px solid var(--admin-text);
+  border-radius: var(--admin-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    opacity var(--admin-transition),
+    background-color var(--admin-transition),
+    transform var(--admin-transition);
+}
+
+.form-button:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.form-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.form-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.login-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.login-link a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.login-bg {
+  min-width: 0;
+  background: url(../images/bg.webp) no-repeat center / cover;
+  border: 1px solid var(--border-color);
+  border-radius: var(--admin-radius-md);
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .login-card {
+    max-width: 440px;
+  }
+
+  .login-bg {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 0;
+  }
+
+  .login-card {
+    min-height: 100dvh;
+    max-width: none;
+    padding: 32px 20px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

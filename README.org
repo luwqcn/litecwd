@@ -1,0 +1,20 @@
+#+TITLE: README
+#+DATE: 2026-11-14
+#+LANGUAGE: zh-CN
+#+SUBTITLE: CWD（Cloudflare Workers Discuss）的简化版
+#+FILETAGS: :litecwd:cloudflare:
+
+* LiteCWD
+
+CWD(Cloudflare Workers Discuss) 的简化版。
+
+[[https://github.com/anghunk/cwd/][CWD]] 是基于 Cloudflare Workers 与全球边缘网络的免服务器、极速安全、即插即用留言系统。
+数据存储在 Cloudflare D1 数据库中，通过 Worker 与数据库交互。
+
+CWD 的使用文档见 [[https://cwd.js.org][cwd.js.org]]。
+
+这个 Lite 版主要用于自用，用 AI 工具去掉了 =人机验证= 、 =文章点赞= ，修改了默认样式，优化了加载速度。
+
+* LICENSE
+
+协议：[[./LICENSE][Apache-2.0]]
