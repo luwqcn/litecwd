@@ -201,7 +201,8 @@
       "delete": "Supprimer",
       "blockIp": "Bloquer IP",
       "blockEmail": "Bloquer E-mail",
-      "pin": "Épingler"
+      "pin": "Épingler",
+      "unpin": "Désépingler"
     },
     "pagination": {
       "prev": "Préc",

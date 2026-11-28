@@ -199,7 +199,8 @@
       "delete": "Delete",
       "blockIp": "Block IP",
       "blockEmail": "Block Email",
-      "pin": "Pin"
+      "pin": "Pin",
+      "unpin": "Unpin"
     },
     "pagination": {
       "prev": "Prev",

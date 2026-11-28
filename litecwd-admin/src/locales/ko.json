@@ -201,7 +201,8 @@
       "delete": "삭제",
       "blockIp": "IP 차단",
       "blockEmail": "이메일 차단",
-      "pin": "고정"
+      "pin": "고정",
+      "unpin": "고정 해제"
     },
     "pagination": {
       "prev": "이전",

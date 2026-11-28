@@ -201,7 +201,8 @@
       "delete": "削除",
       "blockIp": "IPブロック",
       "blockEmail": "メールブロック",
-      "pin": "固定"
+      "pin": "固定",
+      "unpin": "固定解除"
     },
     "pagination": {
       "prev": "前へ",

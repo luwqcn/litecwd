@@ -199,7 +199,8 @@
       "delete": "删除",
       "blockIp": "屏蔽该 IP",
       "blockEmail": "屏蔽该邮箱",
-      "pin": "置顶"
+      "pin": "置顶",
+      "unpin": "取消置顶"
     },
     "pagination": {
       "prev": "上一页",

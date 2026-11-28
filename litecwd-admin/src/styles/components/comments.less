@@ -366,6 +366,20 @@
   cursor: not-allowed;
 }
 
+.table-action-pin {
+  color: var(--color-warning);
+  border-color: color-mix(in srgb, var(--color-warning) 30%, var(--border-color));
+}
+
+.table-action-pin:hover:not(:disabled) {
+  background-color: var(--admin-warning-soft);
+  border-color: var(--color-warning);
+}
+
+.table-action-pinned {
+  background-color: var(--admin-warning-soft);
+}
+
 .table-action-danger {
   color: var(--color-danger);
   border-color: color-mix(in srgb, var(--color-danger) 30%, var(--border-color));

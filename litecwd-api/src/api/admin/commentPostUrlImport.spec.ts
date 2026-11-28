@@ -66,3 +66,26 @@ describe('comment post_url imports', () => {
 		expect(findCommentInsert(statements)?.args[3]).toBeNull();
 	});
 });
+
+describe('comment priority imports', () => {
+	it.each([
+		['comment import', importComments, [{ ...comment, priority: 8 }]],
+		['backup import', importBackup, { comments: [{ ...comment, priority: 8 }] }],
+	])('preserves priority through %s', async (_name, handler, body) => {
+		const { context, statements } = createMockContext(body);
+
+		await handler(context);
+
+		const insert = findCommentInsert(statements);
+		expect(insert?.sql).toContain('priority');
+		expect(insert?.args[insert.args.length - 1]).toBe(8);
+	});
+
+	it('defaults to unpinned for old backups without priority', async () => {
+		const { context, statements } = createMockContext({ comments: [comment] });
+
+		await importBackup(context);
+
+		expect(findCommentInsert(statements)?.args.at(-1)).toBe(1);
+	});
+});

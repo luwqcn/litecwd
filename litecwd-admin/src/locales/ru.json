@@ -201,7 +201,8 @@
       "delete": "Удалить",
       "blockIp": "Блок IP",
       "blockEmail": "Блок Email",
-      "pin": "Закрепить"
+      "pin": "Закрепить",
+      "unpin": "Открепить"
     },
     "pagination": {
       "prev": "Пред",

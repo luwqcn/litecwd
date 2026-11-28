@@ -39,3 +39,21 @@ describe('ensureSchema Comment.post_url migration', () => {
 		expect(executedSql).not.toContain('ALTER TABLE Comment ADD COLUMN post_url TEXT');
 	});
 });
+
+describe('ensureSchema Comment.priority migration', () => {
+	it('adds priority to an existing Comment table when it is missing', async () => {
+		const { env, executedSql } = createMockEnv([{ name: 'id' }, { name: 'post_url' }]);
+
+		await ensureSchema(env);
+
+		expect(executedSql).toContain('ALTER TABLE Comment ADD COLUMN priority INTEGER NOT NULL DEFAULT 1');
+	});
+
+	it('does not alter Comment when priority already exists', async () => {
+		const { env, executedSql } = createMockEnv([{ name: 'id' }, { name: 'post_url' }, { name: 'priority' }]);
+
+		await ensureSchema(env);
+
+		expect(executedSql).not.toContain('ALTER TABLE Comment ADD COLUMN priority INTEGER NOT NULL DEFAULT 1');
+	});
+});

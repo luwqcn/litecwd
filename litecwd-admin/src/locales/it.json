@@ -201,7 +201,8 @@
       "delete": "Elimina",
       "blockIp": "Blocca IP",
       "blockEmail": "Blocca Email",
-      "pin": "Fissa"
+      "pin": "Fissa",
+      "unpin": "Rimuovi pin"
     },
     "pagination": {
       "prev": "Prec",

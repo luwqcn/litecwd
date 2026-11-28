@@ -162,6 +162,10 @@ export function updateCommentStatus(id: number, status: string): Promise<{ messa
 	return put<{ message: string }>(`/admin/comments/status?id=${id}&status=${encodeURIComponent(status)}`);
 }
 
+export function updateCommentPin(id: number, pinned: boolean): Promise<{ message: string; priority: number }> {
+	return put<{ message: string; priority: number }>('/admin/comments/pin', { id, pinned });
+}
+
 export function updateComment(data: {
 	id: number;
 	name: string;

@@ -95,6 +95,24 @@ function run() {
             console.error('[Auto-Migrate] Failed site_id migration:', e.message);
         }
 
+        try {
+            const checkCmd = `npx wrangler d1 execute ${dbName} --command "SELECT count(*) as count FROM pragma_table_info('Comment') WHERE name='priority'" --remote --json`;
+            const output = execSync(checkCmd, { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] });
+
+            const result = JSON.parse(output);
+            const count = result[0]?.results?.[0]?.count;
+
+            if (count === 0) {
+                const sql = `ALTER TABLE Comment ADD COLUMN priority INTEGER NOT NULL DEFAULT 1;`;
+                const migrateCmd = `npx wrangler d1 execute ${dbName} --command "${sql}" --remote --yes`;
+
+                execSync(migrateCmd, { stdio: 'inherit' });
+                console.log('[Auto-Migrate] Migration applied for Comment.priority.');
+            }
+        } catch (e) {
+            console.error('[Auto-Migrate] Failed priority migration:', e.message);
+        }
+
     } catch (error) {
         console.error('[Auto-Migrate] Failed:', error.message);
         process.exit(1);

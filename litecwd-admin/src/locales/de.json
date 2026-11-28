@@ -201,7 +201,8 @@
       "delete": "Löschen",
       "blockIp": "IP blockieren",
       "blockEmail": "E-Mail blockieren",
-      "pin": "Anpinnen"
+      "pin": "Anpinnen",
+      "unpin": "Pin entfernen"
     },
     "pagination": {
       "prev": "Zurück",

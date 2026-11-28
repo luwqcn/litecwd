@@ -201,7 +201,8 @@
       "delete": "Hapus",
       "blockIp": "Blokir IP",
       "blockEmail": "Blokir Email",
-      "pin": "Sematkan"
+      "pin": "Sematkan",
+      "unpin": "Batalkan sematkan"
     },
     "pagination": {
       "prev": "Sebelumnya",

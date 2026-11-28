@@ -130,6 +130,13 @@
                 <option value="pending">{{ t("comments.actions.pending") }}</option>
                 <option value="rejected">{{ t("comments.actions.reject") }}</option>
               </select>
+              <button
+                class="table-action table-action-pin"
+                :class="{ 'table-action-pinned': isPinned(item) }"
+                @click="togglePin(item)"
+              >
+                {{ isPinned(item) ? t("comments.actions.unpin") : t("comments.actions.pin") }}
+              </button>
               <button class="table-action" @click="openEdit(item)">
                 {{ t("comments.actions.edit") }}
               </button>
@@ -243,6 +250,7 @@ import {
   fetchComments,
   deleteComment,
   updateCommentStatus,
+  updateCommentPin,
   updateComment,
   blockIp,
   blockEmail,
@@ -397,6 +405,20 @@ function handleStatusChange(item: CommentItem, event: Event) {
     return;
   }
   changeStatus(item, status);
+}
+
+function isPinned(item: CommentItem): boolean {
+  return typeof item.priority === "number" && Number.isFinite(item.priority) && item.priority > 1;
+}
+
+async function togglePin(item: CommentItem) {
+  const pinned = !isPinned(item);
+  try {
+    const res = await updateCommentPin(item.id, pinned);
+    item.priority = res.priority;
+  } catch (e: any) {
+    error.value = e.message || "操作失败";
+  }
 }
 
 async function removeComment(item: CommentItem) {

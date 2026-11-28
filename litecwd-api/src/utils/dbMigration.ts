@@ -121,11 +121,18 @@ export async function ensureSchema(env: Bindings) {
 		const commentInfo = await env.LITECWD_DB.prepare('PRAGMA table_info(Comment)').all();
 		const commentColumns = (commentInfo.results || []) as any[];
 		const hasCommentPostUrl = commentColumns.some((col) => col.name === 'post_url');
+		const hasCommentPriority = commentColumns.some((col) => col.name === 'priority');
 
 		if (!hasCommentPostUrl && commentColumns.length > 0) {
 			console.log('Migrating Comment table...');
 			await env.LITECWD_DB.prepare('ALTER TABLE Comment ADD COLUMN post_url TEXT').run();
 			console.log('Migrated Comment table successfully.');
+		}
+
+		if (!hasCommentPriority && commentColumns.length > 0) {
+			console.log('Migrating Comment table: adding priority...');
+			await env.LITECWD_DB.prepare('ALTER TABLE Comment ADD COLUMN priority INTEGER NOT NULL DEFAULT 1').run();
+			console.log('Migrated Comment table: priority added.');
 		}
 
 		// 5. Create Indexes
