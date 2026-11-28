@@ -1,4 +1,0 @@
-# SPA 回退：vue-router 用 History 模式，直接访问 /login、/comments 等子路径
-# 或刷新页面时要回到 index.html，否则 CF Pages 会直接 404。
-# 静态资源（/assets/*）命中真实文件，不会被这条规则影响。
-/*  /index.html  200
