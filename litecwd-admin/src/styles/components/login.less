@@ -1,14 +1,15 @@
 .login-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.9fr);
+  display: flex;
   min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
-  gap: 20px;
-  background-color: var(--bg-body);
+  background-color: #f7f4ed;
 }
 
 .login-container {
   display: flex;
+  width: 100%;
   min-width: 0;
   align-items: center;
   justify-content: center;
@@ -18,8 +19,8 @@
   width: 100%;
   max-width: 420px;
   padding: 32px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background-color: #fffdf8;
+  border: 1px solid #e8e1d5;
   border-radius: var(--admin-radius-md);
   box-shadow: var(--admin-shadow-sm);
 }
@@ -34,7 +35,7 @@
   width: 56px;
   height: 56px;
   margin: 0 auto 14px;
-  background: url(https://cwd.js.org/icon.png) no-repeat center / cover;
+  background: url(../../assets/litecwd-symbol.png) no-repeat center / cover;
   border-radius: 12px;
   box-shadow: var(--admin-shadow-sm);
 }
@@ -194,28 +195,6 @@
 .login-link a:hover {
   color: var(--text-primary);
   text-decoration: underline;
-}
-
-.login-bg {
-  min-width: 0;
-  background: url(../images/bg.webp) no-repeat center / cover;
-  border: 1px solid var(--border-color);
-  border-radius: var(--admin-radius-md);
-}
-
-@media (max-width: 900px) {
-  .login-page {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
-  }
-
-  .login-card {
-    max-width: 440px;
-  }
-
-  .login-bg {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {

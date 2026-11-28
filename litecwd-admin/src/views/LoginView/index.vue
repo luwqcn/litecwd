@@ -57,7 +57,6 @@
         </form>
       </div>
     </div>
-    <div class="login-bg"></div>
   </div>
 </template>
 

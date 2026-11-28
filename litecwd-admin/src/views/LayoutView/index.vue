@@ -23,7 +23,7 @@
           <a class="layout-button" href="https://cwd.js.org" target="_blank">
             {{ t("layout.docs") }}
           </a>
-          <a class="layout-button" href="https://github.com/anghunk/cwd" target="_blank">
+          <a class="layout-button" href="https://github.com/luwqcn/litecwd" target="_blank">
             Github
           </a>
           <button
@@ -398,7 +398,7 @@ function openDocs() {
 }
 
 function openGithub() {
-  window.open("https://github.com/anghunk/cwd", "_blank");
+  window.open("https://github.com/luwqcn/litecwd", "_blank");
   closeActions();
 }
 
