@@ -12,6 +12,11 @@
 	],
 	"workers_dev": true,
 	"preview_urls": true,	
+	"triggers": {
+		"crons": [
+			"0 * * * *"
+		]
+	},
 	"send_email": [
 		{
 			"name": "SEND_EMAIL"

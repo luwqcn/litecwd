@@ -1,12 +1,8 @@
 <template>
-  <div
-    v-if="visible"
-    class="modal-overlay s3-backup-overlay"
-    @click.self="handleClose"
-  >
+  <div v-if="visible" class="modal-overlay s3-backup-overlay" @click.self="handleClose">
     <div class="modal s3-backup-modal">
       <div class="modal-header">
-        <h3 class="modal-title">{{ t("data.sections.s3.backupListTitle") }}</h3>
+        <h3 class="modal-title">{{ t('data.sections.s3.backupListTitle') }}</h3>
         <button
           type="button"
           class="modal-close"
@@ -19,10 +15,10 @@
       <div class="modal-content">
         <div v-if="loading" class="loading">
           <div class="loading-spinner"></div>
-          <div class="loading-text">{{ t("data.sections.s3.loadingBackups") }}</div>
+          <div class="loading-text">{{ t('data.sections.s3.loadingBackups') }}</div>
         </div>
         <div v-else-if="backups.length === 0" class="empty-backup-list">
-          {{ t("data.sections.s3.emptyBackupList") }}
+          {{ t('data.sections.s3.emptyBackupList') }}
         </div>
         <div v-else class="backup-list">
           <div v-for="item in backups" :key="item.key" class="backup-item">
@@ -63,14 +59,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from "vue";
-import { useI18n } from "vue-i18n";
+import { ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import {
   fetchS3BackupList,
   deleteS3Backup,
+  downloadS3BackupUrl,
   S3BackupItem,
-} from "../../../api/admin";
-import { getApiBaseUrl } from "../../../api/http";
+} from '../../../api/admin';
+import { getErrorMessage } from '../../../utils/errorMessage';
+import { getAdminToken } from '../../../utils/token';
 
 const props = defineProps<{
   visible: boolean;
@@ -79,6 +77,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   close: [];
+  toast: [message: string, type: 'success' | 'error'];
 }>();
 
 const { t } = useI18n();
@@ -91,18 +90,15 @@ const handleClose = () => {
   if (loading.value || deletingKey.value) {
     return;
   }
-  emit("close");
+  emit('close');
 };
 
 const handleDownload = async (key: string) => {
   try {
-    const apiBaseUrl = getApiBaseUrl();
-    const token = localStorage.getItem('litecwd_admin_token');
-    const url = `${apiBaseUrl}/admin/backup/s3/download?key=${encodeURIComponent(key)}`;
-
-    const res = await fetch(url, {
+    const token = getAdminToken();
+    const res = await fetch(downloadS3BackupUrl(key), {
       method: 'GET',
-      headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
 
     if (!res.ok) {
@@ -119,13 +115,13 @@ const handleDownload = async (key: string) => {
     a.click();
     window.URL.revokeObjectURL(a.href);
     document.body.removeChild(a);
-  } catch (e: any) {
-    console.error('Download error:', e);
+  } catch (e) {
+    emit('toast', getErrorMessage(e, '下载失败'), 'error');
   }
 };
 
 const handleDelete = async (key: string) => {
-  if (!confirm(t("data.sections.s3.confirmDelete", { file: key }))) {
+  if (!confirm(t('data.sections.s3.confirmDelete', { file: key }))) {
     return;
   }
 
@@ -133,8 +129,8 @@ const handleDelete = async (key: string) => {
   try {
     await deleteS3Backup(key);
     backups.value = backups.value.filter((item) => item.key !== key);
-  } catch (e: any) {
-    console.error("Delete error:", e);
+  } catch (e) {
+    emit('toast', getErrorMessage(e, '删除失败'), 'error');
   } finally {
     deletingKey.value = null;
   }
@@ -147,19 +143,19 @@ const fetchBackups = async () => {
   try {
     const res = await fetchS3BackupList();
     backups.value = res.files;
-  } catch (e: any) {
-    console.error("Fetch backups error:", e);
+  } catch (e) {
+    emit('toast', getErrorMessage(e, '加载备份列表失败'), 'error');
   } finally {
     loading.value = false;
   }
 };
 
 const formatFileSize = (bytes: number): string => {
-  if (bytes === 0) return "0 B";
+  if (bytes === 0) return '0 B';
   const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB"];
+  const sizes = ['B', 'KB', 'MB', 'GB'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 };
 
 watch(
@@ -170,7 +166,7 @@ watch(
     } else {
       backups.value = [];
     }
-  }
+  },
 );
 </script>
 

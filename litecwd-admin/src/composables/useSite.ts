@@ -12,6 +12,6 @@ watch(currentSiteId, (val) => {
 
 export function useSite() {
   return {
-    currentSiteId
+    currentSiteId,
   };
 }

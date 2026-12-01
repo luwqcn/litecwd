@@ -3,7 +3,7 @@
     <div class="tag-input-inner">
       <span v-for="item in props.modelValue" :key="item" class="tag-input-tag">
         <span class="tag-input-tag-text">{{ item }}</span>
-        <button type="button" class="tag-input-tag-remove" @click="removeItem(item)">
+        <button type="button" class="tag-input-tag-remove" @mousedown.prevent="removeItem(item)">
           <PhTrash :size="14" />
         </button>
       </span>
@@ -11,6 +11,8 @@
         v-model="inputValue"
         class="tag-input-input"
         @keyup="handleKeyup"
+        @compositionstart="isComposing = true"
+        @compositionend="onCompositionEnd"
         @blur="handleBlur"
       />
     </div>
@@ -18,17 +20,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const props = defineProps<{
   modelValue: string[];
 }>();
 
 const emit = defineEmits<{
-  (e: "update:modelValue", value: string[]): void;
+  (e: 'update:modelValue', value: string[]): void;
 }>();
 
-const inputValue = ref("");
+const inputValue = ref('');
+const isComposing = ref(false);
+
+function onCompositionEnd() {
+  isComposing.value = false;
+  // compositionend 在 keyup 之后触发，中文选词时的 Enter 已被跳过，这里不自动提交
+}
 
 function addFromInput() {
   const raw = inputValue.value;
@@ -40,7 +48,7 @@ function addFromInput() {
     .map((d) => d.trim())
     .filter(Boolean);
   if (parts.length === 0) {
-    inputValue.value = "";
+    inputValue.value = '';
     return;
   }
   const existing = new Set(props.modelValue);
@@ -51,17 +59,25 @@ function addFromInput() {
       existing.add(part);
     }
   }
-  emit("update:modelValue", next);
-  inputValue.value = "";
+  emit('update:modelValue', next);
+  inputValue.value = '';
 }
 
 function handleKeyup(event: KeyboardEvent) {
+  // 输入法合成期间不提交（拼音选词时按空格/Enter 会误把拼音当 tag）
   if (
-    event.key === " " ||
-    event.key === "Spacebar" ||
-    event.key === "," ||
-    event.key === "，" ||
-    event.key === "Enter"
+    isComposing.value ||
+    event.isComposing ||
+    (event as KeyboardEvent & { keyCode?: number }).keyCode === 229
+  ) {
+    return;
+  }
+  if (
+    event.key === ' ' ||
+    event.key === 'Spacebar' ||
+    event.key === ',' ||
+    event.key === '，' ||
+    event.key === 'Enter'
   ) {
     addFromInput();
   }
@@ -73,7 +89,7 @@ function handleBlur() {
 
 function removeItem(value: string) {
   const next = props.modelValue.filter((item) => item !== value);
-  emit("update:modelValue", next);
+  emit('update:modelValue', next);
 }
 </script>
 

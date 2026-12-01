@@ -5,14 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
-import { useTheme } from "./composables/useTheme";
-
-const { initTheme } = useTheme();
-
-onMounted(() => {
-  initTheme();
-});
+// 主题已在 main.ts 挂载前同步初始化，这里无需再次处理
 </script>
 
 <style>

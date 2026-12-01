@@ -6,8 +6,10 @@ import { decodePostSlug, getAllSlugFormats, escapeLikePattern } from '../../util
 export const getComments = async (c: Context<{ Bindings: Bindings }>) => {
   const rawPostSlug = c.req.query('post_slug') || ''
   const postSlug = decodePostSlug(rawPostSlug)
-  const page = parseInt(c.req.query('page') || '1')
-  const limit = Math.min(parseInt(c.req.query('limit') || '20'), 50)
+  const parsedPage = parseInt(c.req.query('page') || '1', 10)
+  const page = Number.isFinite(parsedPage) && parsedPage >= 1 ? Math.floor(parsedPage) : 1
+  const parsedLimit = parseInt(c.req.query('limit') || '20', 10)
+  const limit = Number.isFinite(parsedLimit) && parsedLimit >= 1 ? Math.min(Math.floor(parsedLimit), 50) : 20
   const nested = c.req.query('nested') !== 'false'
   const avatar_prefix = c.req.query('avatar_prefix')
   const siteId = c.req.query('site_id')

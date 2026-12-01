@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h2 class="page-title">{{ t("stats.title") }}</h2>
+    <h2 class="page-title">{{ t('stats.title') }}</h2>
     <div
       v-if="toastVisible"
       class="toast"
@@ -11,28 +11,28 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("stats.overview") }}</h3>
+        <h3 class="card-title">{{ t('stats.overview') }}</h3>
       </div>
-      <div v-if="statsLoading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="statsLoading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="statsError" class="page-error">{{ statsError }}</div>
       <div v-else>
         <div class="stats-grid">
           <div class="stats-item">
-            <div class="stats-label">{{ t("stats.total") }}</div>
+            <div class="stats-label">{{ t('stats.total') }}</div>
             <div class="stats-value">{{ statsSummary.total }}</div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("stats.approved") }}</div>
+            <div class="stats-label">{{ t('stats.approved') }}</div>
             <div class="stats-value stats-value-approved">
               {{ statsSummary.approved }}
             </div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("stats.pending") }}</div>
+            <div class="stats-label">{{ t('stats.pending') }}</div>
             <div class="stats-value stats-value-pending">{{ statsSummary.pending }}</div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("stats.rejected") }}</div>
+            <div class="stats-label">{{ t('stats.rejected') }}</div>
             <div class="stats-value stats-value-rejected">
               {{ statsSummary.rejected }}
             </div>
@@ -43,7 +43,7 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("stats.trend") }}</h3>
+        <h3 class="card-title">{{ t('stats.trend') }}</h3>
         <div class="chart-tabs">
           <button
             class="chart-tab"
@@ -51,7 +51,7 @@
             type="button"
             @click="changeChartRange('7')"
           >
-            {{ t("stats.last7Days") }}
+            {{ t('stats.last7Days') }}
           </button>
           <button
             class="chart-tab"
@@ -59,11 +59,11 @@
             type="button"
             @click="changeChartRange('30')"
           >
-            {{ t("stats.last30Days") }}
+            {{ t('stats.last30Days') }}
           </button>
         </div>
       </div>
-      <div v-if="statsLoading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="statsLoading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="statsError" class="page-error">{{ statsError }}</div>
       <div class="chart-wrapper">
         <div ref="chartEl" class="chart"></div>
@@ -72,24 +72,24 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("stats.bySite") }}</h3>
+        <h3 class="card-title">{{ t('stats.bySite') }}</h3>
       </div>
-      <div v-if="statsLoading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="statsLoading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="statsError" class="page-error">{{ statsError }}</div>
       <div v-else-if="domainStats.length === 0" class="page-hint">
-        {{ t("stats.noData") }}
+        {{ t('stats.noData') }}
       </div>
       <div v-else class="domain-stats-layout">
         <div class="domain-table-wrapper">
           <div class="domain-table">
             <div class="domain-table-header">
               <div class="domain-cell domain-cell-domain">
-                {{ t("stats.table.domain") }}
+                {{ t('stats.table.domain') }}
               </div>
-              <div class="domain-cell">{{ t("stats.table.total") }}</div>
-              <div class="domain-cell">{{ t("stats.table.approved") }}</div>
-              <div class="domain-cell">{{ t("stats.table.pending") }}</div>
-              <div class="domain-cell">{{ t("stats.table.rejected") }}</div>
+              <div class="domain-cell">{{ t('stats.table.total') }}</div>
+              <div class="domain-cell">{{ t('stats.table.approved') }}</div>
+              <div class="domain-cell">{{ t('stats.table.pending') }}</div>
+              <div class="domain-cell">{{ t('stats.table.rejected') }}</div>
             </div>
             <div v-for="item in domainStats" :key="item.domain" class="domain-table-row">
               <div class="domain-cell domain-cell-domain">{{ item.domain }}</div>
@@ -109,11 +109,19 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, nextTick, watch } from "vue";
-import { useI18n } from "vue-i18n";
-import * as echarts from "echarts";
-import { fetchCommentStats } from "../../api/admin";
-import { useSite } from "../../composables/useSite";
+import { onMounted, onBeforeUnmount, ref, nextTick, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  init as initChart,
+  graphic,
+  type EChartsType,
+  type EChartsOption,
+} from '../../utils/echarts';
+import { fetchCommentStats } from '../../api/admin';
+import { useSite } from '../../composables/useSite';
+import { useToast } from '../../composables/useToast';
+import { getErrorMessage } from '../../utils/errorMessage';
+import { useChartRange } from '../../composables/useChartRange';
 
 const { t } = useI18n();
 
@@ -126,7 +134,7 @@ type DomainStat = {
 };
 
 const statsLoading = ref(false);
-const statsError = ref("");
+const statsError = ref('');
 const statsSummary = ref({
   total: 0,
   approved: 0,
@@ -135,53 +143,24 @@ const statsSummary = ref({
 });
 const domainStats = ref<DomainStat[]>([]);
 const last7Days = ref<{ date: string; total: number }[]>([]);
-const chartRange = ref<"7" | "30">("7");
-const chartRangeStorageKey = "litecwd-stats-chart-range";
+const {
+  range: chartRange,
+  load: loadChartRange,
+  save: saveChartRange,
+} = useChartRange('litecwd-stats-chart-range');
 
 const { currentSiteId } = useSite();
 
-const toastMessage = ref("");
-const toastType = ref<"success" | "error">("success");
-const toastVisible = ref(false);
+const { toastMessage, toastType, toastVisible, showToast } = useToast();
 
 const chartEl = ref<HTMLDivElement | null>(null);
 const domainPieEl = ref<HTMLDivElement | null>(null);
-let chartInstance: echarts.ECharts | null = null;
-let domainPieChartInstance: echarts.ECharts | null = null;
-
-function loadChartRangeFromStorage() {
-  if (typeof window === "undefined") {
-    return;
-  }
-  try {
-    const value = window.localStorage.getItem(chartRangeStorageKey);
-    if (value === "7" || value === "30") {
-      chartRange.value = value;
-    }
-  } catch {}
-}
-
-function saveChartRangeToStorage(value: "7" | "30") {
-  if (typeof window === "undefined") {
-    return;
-  }
-  try {
-    window.localStorage.setItem(chartRangeStorageKey, value);
-  } catch {}
-}
-
-function showToast(msg: string, type: "success" | "error" = "success") {
-  toastMessage.value = msg;
-  toastType.value = type;
-  toastVisible.value = true;
-  window.setTimeout(() => {
-    toastVisible.value = false;
-  }, 2000);
-}
+let chartInstance: EChartsType | null = null;
+let domainPieChartInstance: EChartsType | null = null;
 
 async function loadStats() {
   statsLoading.value = true;
-  statsError.value = "";
+  statsError.value = '';
   try {
     const res = await fetchCommentStats(currentSiteId.value);
     statsSummary.value = {
@@ -192,10 +171,10 @@ async function loadStats() {
     };
     domainStats.value = res.domains;
     last7Days.value = Array.isArray(res.last7Days) ? res.last7Days : [];
-  } catch (e: any) {
-    const msg = e.message || "加载统计数据失败";
+  } catch (e) {
+    const msg = getErrorMessage(e) || '加载统计数据失败';
     statsError.value = msg;
-    showToast(msg, "error");
+    showToast(msg, 'error');
   } finally {
     statsLoading.value = false;
     await nextTick();
@@ -212,15 +191,15 @@ function renderChart() {
     return;
   }
   if (!chartInstance) {
-    chartInstance = echarts.init(el);
+    chartInstance = initChart(el);
   }
   const source = last7Days.value;
-  const seriesData = chartRange.value === "7" ? source.slice(-7) : source;
+  const seriesData = chartRange.value === '7' ? source.slice(-7) : source;
   const dates = seriesData.map((item) => item.date.slice(5));
   const values = seriesData.map((item) => item.total);
-  const option: echarts.EChartsOption = {
+  const option: EChartsOption = {
     tooltip: {
-      trigger: "axis",
+      trigger: 'axis',
     },
     grid: {
       left: 40,
@@ -229,7 +208,7 @@ function renderChart() {
       bottom: 32,
     },
     xAxis: {
-      type: "category",
+      type: 'category',
       data: dates,
       boundaryGap: false,
       axisTick: {
@@ -237,25 +216,25 @@ function renderChart() {
       },
     },
     yAxis: {
-      type: "value",
+      type: 'value',
       minInterval: 1,
     },
     series: [
       {
-        type: "line",
+        type: 'line',
         smooth: true,
         data: values,
         areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: "rgba(56, 189, 248, 0.80)" },
-            { offset: 1, color: "rgba(56, 189, 248, 0.2)" },
+          color: new graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(56, 189, 248, 0.80)' },
+            { offset: 1, color: 'rgba(56, 189, 248, 0.2)' },
           ]),
         },
         lineStyle: {
           width: 2,
-          color: "#0ea5e9",
+          color: '#0ea5e9',
         },
-        symbol: "circle",
+        symbol: 'circle',
         symbolSize: 3,
       },
     ],
@@ -269,10 +248,10 @@ function renderDomainPieChart() {
     return;
   }
   if (!domainPieChartInstance) {
-    domainPieChartInstance = echarts.init(el);
+    domainPieChartInstance = initChart(el);
   } else if (domainPieChartInstance.getDom() !== el) {
     domainPieChartInstance.dispose();
-    domainPieChartInstance = echarts.init(el);
+    domainPieChartInstance = initChart(el);
   }
   if (!domainStats.value.length) {
     domainPieChartInstance.clear();
@@ -280,23 +259,23 @@ function renderDomainPieChart() {
   }
   const source = domainStats.value.slice().sort((a, b) => b.total - a.total);
   const data = source.map((item) => ({
-    name: item.domain || "未知",
+    name: item.domain || '未知',
     value: item.total,
   }));
-  const option: echarts.EChartsOption = {
+  const option: EChartsOption = {
     tooltip: {
-      trigger: "item",
-      formatter: "{b}: {c} ({d}%)",
+      trigger: 'item',
+      formatter: '{b}: {c} ({d}%)',
     },
     legend: {
-      orient: "vertical",
-      left: "left",
+      orient: 'vertical',
+      left: 'left',
     },
     series: [
       {
-        type: "pie",
-        radius: ["40%", "70%"],
-        center: ["60%", "50%"],
+        type: 'pie',
+        radius: ['40%', '70%'],
+        center: ['60%', '50%'],
         avoidLabelOverlap: false,
         data,
       },
@@ -305,14 +284,13 @@ function renderDomainPieChart() {
   domainPieChartInstance.setOption(option);
 }
 
-function changeChartRange(range: "7" | "30") {
+function changeChartRange(range: '7' | '30') {
   if (chartRange.value === range) {
     return;
   }
   chartRange.value = range;
-  saveChartRangeToStorage(range);
+  saveChartRange(range);
   renderChart();
-  renderDomainPieChart();
 }
 
 function handleResize() {
@@ -325,9 +303,9 @@ function handleResize() {
 }
 
 onMounted(() => {
-  loadChartRangeFromStorage();
+  loadChartRange();
   loadStats();
-  window.addEventListener("resize", handleResize);
+  window.addEventListener('resize', handleResize);
 });
 
 watch(currentSiteId, () => {
@@ -335,7 +313,7 @@ watch(currentSiteId, () => {
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener("resize", handleResize);
+  window.removeEventListener('resize', handleResize);
   if (chartInstance) {
     chartInstance.dispose();
     chartInstance = null;
@@ -348,5 +326,5 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="less">
-@import "../../styles/components/stats.less";
+@import '../../styles/components/stats.less';
 </style>

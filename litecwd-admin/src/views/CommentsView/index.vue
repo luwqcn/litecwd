@@ -1,47 +1,45 @@
 <template>
   <div class="page">
     <div class="page-header">
-      <h2 class="page-title">{{ t("comments.title") }}</h2>
+      <h2 class="page-title">{{ t('comments.title') }}</h2>
       <div class="toolbar">
         <div class="toolbar-left">
           <select v-model="statusFilter" class="toolbar-select">
-            <option value="">{{ t("comments.statusFilter.all") }}</option>
-            <option value="approved">{{ t("comments.statusFilter.approved") }}</option>
-            <option value="pending">{{ t("comments.statusFilter.pending") }}</option>
-            <option value="rejected">{{ t("comments.statusFilter.rejected") }}</option>
+            <option value="">{{ t('comments.statusFilter.all') }}</option>
+            <option value="approved">{{ t('comments.statusFilter.approved') }}</option>
+            <option value="pending">{{ t('comments.statusFilter.pending') }}</option>
+            <option value="rejected">{{ t('comments.statusFilter.rejected') }}</option>
           </select>
         </div>
         <div class="toolbar-right">
-          <button class="toolbar-button" @click="goPage(1)">
-            {{ t("comments.refresh") }}
+          <button class="toolbar-button" @click="loadComments()">
+            {{ t('comments.refresh') }}
           </button>
         </div>
       </div>
     </div>
-    <div v-if="loading" class="page-hint">{{ t("common.loading") }}</div>
+    <div v-if="loading" class="page-hint">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="page-error">{{ error }}</div>
     <div v-else>
+      <div v-if="actionError" class="page-error" @click="actionError = ''">
+        {{ actionError }}（点击关闭）
+      </div>
       <div class="comment-table">
         <div class="table-header">
-          <div class="table-cell table-cell-author">{{ t("comments.table.author") }}</div>
+          <div class="table-cell table-cell-author">{{ t('comments.table.author') }}</div>
           <div class="table-cell table-cell-content">
-            {{ t("comments.table.content") }}
+            {{ t('comments.table.content') }}
           </div>
-          <div class="table-cell table-cell-path">{{ t("comments.table.path") }}</div>
-          <div class="table-cell table-cell-status">{{ t("comments.table.status") }}</div>
+          <div class="table-cell table-cell-path">{{ t('comments.table.path') }}</div>
+          <div class="table-cell table-cell-status">{{ t('comments.table.status') }}</div>
           <div class="table-cell table-cell-actions">
-            {{ t("comments.table.actions") }}
+            {{ t('comments.table.actions') }}
           </div>
         </div>
         <div v-for="item in filteredComments" :key="item.id" class="table-row">
           <div class="table-cell table-cell-author">
             <div class="cell-author-wrapper">
-              <img
-                v-if="item.avatar"
-                :src="item.avatar"
-                class="cell-avatar"
-                :alt="item.name"
-              />
+              <img v-if="item.avatar" :src="item.avatar" class="cell-avatar" :alt="item.name" />
               <div class="cell-author-main">
                 <div class="cell-author-name">
                   {{ item.name }}
@@ -104,15 +102,13 @@
                 :title="String(item.priority)"
                 class="cell-status cell-pin-flag"
               >
-                {{ t("comments.actions.pin") }}
+                {{ t('comments.actions.pin') }}
               </span>
               <span class="cell-status cell-likes-number" v-if="item.likes !== 0">
                 <PhThumbsUp :size="13" />
 
                 {{
-                  typeof item.likes === "number" &&
-                  Number.isFinite(item.likes) &&
-                  item.likes >= 0
+                  typeof item.likes === 'number' && Number.isFinite(item.likes) && item.likes >= 0
                     ? item.likes
                     : 0
                 }}</span
@@ -126,31 +122,28 @@
                 :value="item.status"
                 @change="handleStatusChange(item, $event)"
               >
-                <option value="approved">{{ t("comments.actions.approve") }}</option>
-                <option value="pending">{{ t("comments.actions.pending") }}</option>
-                <option value="rejected">{{ t("comments.actions.reject") }}</option>
+                <option value="approved">{{ t('comments.actions.approve') }}</option>
+                <option value="pending">{{ t('comments.actions.pending') }}</option>
+                <option value="rejected">{{ t('comments.actions.reject') }}</option>
               </select>
               <button
                 class="table-action table-action-pin"
                 :class="{ 'table-action-pinned': isPinned(item) }"
                 @click="togglePin(item)"
               >
-                {{ isPinned(item) ? t("comments.actions.unpin") : t("comments.actions.pin") }}
+                {{ isPinned(item) ? t('comments.actions.unpin') : t('comments.actions.pin') }}
               </button>
               <button class="table-action" @click="openEdit(item)">
-                {{ t("comments.actions.edit") }}
+                {{ t('comments.actions.edit') }}
               </button>
-              <button
-                class="table-action table-action-danger"
-                @click="removeComment(item)"
-              >
-                {{ t("comments.actions.delete") }}
+              <button class="table-action table-action-danger" @click="removeComment(item)">
+                {{ t('comments.actions.delete') }}
               </button>
             </div>
           </div>
         </div>
         <div v-if="filteredComments.length === 0" class="table-empty">
-          {{ t("comments.empty") }}
+          {{ t('comments.empty') }}
         </div>
       </div>
       <div v-if="pagination.total > 1" class="pagination">
@@ -159,7 +152,7 @@
           :disabled="pagination.page <= 1"
           @click="goPage(pagination.page - 1)"
         >
-          {{ t("comments.pagination.prev") }}
+          {{ t('comments.pagination.prev') }}
         </button>
         <button
           class="pagination-button"
@@ -169,10 +162,7 @@
         >
           1
         </button>
-        <span
-          v-if="visiblePages.length && visiblePages[0] > 2"
-          class="pagination-ellipsis"
-        >
+        <span v-if="visiblePages.length && visiblePages[0] > 2" class="pagination-ellipsis">
           ...
         </span>
         <template v-for="page in visiblePages">
@@ -188,10 +178,7 @@
           </button>
         </template>
         <span
-          v-if="
-            visiblePages.length &&
-            visiblePages[visiblePages.length - 1] < pagination.total - 1
-          "
+          v-if="visiblePages.length && visiblePages[visiblePages.length - 1] < pagination.total - 1"
           class="pagination-ellipsis"
         >
           ...
@@ -210,10 +197,10 @@
           :disabled="pagination.page >= pagination.total"
           @click="goPage(pagination.page + 1)"
         >
-          {{ t("comments.pagination.next") }}
+          {{ t('comments.pagination.next') }}
         </button>
         <div class="pagination-jump">
-          <span>{{ t("comments.pagination.jumpTo") }}</span>
+          <span>{{ t('comments.pagination.jumpTo') }}</span>
           <input
             v-model="jumpPageInput"
             class="pagination-input"
@@ -222,9 +209,9 @@
             :max="pagination.total"
             @keyup.enter="handleJumpPage"
           />
-          <span>{{ t("comments.pagination.page") }}</span>
+          <span>{{ t('comments.pagination.page') }}</span>
           <button class="pagination-button" @click="handleJumpPage">
-            {{ t("comments.pagination.confirm") }}
+            {{ t('comments.pagination.confirm') }}
           </button>
         </div>
       </div>
@@ -240,11 +227,11 @@
 </template>
 
 <script setup lang="ts">
-import "../../styles/markdown.css";
-import { onMounted, ref, computed, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { useI18n } from "vue-i18n";
-import ModalEdit from "./components/ModalEdit.vue";
+import '../../styles/markdown.css';
+import { ref, computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import ModalEdit from './components/ModalEdit.vue';
 import {
   CommentItem,
   fetchComments,
@@ -254,21 +241,24 @@ import {
   updateComment,
   blockIp,
   blockEmail,
-} from "../../api/admin";
-import { useSite } from "../../composables/useSite";
+} from '../../api/admin';
+import { useSite } from '../../composables/useSite';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 
-// ... existing refs ...
 const comments = ref<CommentItem[]>([]);
 const pagination = ref<{ page: number; total: number }>({ page: 1, total: 1 });
 const loading = ref(false);
-const error = ref("");
-const statusFilter = ref("");
+const error = ref('');
+const actionError = ref('');
+const statusFilter = ref('');
+// 筛选交给后端按 status 查询，这里只做展示
+const filteredComments = computed(() => comments.value);
 const { currentSiteId } = useSite();
-const jumpPageInput = ref("");
+const jumpPageInput = ref('');
 const editVisible = ref(false);
 const editSaving = ref(false);
 const editForm = ref<{
@@ -283,19 +273,6 @@ const editForm = ref<{
   priority: number;
 } | null>(null);
 
-const searchKeyword = ref(""); // Missing ref in original code snippet but used in template?
-// Wait, I saw searchKeyword in original code snippet. I must ensure I don't lose it.
-// I will just use the replace string for the specific parts if possible, but I am replacing whole template.
-// I need to be careful with script content.
-
-const filteredComments = computed(() => {
-  if (!statusFilter.value) {
-    return comments.value;
-  }
-  return comments.value.filter((item) => item.status === statusFilter.value);
-});
-
-// ... visiblePages computed ...
 const visiblePages = computed(() => {
   const total = pagination.value.total;
   const current = pagination.value.page;
@@ -328,31 +305,55 @@ function formatDate(value: number) {
 }
 
 function formatStatus(status: string) {
-  if (status === "approved") {
-    return t("comments.statusFilter.approved");
+  if (status === 'approved') {
+    return t('comments.statusFilter.approved');
   }
-  if (status === "pending") {
-    return t("comments.statusFilter.pending");
+  if (status === 'pending') {
+    return t('comments.statusFilter.pending');
   }
-  if (status === "rejected") {
-    return t("comments.statusFilter.rejected");
+  if (status === 'rejected') {
+    return t('comments.statusFilter.rejected');
   }
   return status;
 }
 
-// ... other functions ...
+// 请求序号：翻页快、响应慢时丢弃过期响应，避免旧页数据覆盖新页
+let loadSeq = 0;
+
+function pageFromRoute(): number {
+  const raw = route.query.p;
+  const value = Number(
+    typeof raw === 'string' ? raw : Array.isArray(raw) && typeof raw[0] === 'string' ? raw[0] : '',
+  );
+  return Number.isFinite(value) && value >= 1 ? Math.floor(value) : 1;
+}
+
 async function loadComments(page?: number) {
-  const targetPage = typeof page === "number" ? page : 1;
+  const targetPage = typeof page === 'number' ? page : pageFromRoute();
+  const seq = ++loadSeq;
   loading.value = true;
-  error.value = "";
+  error.value = '';
   try {
-    const res = await fetchComments(targetPage, currentSiteId.value);
+    const res = await fetchComments(targetPage, currentSiteId.value, statusFilter.value);
+    if (seq !== loadSeq) {
+      return;
+    }
+    const totalPages = res.pagination.total;
+    if (totalPages >= 1 && targetPage > totalPages) {
+      updateRoutePage(totalPages);
+      return;
+    }
     comments.value = res.data;
     pagination.value = { page: res.pagination.page, total: res.pagination.total };
-  } catch (e: any) {
-    error.value = e.message || "加载失败";
+  } catch (e) {
+    if (seq !== loadSeq) {
+      return;
+    }
+    error.value = getErrorMessage(e) || '加载失败';
   } finally {
-    loading.value = false;
+    if (seq === loadSeq) {
+      loading.value = false;
+    }
   }
 }
 
@@ -364,15 +365,15 @@ function updateRoutePage(page: number) {
     query.p = String(page);
   }
   delete query.domain;
-  router.push({ query });
+  void router.push({ query }).catch(() => {});
 }
 
-async function goPage(page: number) {
+// 翻页入口只改 URL，加载统一由下面 watch(route.query.p) 驱动，避免双重请求
+function goPage(page: number) {
   if (page < 1 || page > pagination.value.total) {
     return;
   }
   updateRoutePage(page);
-  await loadComments(page);
 }
 
 function handleJumpPage() {
@@ -384,17 +385,26 @@ function handleJumpPage() {
   if (page < 1 || page > pagination.value.total) {
     return;
   }
-  jumpPageInput.value = "";
+  jumpPageInput.value = '';
   updateRoutePage(page);
-  loadComments(page);
+}
+
+// 回到第 1 页时 URL 可能没变，watch 不会触发，此时直接加载
+function reloadFirstPage() {
+  if (pageFromRoute() > 1) {
+    updateRoutePage(1);
+  } else {
+    void loadComments(1);
+  }
 }
 
 async function changeStatus(item: CommentItem, status: string) {
   try {
     await updateCommentStatus(item.id, status);
     item.status = status;
-  } catch (e: any) {
-    error.value = e.message || "更新状态失败";
+    void loadComments();
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '更新状态失败';
   }
 }
 
@@ -408,7 +418,7 @@ function handleStatusChange(item: CommentItem, event: Event) {
 }
 
 function isPinned(item: CommentItem): boolean {
-  return typeof item.priority === "number" && Number.isFinite(item.priority) && item.priority > 1;
+  return typeof item.priority === 'number' && Number.isFinite(item.priority) && item.priority > 1;
 }
 
 async function togglePin(item: CommentItem) {
@@ -416,20 +426,24 @@ async function togglePin(item: CommentItem) {
   try {
     const res = await updateCommentPin(item.id, pinned);
     item.priority = res.priority;
-  } catch (e: any) {
-    error.value = e.message || "操作失败";
+    void loadComments();
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '操作失败';
   }
 }
 
 async function removeComment(item: CommentItem) {
-  if (!window.confirm(t("comments.confirmDelete", { id: item.id }))) {
+  if (!window.confirm(t('comments.confirmDelete', { id: item.id }))) {
     return;
   }
   try {
     await deleteComment(item.id);
     comments.value = comments.value.filter((c) => c.id !== item.id);
-  } catch (e: any) {
-    error.value = e.message || "删除失败";
+    if (comments.value.length === 0 && pagination.value.page > 1) {
+      goPage(pagination.value.page - 1);
+    }
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '删除失败';
   }
 }
 
@@ -437,14 +451,14 @@ async function handleBlockIp(item: CommentItem) {
   if (!item.ipAddress) {
     return;
   }
-  if (!window.confirm(t("comments.confirmBlockIp", { ip: item.ipAddress }))) {
+  if (!window.confirm(t('comments.confirmBlockIp', { ip: item.ipAddress }))) {
     return;
   }
   try {
     const res = await blockIp(item.ipAddress);
-    window.alert(res.message || t("comments.successBlockIp"));
-  } catch (e: any) {
-    error.value = e.message || "屏蔽 IP 失败";
+    window.alert(res.message || t('comments.successBlockIp'));
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '屏蔽 IP 失败';
   }
 }
 
@@ -452,14 +466,14 @@ async function handleBlockEmail(item: CommentItem) {
   if (!item.email) {
     return;
   }
-  if (!window.confirm(t("comments.confirmBlockEmail", { email: item.email }))) {
+  if (!window.confirm(t('comments.confirmBlockEmail', { email: item.email }))) {
     return;
   }
   try {
     const res = await blockEmail(item.email);
-    window.alert(res.message || t("comments.successBlockEmail"));
-  } catch (e: any) {
-    error.value = e.message || "屏蔽邮箱失败";
+    window.alert(res.message || t('comments.successBlockEmail'));
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '屏蔽邮箱失败';
   }
 }
 
@@ -468,15 +482,13 @@ function openEdit(item: CommentItem) {
     id: item.id,
     name: item.name,
     email: item.email,
-    url: item.url || "",
-    postSlug: item.postSlug || "",
-    postUrl: item.postUrl || "",
+    url: item.url || '',
+    postSlug: item.postSlug || '',
+    postUrl: item.postUrl || '',
     contentText: item.contentText,
     status: item.status,
     priority:
-      typeof item.priority === "number" && Number.isFinite(item.priority)
-        ? item.priority
-        : 1,
+      typeof item.priority === 'number' && Number.isFinite(item.priority) ? item.priority : 1,
   };
   editVisible.value = true;
 }
@@ -489,7 +501,10 @@ function closeEdit() {
   editForm.value = null;
 }
 
-async function submitEdit() {
+async function submitEdit(edited?: typeof editForm.value) {
+  if (edited) {
+    editForm.value = edited;
+  }
   if (!editForm.value || editSaving.value) {
     return;
   }
@@ -501,18 +516,18 @@ async function submitEdit() {
   const trimmedPostSlug = current.postSlug.trim();
   const trimmedPostUrl = current.postUrl.trim();
   const priorityValue =
-    typeof current.priority === "number" && Number.isFinite(current.priority)
+    typeof current.priority === 'number' && Number.isFinite(current.priority)
       ? current.priority
       : 1;
   const commentIndex = comments.value.findIndex((c) => c.id === current.id);
   const existingComment = commentIndex !== -1 ? comments.value[commentIndex] : null;
-  const newPostSlug = trimmedPostSlug || existingComment?.postSlug || "";
+  const newPostSlug = trimmedPostSlug || existingComment?.postSlug || '';
   if (!trimmedName || !trimmedEmail || !trimmedContent) {
-    error.value = "昵称、邮箱和内容不能为空";
+    actionError.value = '昵称、邮箱和内容不能为空';
     return;
   }
   editSaving.value = true;
-  error.value = "";
+  actionError.value = '';
   try {
     await updateComment({
       id: current.id,
@@ -540,37 +555,32 @@ async function submitEdit() {
     }
     closeEdit();
     editVisible.value = false;
-  } catch (e: any) {
-    error.value = e.message || "更新评论失败";
+  } catch (e) {
+    actionError.value = getErrorMessage(e) || '更新评论失败';
   } finally {
     editSaving.value = false;
   }
 }
 
-onMounted(() => {
-  const p = route.query.p;
-  let initialPage = 1;
-  if (typeof p === "string") {
-    const value = Number(p);
-    if (Number.isFinite(value) && value >= 1) {
-      initialPage = Math.floor(value);
-    }
-  } else if (Array.isArray(p) && typeof p[0] === "string") {
-    const value = Number(p[0]);
-    if (Number.isFinite(value) && value >= 1) {
-      initialPage = Math.floor(value);
-    }
-  }
-
-  loadComments(initialPage);
-});
+// 路由是页码的唯一来源，浏览器前进/后退都会走到这里
+watch(
+  () => route.query.p,
+  () => {
+    void loadComments(pageFromRoute());
+  },
+  { immediate: true },
+);
 
 watch(currentSiteId, () => {
-  updateRoutePage(1);
-  loadComments(1);
+  reloadFirstPage();
+});
+
+// 切换状态筛选时从第 1 页重新拉取，避免停留在空页
+watch(statusFilter, () => {
+  reloadFirstPage();
 });
 </script>
 
 <style scoped lang="less">
-@import "../../styles/components/comments.less";
+@import '../../styles/components/comments.less';
 </style>

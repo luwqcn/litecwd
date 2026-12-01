@@ -57,22 +57,30 @@ export class S3Client {
 	}
 
 	async listObjects(prefix?: string): Promise<S3Object[]> {
-		let url = `${this.endpoint}/${this.bucket}?list-type=2`;
-		if (prefix) {
-			url += `&prefix=${encodeURIComponent(prefix)}`;
-		}
+		const objects: S3Object[] = [];
+		let continuationToken = '';
 
-		const res = await this.client.fetch(url, {
-			method: 'GET',
-		});
+		do {
+			let url = `${this.endpoint}/${this.bucket}?list-type=2`;
+			if (prefix) {
+				url += `&prefix=${encodeURIComponent(prefix)}`;
+			}
+			if (continuationToken) {
+				url += `&continuation-token=${encodeURIComponent(continuationToken)}`;
+			}
 
-		if (!res.ok) {
-			const text = await res.text();
-			throw new Error(`S3 List Failed: ${res.status} ${res.statusText} - ${text}`);
-		}
+			const res = await this.client.fetch(url, { method: 'GET' });
+			if (!res.ok) {
+				const text = await res.text();
+				throw new Error(`S3 List Failed: ${res.status} ${res.statusText} - ${text}`);
+			}
 
-		const xml = await res.text();
-		return this.parseListObjectsXml(xml);
+			const parsed = this.parseListObjectsXml(await res.text());
+			objects.push(...parsed.objects);
+			continuationToken = parsed.truncated ? parsed.nextToken : '';
+		} while (continuationToken);
+
+		return objects.sort((a, b) => new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime());
 	}
 
 	async deleteObject(key: string): Promise<void> {
@@ -101,7 +109,7 @@ export class S3Client {
 		return res;
 	}
 
-	private parseListObjectsXml(xml: string): S3Object[] {
+	private parseListObjectsXml(xml: string): { objects: S3Object[]; truncated: boolean; nextToken: string } {
 		const objects: S3Object[] = [];
 		const contentsRegex = /<Contents>([\s\S]*?)<\/Contents>/g;
 		let match;
@@ -114,15 +122,26 @@ export class S3Client {
 
 			if (keyMatch && sizeMatch && lastModifiedMatch) {
 				objects.push({
-					key: keyMatch[1],
+					key: decodeXmlEntities(keyMatch[1]),
 					size: parseInt(sizeMatch[1], 10),
 					lastModified: lastModifiedMatch[1],
 				});
 			}
 		}
 
-		return objects.sort((a, b) =>
-			new Date(b.lastModified).getTime() - new Date(a.lastModified).getTime()
-		);
+		const truncated = /<IsTruncated>\s*true\s*<\/IsTruncated>/i.test(xml);
+		const tokenMatch = xml.match(/<NextContinuationToken>([^<]*)<\/NextContinuationToken>/);
+		const nextToken = tokenMatch ? decodeXmlEntities(tokenMatch[1]) : '';
+
+		return { objects, truncated: truncated && !!nextToken, nextToken };
 	}
+}
+
+function decodeXmlEntities(value: string): string {
+	return value
+		.replace(/&amp;/g, '&')
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&quot;/g, '"')
+		.replace(/&apos;/g, "'");
 }

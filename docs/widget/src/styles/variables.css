@@ -1,0 +1,124 @@
+/**
+ * CSS 变量定义
+ *
+ * 默认配色是一套暖调的「纸与赭石」：米白底、墨色字、赤陶红作强调，
+ * 与常见的纸感博客正文放在一起不会突兀。
+ * 全部变量都带 --litecwd- 前缀，站点可以在 Shadow DOM 外部直接覆盖。
+ *
+ * 深浅色三态：
+ * 1. 容器带 data-theme="light" / "dark" 时，以它为准（组件 updateConfig({ theme }) 会写这个属性）
+ * 2. 容器没有 data-theme 时，跟随系统 prefers-color-scheme
+ */
+
+/* ---------- 浅色（默认） ---------- */
+.litecwd-comments-container,
+.litecwd-comments-container[data-theme='light'] {
+  /* 主色调：赤陶 */
+  --litecwd-primary: #d1977e;
+  --litecwd-primary-hover: #c2846a;
+  --litecwd-primary-active: #b3765c;
+  --litecwd-primary-text: #fffdfb;
+  /* 「拿主色当文字用」的那支（正文里的链接、已赞状态、悬停高亮）。
+     和按钮底色分开：底色要深，文字要亮，一支颜色兼顾不了两头。 */
+  --litecwd-primary-ink: #d1977e;
+
+  /* 文字颜色 */
+  --litecwd-text: #302d2a;
+  --litecwd-text-secondary: #716b65;
+
+  /* 背景色 */
+  --litecwd-bg: #fbfaf8;
+  --litecwd-bg-input: transparent;
+  --litecwd-bg-secondary: #f5f1ec;
+  --litecwd-bg-reply: transparent;
+  --litecwd-bg-hover: #f6f1eb;
+  --litecwd-bg-disabled: #f5f1ec;
+  --litecwd-bg-avatar: transparent;
+
+  /* 边框颜色 */
+  --litecwd-border: #e9e3dc;
+  --litecwd-border-light: #f0ebe5;
+  --litecwd-border-active: #d3cbc1;
+
+  /* 状态颜色 */
+  --litecwd-error: #a94442;
+  --litecwd-bg-error: #f7e4e3;
+  --litecwd-border-error: #d79b98;
+
+  /* 圆角 */
+  --litecwd-radius: 0.6rem;
+
+  /* 字号基准：按浏览器默认 1rem = 16px 定值（组件在 Shadow DOM 内，
+     rem 锚定根元素，站点设的字号基准影响不到它）。数值取「10px 基准 × 0.625」，
+     即原设计意图：正文 19px、次要 17px、输入 16px、标题 18px、按钮 15px。 */
+  --litecwd-font-size: 1.2rem;
+  --litecwd-font-size-sm: 1.06rem;
+  --litecwd-font-size-xs: 1rem;
+  --litecwd-font-size-input: 1rem;
+  --litecwd-font-size-title: 1.125rem;
+  --litecwd-font-size-btn: 0.94rem;
+}
+
+/* ---------- 深色 ---------- */
+.litecwd-comments-container[data-theme='dark'] {
+  /* 深色下主色要压深、降饱和：沿用浅色那支亮赤陶 #d1977e 在暗底上
+     像一块自发光的色块，太跳。色相保持 ~17°（和浅色 18° 接得上），
+     亮度 65.7% → 49.2%，饱和 47% → 34%。hover 只提亮一档（别提太多，
+     文字对比会掉到 3:1 以下），active 反而更深，符合按下的手感。 */
+  --litecwd-primary: #a86b53;
+  --litecwd-primary-hover: #b0725a;
+  --litecwd-primary-active: #955c46;
+  /* 按钮上的字用暖米白而非纯白，和整支暖调的按钮底色是一套 */
+  --litecwd-primary-text: #faf4ef;
+  /* 深色里「主色当文字用」必须比底色更亮才看得清：
+     沿用浅色那支 #d1977e 在 #16181c 上是 7.14:1，够用；
+     若跟着按钮一起压深（4.14:1），正文链接会发闷。 */
+  --litecwd-primary-ink: #d1977e;
+
+  --litecwd-text: #d8dade;
+  --litecwd-text-secondary: #9aa0aa;
+
+  --litecwd-bg: #16181c;
+  --litecwd-bg-input: transparent;
+  --litecwd-bg-secondary: #21242b;
+  --litecwd-bg-reply: transparent;
+  --litecwd-bg-hover: #252932;
+  --litecwd-bg-disabled: #21242b;
+  --litecwd-bg-avatar: transparent;
+
+  --litecwd-border: #2a2e36;
+  --litecwd-border-light: #23262d;
+  --litecwd-border-active: #3a3f49;
+
+  --litecwd-error: #e08883;
+  --litecwd-bg-error: #3a2c2b;
+  --litecwd-border-error: #8f5b57;
+
+  --litecwd-radius: 0.6rem;
+}
+
+/* ---------- 跟随系统（容器未显式指定主题时） ---------- */
+@media (prefers-color-scheme: dark) {
+  .litecwd-comments-container:not([data-theme]) {
+    --litecwd-primary: #d1977e;
+    --litecwd-primary-hover: #dfa88f;
+    --litecwd-primary-active: #c2846a;
+    --litecwd-primary-text: #fffdfb;
+
+    --litecwd-text: #d8dade;
+    --litecwd-text-secondary: #9aa0aa;
+
+    --litecwd-bg: #16181c;
+    --litecwd-bg-secondary: #21242b;
+    --litecwd-bg-hover: #252932;
+    --litecwd-bg-disabled: #21242b;
+
+    --litecwd-border: #2a2e36;
+    --litecwd-border-light: #23262d;
+    --litecwd-border-active: #3a3f49;
+
+    --litecwd-error: #e08883;
+    --litecwd-bg-error: #3a2c2b;
+    --litecwd-border-error: #8f5b57;
+  }
+}

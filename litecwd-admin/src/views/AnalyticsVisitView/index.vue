@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h2 class="page-title">{{ t("analytics.title") }}</h2>
+    <h2 class="page-title">{{ t('analytics.title') }}</h2>
     <div
       v-if="toastVisible"
       class="toast"
@@ -11,18 +11,18 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("analytics.overview") }}</h3>
+        <h3 class="card-title">{{ t('analytics.overview') }}</h3>
       </div>
-      <div v-if="loading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="loading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="error" class="page-error">{{ error }}</div>
       <div v-else>
         <div class="stats-grid">
           <div class="stats-item">
-            <div class="stats-label">{{ t("analytics.totalPv") }}</div>
+            <div class="stats-label">{{ t('analytics.totalPv') }}</div>
             <div class="stats-value"><CountTo :end-val="overview.totalPv" /></div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("analytics.todayPv") }}</div>
+            <div class="stats-label">{{ t('analytics.todayPv') }}</div>
             <div class="stats-value">
               <CountTo :end-val="overview.todayPv" />
               <span
@@ -30,16 +30,16 @@
                 class="trend"
                 :class="percentageChange >= 0 ? 'up' : 'down'"
                 :title="`对比昨日 ${percentageChange >= 0 ? '增加' : '减少'} ${Math.abs(
-                  percentageChange
+                  percentageChange,
                 ).toFixed(1)}%`"
               >
-                <span class="trend-arrow">{{ percentageChange >= 0 ? "↑" : "↓" }}</span>
+                <span class="trend-arrow">{{ percentageChange >= 0 ? '↑' : '↓' }}</span>
                 {{ Math.abs(percentageChange).toFixed(1) }}%
               </span>
             </div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("analytics.weekPv") }}</div>
+            <div class="stats-label">{{ t('analytics.weekPv') }}</div>
             <div class="stats-value">
               <CountTo :end-val="overview.weekPv" />
               <span
@@ -50,15 +50,13 @@
                   weekPercentageChange >= 0 ? '增加' : '减少'
                 } ${Math.abs(weekPercentageChange).toFixed(1)}%`"
               >
-                <span class="trend-arrow">{{
-                  weekPercentageChange >= 0 ? "↑" : "↓"
-                }}</span>
+                <span class="trend-arrow">{{ weekPercentageChange >= 0 ? '↑' : '↓' }}</span>
                 {{ Math.abs(weekPercentageChange).toFixed(1) }}%
               </span>
             </div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("analytics.monthPv") }}</div>
+            <div class="stats-label">{{ t('analytics.monthPv') }}</div>
             <div class="stats-value">
               <CountTo :end-val="overview.monthPv" />
               <span
@@ -69,15 +67,13 @@
                   monthPercentageChange >= 0 ? '增加' : '减少'
                 } ${Math.abs(monthPercentageChange).toFixed(1)}%`"
               >
-                <span class="trend-arrow">{{
-                  monthPercentageChange >= 0 ? "↑" : "↓"
-                }}</span>
+                <span class="trend-arrow">{{ monthPercentageChange >= 0 ? '↑' : '↓' }}</span>
                 {{ Math.abs(monthPercentageChange).toFixed(1) }}%
               </span>
             </div>
           </div>
           <div class="stats-item">
-            <div class="stats-label">{{ t("analytics.totalPages") }}</div>
+            <div class="stats-label">{{ t('analytics.totalPages') }}</div>
             <div class="stats-value"><CountTo :end-val="overview.totalPages" /></div>
           </div>
         </div>
@@ -86,7 +82,7 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("analytics.trend") }}</h3>
+        <h3 class="card-title">{{ t('analytics.trend') }}</h3>
         <div class="visit-tabs">
           <button
             class="visit-tab"
@@ -94,7 +90,7 @@
             type="button"
             @click="changeChartRange('7')"
           >
-            {{ t("analytics.last7Days") }}
+            {{ t('analytics.last7Days') }}
           </button>
           <button
             class="visit-tab"
@@ -102,11 +98,11 @@
             type="button"
             @click="changeChartRange('30')"
           >
-            {{ t("analytics.last30Days") }}
+            {{ t('analytics.last30Days') }}
           </button>
         </div>
       </div>
-      <div v-if="loading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="loading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="error" class="page-error">{{ error }}</div>
       <div class="chart-wrapper">
         <div ref="chartEl" class="chart"></div>
@@ -115,7 +111,7 @@
 
     <div class="card">
       <div class="card-title-row">
-        <h3 class="card-title">{{ t("analytics.pageDetail") }}</h3>
+        <h3 class="card-title">{{ t('analytics.pageDetail') }}</h3>
         <div class="visit-tabs">
           <button
             class="visit-tab"
@@ -123,7 +119,7 @@
             type="button"
             @click="changeVisitTab('pv')"
           >
-            {{ t("analytics.sort.pv") }}
+            {{ t('analytics.sort.pv') }}
           </button>
           <button
             class="visit-tab"
@@ -131,28 +127,32 @@
             type="button"
             @click="changeVisitTab('latest')"
           >
-            {{ t("analytics.sort.latest") }}
+            {{ t('analytics.sort.latest') }}
           </button>
         </div>
       </div>
-      <div v-if="listLoading" class="page-hint">{{ t("common.loading") }}</div>
+      <div v-if="listLoading" class="page-hint">{{ t('common.loading') }}</div>
       <div v-else-if="error" class="page-error">{{ error }}</div>
       <div v-else-if="items.length === 0" class="page-hint">
-        {{ t("analytics.noData") }}
+        {{ t('analytics.noData') }}
       </div>
       <div v-else class="domain-table-wrapper">
         <div class="domain-table">
           <div class="domain-table-header">
             <div class="domain-cell domain-cell-title">
-              {{ t("analytics.table.title") }}
+              {{ t('analytics.table.title') }}
             </div>
-            <div class="domain-cell domain-cell-pv">{{ t("analytics.table.pv") }}</div>
+            <div class="domain-cell domain-cell-pv">{{ t('analytics.table.pv') }}</div>
             <div class="domain-cell domain-cell-time">
-              {{ t("analytics.table.time") }}
+              {{ t('analytics.table.time') }}
             </div>
-            <div class="domain-cell domain-cell-url">{{ t("analytics.table.url") }}</div>
+            <div class="domain-cell domain-cell-url">{{ t('analytics.table.url') }}</div>
           </div>
-          <div v-for="(item, index) in items" :key="index" class="domain-table-row">
+          <div
+            v-for="item in items"
+            :key="`${item.postSlug}|${item.lastVisitAt}`"
+            class="domain-table-row"
+          >
             <div class="domain-cell domain-cell-title">
               {{ item.postTitle || item.postSlug }}
             </div>
@@ -163,12 +163,7 @@
               {{ formatTime(item.lastVisitAt) }}
             </div>
             <div class="domain-cell domain-cell-url">
-              <a
-                v-if="item.postUrl"
-                :href="item.postUrl"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a v-if="item.postUrl" :href="item.postUrl" target="_blank" rel="noreferrer">
                 {{ item.postUrl }}
               </a>
               <span v-else>-</span>
@@ -177,28 +172,35 @@
         </div>
       </div>
     </div>
-
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, nextTick, watch, computed } from "vue";
-import { useI18n } from "vue-i18n";
-import * as echarts from "echarts";
-import CountTo from "../../components/CountTo.vue";
+import { onMounted, onBeforeUnmount, ref, nextTick, watch, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  init as initChart,
+  graphic,
+  type EChartsType,
+  type EChartsOption,
+} from '../../utils/echarts';
+import CountTo from '../../components/CountTo.vue';
 import {
   fetchVisitOverview,
   fetchVisitPages,
   type VisitOverviewResponse,
   type VisitPageItem,
-} from "../../api/admin";
-import { useSite } from "../../composables/useSite";
+} from '../../api/admin';
+import { useSite } from '../../composables/useSite';
+import { useToast } from '../../composables/useToast';
+import { getErrorMessage } from '../../utils/errorMessage';
+import { useChartRange } from '../../composables/useChartRange';
 
 const { t } = useI18n();
 
 const loading = ref(false);
 const listLoading = ref(false);
-const error = ref("");
+const error = ref('');
 const overview = ref<VisitOverviewResponse>({
   totalPv: 0,
   totalPages: 0,
@@ -235,45 +237,36 @@ const monthPercentageChange = computed(() => {
 const itemsByPv = ref<VisitPageItem[]>([]);
 const itemsByLatest = ref<VisitPageItem[]>([]);
 const items = computed<VisitPageItem[]>(() => {
-  if (visitTab.value === "latest") {
+  if (visitTab.value === 'latest') {
     return itemsByLatest.value;
   }
   return itemsByPv.value;
 });
-const visitTab = ref<"pv" | "latest">("pv");
-const visitTabStorageKey = "litecwd-analytics-visit-tab";
-const chartRangeStorageKey = "litecwd-analytics-visit-chart-range";
-
+const visitTab = ref<'pv' | 'latest'>('pv');
+const visitTabStorageKey = 'litecwd-analytics-visit-tab';
 const last30Days = ref<{ date: string; total: number }[]>([]);
-const chartRange = ref<"7" | "30">("7");
+const {
+  range: chartRange,
+  load: loadChartRange,
+  save: saveChartRange,
+} = useChartRange('litecwd-analytics-visit-chart-range');
 
-const toastMessage = ref("");
-const toastType = ref<"success" | "error">("success");
-const toastVisible = ref(false);
+const { toastMessage, toastType, toastVisible, showToast } = useToast();
 
 const chartEl = ref<HTMLDivElement | null>(null);
-let chartInstance: echarts.ECharts | null = null;
-
-function showToast(msg: string, type: "success" | "error" = "success") {
-  toastMessage.value = msg;
-  toastType.value = type;
-  toastVisible.value = true;
-  window.setTimeout(() => {
-    toastVisible.value = false;
-  }, 2000);
-}
+let chartInstance: EChartsType | null = null;
 
 function formatTime(value: string | number | null | undefined): string {
   if (!value) {
-    return "-";
+    return '-';
   }
   let date: Date;
-  if (typeof value === "number") {
+  if (typeof value === 'number') {
     date = new Date(value);
   } else {
     const trimmed = value.trim();
     if (!trimmed) {
-      return "-";
+      return '-';
     }
     if (/^\d+$/.test(trimmed)) {
       const ts = Number(trimmed);
@@ -283,103 +276,58 @@ function formatTime(value: string | number | null | undefined): string {
     }
   }
   if (Number.isNaN(date.getTime())) {
-    return "-";
+    return '-';
   }
   const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  const h = String(date.getHours()).padStart(2, "0");
-  const mm = String(date.getMinutes()).padStart(2, "0");
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  const h = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
   return `${y}-${m}-${d} ${h}:${mm}`;
 }
 
-function extractDomain(source: string | null | undefined): string | null {
-  if (!source) {
-    return null;
+function getVisitOrderParam(): 'pv' | 'latest' {
+  if (visitTab.value === 'latest') {
+    return 'latest';
   }
-  const value = source.trim();
-  if (!value) {
-    return null;
-  }
-  if (!/^https?:\/\//i.test(value)) {
-    return null;
-  }
-  try {
-    const url = new URL(value);
-    return url.hostname.toLowerCase();
-  } catch {
-    return null;
-  }
+  return 'pv';
 }
-
-function getVisitOrderParam(): "pv" | "latest" {
-  if (visitTab.value === "latest") {
-    return "latest";
-  }
-  return "pv";
-}
-
 
 function loadVisitTabFromStorage() {
-  if (typeof window === "undefined") {
+  if (typeof window === 'undefined') {
     return;
   }
   try {
     const value = window.localStorage.getItem(visitTabStorageKey);
-    if (value === "pv" || value === "latest") {
+    if (value === 'pv' || value === 'latest') {
       visitTab.value = value;
     }
-  } catch {
-  }
+  } catch {}
 }
 
-function saveVisitTabToStorage(value: "pv" | "latest") {
-  if (typeof window === "undefined") {
+function saveVisitTabToStorage(value: 'pv' | 'latest') {
+  if (typeof window === 'undefined') {
     return;
   }
   try {
     window.localStorage.setItem(visitTabStorageKey, value);
-  } catch {
-  }
-}
-
-function loadChartRangeFromStorage() {
-  if (typeof window === "undefined") {
-    return;
-  }
-  try {
-    const value = window.localStorage.getItem(chartRangeStorageKey);
-    if (value === "7" || value === "30") {
-      chartRange.value = value;
-    }
-  } catch {
-  }
+  } catch {}
 }
 
 function getLastVisitAtTs(value: number | null | undefined): number {
   if (!value) {
     return 0;
   }
-  if (typeof value !== "number" || Number.isNaN(value)) {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
     return 0;
   }
   return value;
 }
 
-function saveChartRangeToStorage(value: "7" | "30") {
-  if (typeof window === "undefined") {
-    return;
-  }
-  try {
-    window.localStorage.setItem(chartRangeStorageKey, value);
-  } catch {
-  }
-}
-
 async function loadData() {
   loading.value = true;
   listLoading.value = true;
-  error.value = "";
+  error.value = '';
   try {
     const domain = currentSiteId.value;
     const order = getVisitOrderParam();
@@ -396,16 +344,10 @@ async function loadData() {
       lastWeekPv: overviewRes.lastWeekPv ?? 0,
       monthPv: overviewRes.monthPv ?? 0,
       lastMonthPv: overviewRes.lastMonthPv ?? 0,
-      last30Days: Array.isArray(overviewRes.last30Days)
-        ? overviewRes.last30Days
-        : [],
+      last30Days: Array.isArray(overviewRes.last30Days) ? overviewRes.last30Days : [],
     };
-    const pageItemsByPv = Array.isArray(pagesRes.itemsByPv)
-      ? pagesRes.itemsByPv
-      : [];
-    const pageItemsByLatest = Array.isArray(pagesRes.itemsByLatest)
-      ? pagesRes.itemsByLatest
-      : [];
+    const pageItemsByPv = Array.isArray(pagesRes.itemsByPv) ? pagesRes.itemsByPv : [];
+    const pageItemsByLatest = Array.isArray(pagesRes.itemsByLatest) ? pagesRes.itemsByLatest : [];
     if (pageItemsByPv.length === 0 && pageItemsByLatest.length === 0) {
       const baseItems = Array.isArray(pagesRes.items) ? pagesRes.items : [];
       const sortedByPv = baseItems.slice().sort((a, b) => {
@@ -430,13 +372,11 @@ async function loadData() {
       itemsByPv.value = pageItemsByPv;
       itemsByLatest.value = pageItemsByLatest;
     }
-    last30Days.value = Array.isArray(overviewRes.last30Days)
-      ? overviewRes.last30Days
-      : [];
-  } catch (e: any) {
-    const msg = e.message || "加载访问统计数据失败";
+    last30Days.value = Array.isArray(overviewRes.last30Days) ? overviewRes.last30Days : [];
+  } catch (e) {
+    const msg = getErrorMessage(e) || '加载访问统计数据失败';
     error.value = msg;
-    showToast(msg, "error");
+    showToast(msg, 'error');
   } finally {
     loading.value = false;
     listLoading.value = false;
@@ -447,7 +387,7 @@ async function loadData() {
   }
 }
 
-function changeVisitTab(tab: "pv" | "latest") {
+function changeVisitTab(tab: 'pv' | 'latest') {
   if (visitTab.value === tab) {
     return;
   }
@@ -461,16 +401,15 @@ function renderChart() {
     return;
   }
   if (!chartInstance) {
-    chartInstance = echarts.init(el);
+    chartInstance = initChart(el);
   }
   const source = last30Days.value;
-  const seriesData =
-    chartRange.value === "7" ? source.slice(-7) : source;
+  const seriesData = chartRange.value === '7' ? source.slice(-7) : source;
   const dates = seriesData.map((item) => item.date.slice(5));
   const values = seriesData.map((item) => item.total);
-  const option: echarts.EChartsOption = {
+  const option: EChartsOption = {
     tooltip: {
-      trigger: "axis",
+      trigger: 'axis',
     },
     grid: {
       left: 40,
@@ -479,7 +418,7 @@ function renderChart() {
       bottom: 32,
     },
     xAxis: {
-      type: "category",
+      type: 'category',
       data: dates,
       boundaryGap: false,
       axisTick: {
@@ -487,25 +426,25 @@ function renderChart() {
       },
     },
     yAxis: {
-      type: "value",
+      type: 'value',
       minInterval: 1,
     },
     series: [
       {
-        type: "line",
+        type: 'line',
         smooth: true,
         data: values,
         areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: "rgba(56, 189, 248, 0.80)" },
-            { offset: 1, color: "rgba(56, 189, 248, 0.2)" },
+          color: new graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(56, 189, 248, 0.80)' },
+            { offset: 1, color: 'rgba(56, 189, 248, 0.2)' },
           ]),
         },
         lineStyle: {
           width: 2,
-          color: "#0ea5e9",
+          color: '#0ea5e9',
         },
-        symbol: "circle",
+        symbol: 'circle',
         symbolSize: 3,
       },
     ],
@@ -513,12 +452,12 @@ function renderChart() {
   chartInstance.setOption(option);
 }
 
-function changeChartRange(range: "7" | "30") {
+function changeChartRange(range: '7' | '30') {
   if (chartRange.value === range) {
     return;
   }
   chartRange.value = range;
-  saveChartRangeToStorage(range);
+  saveChartRange(range);
   renderChart();
 }
 
@@ -530,13 +469,13 @@ function handleResize() {
 
 onMounted(() => {
   loadVisitTabFromStorage();
-  loadChartRangeFromStorage();
+  loadChartRange();
   loadData();
-  window.addEventListener("resize", handleResize);
+  window.addEventListener('resize', handleResize);
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener("resize", handleResize);
+  window.removeEventListener('resize', handleResize);
   if (chartInstance) {
     chartInstance.dispose();
     chartInstance = null;
@@ -549,5 +488,5 @@ watch(currentSiteId, () => {
 </script>
 
 <style scoped lang="less">
-@import "../../styles/components/analyticsvisit.less";
+@import '../../styles/components/analyticsvisit.less';
 </style>

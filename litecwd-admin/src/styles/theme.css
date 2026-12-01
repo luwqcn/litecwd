@@ -2,8 +2,9 @@
   color-scheme: light;
 
   /* LiteCWD Admin design tokens */
-  --admin-font-sans: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --admin-font-mono: "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --admin-font-sans:
+    'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --admin-font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
   --admin-bg: #fafafa;
   --admin-surface: #ffffff;
@@ -130,4 +131,9 @@
   --litecwd-border-light: #1f1f1f;
   --litecwd-bg-error: #2a0f10;
   --litecwd-border-error: #7f1d1d;
+
+  /* 登录页浅色下保留暖色卡片，深色下跟随主题，避免浅底近白字 */
+  --login-page-bg: var(--admin-bg);
+  --login-card-bg: var(--admin-surface);
+  --login-card-border: var(--admin-border);
 }

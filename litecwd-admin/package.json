@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,vue,css,less}\" \"*.{json,ts,html}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,vue,css,less}\" \"*.{json,ts,html}\"",
+    "build": "vue-tsc --noEmit && vite build",
     "deploy": "npm run build && cp public/_redirects dist/_redirects && wrangler pages deploy dist --project-name=litecwd-admin --branch=main"
   },
   "dependencies": {
@@ -18,6 +21,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.4",
     "less": "^4.5.1",
+    "prettier": "^3.10.1",
     "typescript": "^5.5.2",
     "vite": "^6.0.11",
     "vue-tsc": "^2.1.10"

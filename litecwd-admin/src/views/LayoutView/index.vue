@@ -21,23 +21,18 @@
         </div>
         <div class="layout-actions">
           <a class="layout-button" href="https://cwd.js.org" target="_blank">
-            {{ t("layout.docs") }}
+            {{ t('layout.docs') }}
           </a>
           <a class="layout-button" href="https://github.com/luwqcn/litecwd" target="_blank">
             Github
           </a>
-          <button
-            class="layout-button"
-            @click="cycleTheme"
-            :title="themeTitle"
-            type="button"
-          >
+          <button class="layout-button" @click="cycleTheme" :title="themeTitle" type="button">
             <PhSun v-if="theme === 'light'" :size="16" />
             <PhMoon v-else-if="theme === 'dark'" :size="16" />
             <PhAirplay v-else :size="16" />
           </button>
           <button class="layout-button" @click="handleLogout">
-            {{ t("layout.logout") }}
+            {{ t('layout.logout') }}
           </button>
         </div>
 
@@ -51,26 +46,21 @@
         </button>
         <div v-if="isActionsOpen" class="layout-actions-dropdown">
           <button class="layout-actions-item" type="button" @click="openDocs">
-            {{ t("layout.docs") }}
+            {{ t('layout.docs') }}
           </button>
-          <button class="layout-actions-item" type="button" @click="openGithub">
-            Github
-          </button>
+          <button class="layout-actions-item" type="button" @click="openGithub">Github</button>
           <button
             class="layout-actions-item layout-actions-item-danger"
             type="button"
             @click="handleLogoutFromActions"
           >
-            {{ t("layout.logout") }}
+            {{ t('layout.logout') }}
           </button>
         </div>
       </div>
     </header>
     <div class="layout-body">
-      <nav
-        class="layout-sider"
-        :class="{ 'layout-sider-mobile-open': isMobileSiderOpen }"
-      >
+      <nav class="layout-sider" :class="{ 'layout-sider-mobile-open': isMobileSiderOpen }">
         <div class="layout-sider-domain-filter">
           <select v-model="currentSiteId" class="layout-domain-select">
             <option :value="defaultSiteId">{{ getSiteLabel(defaultSiteId) }}</option>
@@ -88,7 +78,7 @@
               @click="goComments"
             >
               <PhChatCircleDots class="menu-item-icon" :size="18" />
-              <span>{{ t("menu.comments") }}</span>
+              <span>{{ t('menu.comments') }}</span>
             </button>
           </li>
           <li>
@@ -99,7 +89,7 @@
               @click="goStats"
             >
               <PhSquaresFour class="menu-item-icon" :size="18" />
-              <span>{{ t("menu.stats") }}</span>
+              <span>{{ t('menu.stats') }}</span>
             </button>
           </li>
           <li>
@@ -110,7 +100,7 @@
               @click="goAnalytics"
             >
               <PhChartBar class="menu-item-icon" :size="18" />
-              <span>{{ t("menu.analytics") }}</span>
+              <span>{{ t('menu.analytics') }}</span>
             </button>
           </li>
           <li>
@@ -121,7 +111,7 @@
               @click="goSettings"
             >
               <PhGear class="menu-item-icon" :size="18" />
-              <span>{{ t("menu.settings") }}</span>
+              <span>{{ t('menu.settings') }}</span>
             </button>
           </li>
           <li>
@@ -132,7 +122,7 @@
               @click="goData"
             >
               <PhDatabase class="menu-item-icon" :size="18" />
-              <span>{{ t("menu.data") }}</span>
+              <span>{{ t('menu.data') }}</span>
             </button>
           </li>
         </ul>
@@ -148,11 +138,7 @@
         <router-view />
       </main>
     </div>
-    <div
-      v-if="versionModalVisible"
-      class="version-modal-overlay"
-      @click.self="closeVersionModal"
-    >
+    <div v-if="versionModalVisible" class="version-modal-overlay" @click.self="closeVersionModal">
       <div
         class="version-modal"
         role="dialog"
@@ -160,45 +146,35 @@
         aria-labelledby="version-modal-title"
       >
         <h3 id="version-modal-title" class="version-modal-title">
-          {{ t("layout.version.title") }}
+          {{ t('layout.version.title') }}
         </h3>
         <div class="version-modal-body">
           <p class="version-modal-row">
-            <span class="version-modal-label">{{ t("layout.version.apiAddress") }}</span>
+            <span class="version-modal-label">{{ t('layout.version.apiAddress') }}</span>
             <span class="version-modal-value">{{
-              checkedApiBaseUrl || t("layout.version.notConfigured")
+              checkedApiBaseUrl || t('layout.version.notConfigured')
             }}</span>
           </p>
           <p class="version-modal-row">
-            <span class="version-modal-label">{{ t("layout.version.apiVersion") }}</span>
+            <span class="version-modal-label">{{ t('layout.version.apiVersion') }}</span>
             <span class="version-modal-value">
               {{
                 apiVersion ||
-                (apiVersionError
-                  ? t("layout.version.notFetched")
-                  : t("layout.version.loading"))
+                (apiVersionError ? t('layout.version.notFetched') : t('layout.version.loading'))
               }}
             </span>
           </p>
           <p class="version-modal-row">
-            <span class="version-modal-label">{{ t("layout.version.adminVersion") }}</span>
+            <span class="version-modal-label">{{ t('layout.version.adminVersion') }}</span>
             <span class="version-modal-value">{{ adminVersion }}</span>
           </p>
-          <p
-            v-if="versionStatusText"
-            class="version-modal-status"
-            :class="versionStatusClass"
-          >
+          <p v-if="versionStatusText" class="version-modal-status" :class="versionStatusClass">
             {{ versionStatusText }}
           </p>
         </div>
         <div class="version-modal-actions">
-          <button
-            class="version-modal-btn"
-            type="button"
-            @click="closeVersionModal"
-          >
-            {{ t("layout.version.ok") }}
+          <button class="version-modal-btn" type="button" @click="closeVersionModal">
+            {{ t('layout.version.ok') }}
           </button>
         </div>
       </div>
@@ -207,16 +183,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, provide, computed } from "vue";
-import { useRouter, useRoute } from "vue-router";
-import { useI18n } from "vue-i18n";
-import { logoutAdmin, fetchAdminDisplaySettings, fetchSiteList } from "../../api/admin";
-import { useTheme } from "../../composables/useTheme";
-import { useSite } from "../../composables/useSite";
-import packageJson from "../../../package.json";
+import { ref, onMounted, provide, computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import { logoutAdmin, fetchAdminDisplaySettings, fetchSiteList } from '../../api/admin';
+import { useTheme } from '../../composables/useTheme';
+import { useSite } from '../../composables/useSite';
+import packageJson from '../../../package.json';
 
-const API_BASE_URL_KEY = "litecwd_admin_api_base_url";
-const SITE_TITLE_KEY = "litecwd_admin_site_title";
+const API_BASE_URL_KEY = 'litecwd_admin_api_base_url';
+const SITE_TITLE_KEY = 'litecwd_admin_site_title';
 
 const router = useRouter();
 const route = useRoute();
@@ -226,49 +202,49 @@ const { currentSiteId } = useSite();
 
 const isMobileSiderOpen = ref(false);
 const isActionsOpen = ref(false);
-const adminVersion = ref(packageJson.version || "0.0.0");
-const apiVersion = ref("");
-const checkedApiBaseUrl = ref("");
-const apiVersionError = ref("");
+const adminVersion = ref(packageJson.version || '0.0.0');
+const apiVersion = ref('');
+const checkedApiBaseUrl = ref('');
+const apiVersionError = ref('');
 const versionModalVisible = ref(false);
-const layoutTitle = ref(localStorage.getItem(SITE_TITLE_KEY) || "LiteCWD 留言系统");
+const layoutTitle = ref(localStorage.getItem(SITE_TITLE_KEY) || 'LiteCWD 留言系统');
 
 const themeTitle = computed(() => {
-  if (theme.value === "light") return t("layout.theme.light");
-  if (theme.value === "dark") return t("layout.theme.dark");
-  return t("layout.theme.system");
+  if (theme.value === 'light') return t('layout.theme.light');
+  if (theme.value === 'dark') return t('layout.theme.dark');
+  return t('layout.theme.system');
 });
 
 const versionStatusClass = computed(() => {
-  if (!apiVersion.value) return apiVersionError.value ? "is-error" : "";
-  return apiVersion.value === adminVersion.value ? "is-match" : "is-mismatch";
+  if (!apiVersion.value) return apiVersionError.value ? 'is-error' : '';
+  return apiVersion.value === adminVersion.value ? 'is-match' : 'is-mismatch';
 });
 
 const versionStatusText = computed(() => {
   if (apiVersion.value) {
     return apiVersion.value === adminVersion.value
-      ? t("layout.version.match")
-      : t("layout.version.mismatch");
+      ? t('layout.version.match')
+      : t('layout.version.mismatch');
   }
   if (apiVersionError.value) {
-    return `${t("layout.version.fetchError")} ${apiVersionError.value}`;
+    return `${t('layout.version.fetchError')} ${apiVersionError.value}`;
   }
-  return "";
+  return '';
 });
 
 function cycleTheme() {
-  if (theme.value === "system") setTheme("light");
-  else if (theme.value === "light") setTheme("dark");
-  else setTheme("system");
+  if (theme.value === 'system') setTheme('light');
+  else if (theme.value === 'light') setTheme('dark');
+  else setTheme('system');
 }
 
 type SiteOption = { label: string; value: string };
 const siteOptions = ref<SiteOption[]>([]);
-const defaultSiteId = "default";
+const defaultSiteId = 'default';
 
 function getSiteLabel(value: string) {
-  if (!value || value === "default") {
-    return t("layout.defaultSite");
+  if (!value || value === 'default') {
+    return t('layout.defaultSite');
   }
   return value;
 }
@@ -279,7 +255,7 @@ async function loadSites() {
     const sites = Array.isArray(res.sites) ? res.sites : [];
     const unique = Array.from(new Set(sites));
     siteOptions.value = unique
-      .filter((s) => s !== "")
+      .filter((s) => s !== '')
       .map((s) => ({
         label: s,
         value: s,
@@ -290,31 +266,32 @@ async function loadSites() {
 }
 
 async function loadVersion() {
-  const baseUrl = (localStorage.getItem(API_BASE_URL_KEY) || "").trim();
+  const baseUrl = (localStorage.getItem(API_BASE_URL_KEY) || '').trim();
   if (!baseUrl) {
-    checkedApiBaseUrl.value = "";
-    apiVersionError.value = "";
+    checkedApiBaseUrl.value = '';
+    apiVersionError.value = '';
     return;
   }
   checkedApiBaseUrl.value = baseUrl;
-  apiVersionError.value = "";
+  apiVersionError.value = '';
+  apiVersion.value = ''; // 重新检测时先清掉旧值，失败后不会显示过期版本
   try {
     const res = await fetch(baseUrl);
-    const contentType = res.headers.get("content-type") || "";
-    if (!res.ok || !contentType.includes("application/json")) {
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
       apiVersionError.value =
-        "当前 API 版本较旧，未提供版本信息接口。推荐后续升级到最新版本以获得完整的版本检测能力（不影响当前使用）。";
+        '当前 API 版本较旧，未提供版本信息接口。推荐后续升级到最新版本以获得完整的版本检测能力（不影响当前使用）。';
       return;
     }
     const data = await res.json().catch(() => null);
-    if (data && typeof data.version === "string") {
+    if (data && typeof data.version === 'string') {
       apiVersion.value = data.version;
     } else {
       apiVersionError.value =
-        "当前 API 版本较旧，未提供版本信息接口。推荐后续升级到最新版本以获得完整的版本检测能力（不影响当前使用）。";
+        '当前 API 版本较旧，未提供版本信息接口。推荐后续升级到最新版本以获得完整的版本检测能力（不影响当前使用）。';
     }
   } catch (e) {
-    apiVersionError.value = (e as Error).message || "获取接口版本失败";
+    apiVersionError.value = (e as Error).message || '获取接口版本失败';
   }
 }
 
@@ -332,14 +309,14 @@ function updateTitle(newTitle: string) {
 async function loadDisplaySettings() {
   try {
     const res = await fetchAdminDisplaySettings();
-    const title = res.layoutTitle || "LiteCWD 留言系统";
+    const title = res.layoutTitle || 'LiteCWD 留言系统';
     updateTitle(title);
   } catch {
     // 忽略错误，保持当前值或默认值
   }
 }
 
-provide("updateSiteTitle", updateTitle);
+provide('updateSiteTitle', updateTitle);
 
 onMounted(() => {
   loadSites();
@@ -368,43 +345,43 @@ function closeActions() {
 }
 
 function goComments() {
-  router.push({ name: "comments" });
+  router.push({ name: 'comments' });
   closeSider();
 }
 
 function goStats() {
-  router.push({ name: "stats" });
+  router.push({ name: 'stats' });
   closeSider();
 }
 
 function goAnalytics() {
-  router.push({ name: "analytics" });
+  router.push({ name: 'analytics' });
   closeSider();
 }
 
 function goData() {
-  router.push({ name: "data" });
+  router.push({ name: 'data' });
   closeSider();
 }
 
 function goSettings() {
-  router.push({ name: "settings" });
+  router.push({ name: 'settings' });
   closeSider();
 }
 
 function openDocs() {
-  window.open("https://cwd.js.org", "_blank");
+  window.open('https://cwd.js.org', '_blank');
   closeActions();
 }
 
 function openGithub() {
-  window.open("https://github.com/luwqcn/litecwd", "_blank");
+  window.open('https://github.com/luwqcn/litecwd', '_blank');
   closeActions();
 }
 
-function handleLogout() {
-  logoutAdmin();
-  router.push({ name: "login" });
+async function handleLogout() {
+  await logoutAdmin();
+  router.push({ name: 'login' });
   closeSider();
 }
 
@@ -424,7 +401,7 @@ function closeVersionModal() {
 </script>
 
 <style lang="less">
-@import "../../styles/layout.less";
+@import '../../styles/layout.less';
 
 .version-modal-overlay {
   position: fixed;

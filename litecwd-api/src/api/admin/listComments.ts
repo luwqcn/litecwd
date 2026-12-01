@@ -6,20 +6,28 @@ const COMMENT_AVATAR_PREFIX_KEY = 'comment_avatar_prefix';
 const COMMENT_ADMIN_EMAIL_KEY = 'comment_admin_email';
 
 export const listComments = async (c: Context<{ Bindings: Bindings }>) => {
-	const page = parseInt(c.req.query('page') || '1');
+	const parsedPage = parseInt(c.req.query('page') || '1', 10);
+	const page = Number.isFinite(parsedPage) && parsedPage >= 1 ? Math.floor(parsedPage) : 1;
 	const limit = 10;
 	const offset = (page - 1) * limit;
 
-	const rawSiteId = c.req.query('siteId'); // Changed from site_id to siteId to be consistent
+	const rawSiteId = c.req.query('siteId');
 	const siteId = rawSiteId && rawSiteId !== 'default' ? rawSiteId : null;
+	const rawStatus = c.req.query('status');
+	const status = rawStatus && ['approved', 'pending', 'rejected'].includes(rawStatus) ? rawStatus : null;
 
-	let whereSql = '';
+	const conditions: string[] = [];
 	const params: (string | number)[] = [];
 
 	if (siteId) {
-		whereSql = 'WHERE site_id = ?';
+		conditions.push('site_id = ?');
 		params.push(siteId);
 	}
+	if (status) {
+		conditions.push('status = ?');
+		params.push(status);
+	}
+	const whereSql = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
 	const totalCount = await c.env.LITECWD_DB.prepare(
 		`SELECT COUNT(*) as count FROM Comment ${whereSql}`

@@ -1,20 +1,93 @@
-#+TITLE: README
-#+DATE: 2026-11-14
+#+TITLE: LiteCWD
+#+DATE: 2026-11-30
 #+LANGUAGE: zh-CN
-#+SUBTITLE: CWD（Cloudflare Workers Discuss）的简化版
+#+SUBTITLE: 免服务器 · 极速 · 安全的评论系统
 #+FILETAGS: :litecwd:cloudflare:
 
 * LiteCWD
 
-CWD(Cloudflare Workers Discuss) 的简化版。
+LiteCWD 是 [[https://github.com/anghunk/cwd][CWD（Cloudflare Workers Discuss）]] 的*轻量精简版*。
 
-[[https://github.com/anghunk/cwd/][CWD]] 是基于 Cloudflare Workers 与全球边缘网络的免服务器、极速安全、即插即用留言系统。
-数据存储在 Cloudflare D1 数据库中，通过 Worker 与数据库交互。
+基于 Cloudflare Workers + D1 数据库，跑在全球边缘网络上，无需自建服务器。数据存 D1，通过 Worker 与数据库交互。
 
-CWD 的使用文档见 [[https://cwd.js.org][cwd.js.org]]。
+* 与 CWD 的区别
 
-这个 Lite 版主要用于自用，用 AI 工具去掉了 =人机验证= 、 =文章点赞= ，修改了默认样式，优化了加载速度。
+CWD 功能完整但体积较大、加载偏慢。LiteCWD 面向「自用、要快」的场景，用 AI 工具做了如下精简：
 
-* LICENSE
+| 项目                | CWD      | LiteCWD                        |
+|---------------------+----------+--------------------------------|
+| 人机验证（Turnstile）| ✅       | ❌ 已移除                      |
+| 文章点赞            | ✅       | ❌ 已移除                      |
+| 评论点赞            | ✅       | ✅ 保留                        |
+| 表情选择器          | ✅       | ✅ 保留                        |
+| 界面语言            | 15 种    | 3 种（英 / 简中 / 繁中）       |
+| Markdown 前端预览   | ✅       | ❌ 已移除（后端服务端渲染）    |
+| 样式                | 默认     | 重新设计，暖调纸墨风           |
+| 组件体积（UMD）     | ~183 KB  | ~86 KB（gzip ~21 KB）          |
 
-协议：[[./LICENSE][Apache-2.0]]
+* 项目结构
+
+#+BEGIN_SRC text
+litecwd/
+├── litecwd-api/     # 后端：Cloudflare Workers + Hono + D1
+├── litecwd-admin/   # 后台：Vue 3 + Vite 管理面板
+├── docs/            # 文档（VitePress）
+│   └── widget/      # 评论组件（前端，Vite library mode 打包）
+├── emotion/         # 表情包资源
+└── LICENSE
+#+END_SRC
+
+- =litecwd-api/= —— 后端服务，路由入口 =src/index.ts=，公开/管理员接口在 =src/api/**=，D1 表结构 =schemas/comment.sql=。
+- =litecwd-admin/= —— 管理后台（纯静态 SPA），页面 =src/views/**=，多语言 =src/locales/*.json=。
+- =docs/widget/= —— 可发布的评论组件包，核心逻辑 =src/core/**=，组件 =src/components/**=，样式 =src/styles/**=，语言包 =src/locales/**=。
+
+* 快速开始
+
+** 1. 部署后端
+
+#+BEGIN_SRC bash
+cd litecwd-api
+# 根据 wrangler.jsonc.example 准备 wrangler.jsonc，配置 D1 绑定
+# 示例已包含每小时一次的 cron 触发器，用于驱动后台配置的自动备份
+pnpm install
+pnpm dev        # 本地调试
+pnpm deploy     # 部署到 Cloudflare Workers
+#+END_SRC
+
+** 2. 部署后台（可选）
+
+#+BEGIN_SRC bash
+cd litecwd-admin
+npm install
+npm run deploy   # 构建后 wrangler pages deploy 到 litecwd-admin
+#+END_SRC
+
+** 3. 引入评论组件
+
+#+BEGIN_SRC html
+<div id="litecwd-comments"></div>
+<script src="/path/to/litecwd.js"></script>
+<script>
+  new LiteCWDComments({
+    el: '#litecwd-comments',
+    apiBaseUrl: 'https://your-api.example.com'
+  }).mount();
+</script>
+#+END_SRC
+
+详细配置见 [[./docs/widget/README.org][组件使用与配置]]。
+
+* S3 自动备份
+
+后台「数据管理 → S3 备份」可配置 S3 兼容存储，并开启自动备份。频率支持每小时、每半天、每天、每周、每月；时间点、星期、日期均按北京时间设置。Worker 的 cron 按 UTC 每小时触发一次，运行时再依据配置判断是否到点，因此改设置无需重新部署。
+
+备份内容是 D1 的评论、配置与统计 JSON，文件名形如 =litecwd-backup-YYYY-MM-DD-<timestamp>.json=。保留份数超出后会自动删除最旧文件，填 0 表示不清理。上次与下次备份时间直接在后台显示；配置保存在 D1 的 =Settings= 表（=s3_config= 与 =s3_backup_last_at=）。
+
+* 文档
+
+- [[./docs/widget/README.org][组件使用与配置]]
+- 后端接口：=litecwd-api/src/index.ts= 中的路由，或后台接口封装 =litecwd-api/src/api/**=
+
+* License
+
+[[./LICENSE][Apache-2.0]]

@@ -1,0 +1,141 @@
+#+TITLE: LiteCWD 评论组件
+#+DATE: 2026-11-30
+#+LANGUAGE: zh-CN
+#+SUBTITLE: 免服务器 · 极速 · 安全的留言系统组件
+#+FILETAGS: :litecwd:widget:cloudflare:
+
+LiteCWD 评论组件是 [[https://github.com/anghunk/cwd][CWD]] 的*轻量精简版*，移除了人机验证（Turnstile）和文章点赞，语言精简为英文、简体中文、繁体中文三种，并重新设计了暖调纸墨风样式。
+
+基于 Cloudflare Workers 与全球边缘网络的免服务器、极速安全、即插即用留言系统组件。数据存储在 Cloudflare D1 数据库中，通过 Worker 与数据库交互。
+
+* 快速开始
+
+在你的页面中引入组件：
+
+#+BEGIN_SRC html
+<div id="litecwd-comments"></div>
+<script src="/path/to/litecwd.js"></script>
+<script>
+  new LiteCWDComments({
+    el: '#litecwd-comments',
+    apiBaseUrl: 'https://your-api.example.com'
+  }).mount();
+</script>
+#+END_SRC
+
+* 安装
+
+** 通过 =<script>= 标签（推荐）
+
+构建产物 =dist/litecwd.js=（UMD 格式），直接通过 =<script>= 引入，组件会挂载到全局 =window.LiteCWDComments=。
+
+** 通过 npm / ESM
+
+#+BEGIN_SRC bash
+npm install litecwd-widget
+#+END_SRC
+
+#+BEGIN_SRC js
+import LiteCWDComments from 'litecwd-widget';
+
+const comments = new LiteCWDComments({
+  el: '#comments',
+  apiBaseUrl: 'https://your-api.example.com'
+});
+comments.mount();
+#+END_SRC
+
+包内提供 =litecwd.es.js=（ESM）与 =litecwd.umd.js=（UMD）两种格式，并附带 TypeScript 类型声明 =index.d.ts=。
+
+* 配置项
+
+=new LiteCWDComments(config)= 接受以下配置对象：
+
+| 字段                | 类型                                        | 必填 | 默认值                    | 说明                                                     |
+|---------------------+---------------------------------------------+------+---------------------------+----------------------------------------------------------|
+| =el=                | =string | HTMLElement=                    | ✅   | -                         | 挂载元素的选择器或 DOM 元素                              |
+| =apiBaseUrl=        | =string=                                    | ✅   | -                         | LiteCWD API 基础地址                                     |
+| =siteId=            | =string=                                    | ❌   | -                         | 多站点隔离的站点 ID                                      |
+| =postSlug=          | =string=                                    | ❌   | =window.location.pathname= | 当前文章的标识                                           |
+| =postTitle=         | =string=                                    | ❌   | =document.title=           | 当前文章标题                                             |
+| =postUrl=           | =string=                                    | ❌   | =window.location.href=     | 当前文章 URL                                             |
+| =theme=             | ='light' | 'dark' | string=                | ❌   | ='light'=                  | 组件主题                                                 |
+| =pageSize=          | =number=                                    | ❌   | =20=                       | 每页评论数                                               |
+| =lang=              | ='zh-CN' | 'en-US' | 'zh-TW' | 'auto'=  | ❌   | ='auto'=                   | 组件语言，='auto'= 时按浏览器语言识别                  |
+| =customCssUrl=      | =string=                                    | ❌   | -                         | 自定义 CSS 地址，注入 Shadow DOM 内置样式之后以覆盖外观 |
+| =enableCommentLike= | =boolean=                                   | ❌   | =true=                     | 是否启用评论点赞                                         |
+| =enableImageLightbox= | =boolean=                                 | ❌   | =false=                    | 是否启用图片灯箱                                         |
+| =commentPlaceholder= | =string=                                   | ❌   | ='雁过留痕...'=            | 留言框占位文案                                           |
+| =emotionJson=       | =string | Record<string, unknown>=         | ❌   | -                         | 表情包 JSON 链接或对象，留空则不显示表情按钮            |
+
+* 方法
+
+| 方法                        | 说明                                                                   |
+|-----------------------------+------------------------------------------------------------------------|
+| =mount()=                   | 挂载组件到 DOM                                                         |
+| =unmount()=                 | 卸载组件并清理（含 Shadow DOM、事件、订阅）                            |
+| =updateConfig(newConfig)=   | 更新配置，变更 =apiBaseUrl= / =pageSize= / =postSlug= / =siteId= 时重新拉取评论 |
+| =getConfig()=               | 获取当前配置                                                           |
+
+* 语言
+
+组件内置三种语言：
+
+| 代码    | 语言     |
+|---------+----------|
+| =zh-CN= | 简体中文 |
+| =zh-TW= | 繁体中文 |
+| =en-US= | 英文     |
+
+优先级：=config.lang= > 服务端 =widgetLanguage= 设置 > 浏览器语言自动识别（英文浏览器识别为 =en-US=，其余识别为 =zh-CN=）。
+
+* 样式定制
+
+组件使用 *Shadow DOM* 隔离样式，默认外观为暖调纸墨风。需要覆盖时，通过 =customCssUrl= 注入自定义样式表，它会追加在内置样式之后，可覆盖内置规则。
+
+内置样式定义了以下 CSS 变量，可在自定义样式中覆盖（写入 =.litecwd-comments-container=）：
+
+#+BEGIN_SRC css
+.litecwd-comments-container {
+  --litecwd-bg: #fffdf9;
+  --litecwd-bg-secondary: #f6efe3;
+  --litecwd-text: #3a332d;
+  --litecwd-text-secondary: #8c8279;
+  --litecwd-border: #e7ddcd;
+  --litecwd-border-active: #b4552f;
+  --litecwd-primary: #b4552f;
+  --litecwd-primary-hover: #9c4a28;
+  --litecwd-radius: 8px;
+}
+#+END_SRC
+
+* 与 CWD 的兼容性差异
+
+LiteCWD 精简了部分功能，如果你从 CWD 迁移，注意以下几点：
+
+1. *类名*：=CWDComments= → =LiteCWDComments=。
+2. *人机验证已移除*：不再有 =turnstileSiteKey= 配置项，=siteKey= 相关配置一并移除。
+3. *文章点赞已移除*：不再有 =enableArticleLike= 配置项。
+4. *语言精简*：由 15 种语言精简为 3 种（=en-US= / =zh-CN= / =zh-TW=），其余语言配置将回退到默认。
+5. *Markdown 前端预览已移除*：Markdown 由后端服务端渲染（=content_html= 字段），前端不再包含 marked / DOMPurify。
+
+其余配置项（=el=、=apiBaseUrl=、=siteId=、=postSlug=、=theme=、=pageSize=、=lang=、=customCssUrl= 等）与 CWD 保持一致。
+
+* 构建
+
+#+BEGIN_SRC bash
+cd docs/widget
+npm install
+npm run build   # 产出 dist/litecwd.es.js 与 dist/litecwd.umd.js（另复制为 litecwd.js）
+#+END_SRC
+
+构建产物：
+
+- =dist/litecwd.es.js= —— ESM 格式
+- =dist/litecwd.umd.js= —— UMD 格式
+- =dist/litecwd.js= —— UMD 副本（供 =<script>= 直接引入）
+- =dist/index.d.ts= —— TypeScript 类型声明
+
+* License
+
+[[../../LICENSE][Apache-2.0]]

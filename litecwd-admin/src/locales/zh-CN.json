@@ -137,6 +137,24 @@
         "download": "下载",
         "delete": "删除",
         "confirmDelete": "确定要删除备份 {file} 吗？",
+        "autoBackup": "自动备份",
+        "autoBackupHint": "开启后按计划自动备份到 S3",
+        "backupFrequency": "备份频率",
+        "freqHour": "每小时",
+        "freqHalfDay": "每半天",
+        "freqDay": "每天",
+        "freqWeek": "每周",
+        "freqMonth": "每月",
+        "backupWeekday": "星期",
+        "backupMonthDay": "日期",
+        "monthEnd": "月末",
+        "backupTime": "备份时间点（北京时间）",
+        "backupRetention": "备份保留份数",
+        "backupRetentionHint": "超出后自动删除最旧的；0 表示不清理",
+        "backupStatus": "备份状态",
+        "lastBackup": "上次备份",
+        "nextBackup": "下次执行",
+        "never": "从未",
         "deleteSuccess": "删除成功"
       }
     },
@@ -152,8 +170,19 @@
       "cancel": "取消",
       "confirm": "确认导入"
     },
+    "prefixModal": {
+      "title": "检测到 URL 缺失前缀",
+      "descPart1": "检测到 ",
+      "descPart2": " 条评论的 URL 不存在域名前缀（http/https）。",
+      "descPart3": "是否在导入时统一添加？",
+      "label": "域名前缀 (例如 https://example.me)",
+      "placeholder": "请输入域名前缀",
+      "confirm": "添加并导入",
+      "skip": "直接导入 (不添加)"
+    },
     "messages": {
       "exportSuccess": "导出成功",
+      "loadFailed": "配置加载失败，请刷新重试",
       "exportFailed": "导出失败",
       "fileReadFailed": "读取文件失败",
       "jsonParseFailed": "JSON 解析失败，请检查文件格式",
@@ -168,7 +197,11 @@
       "siteIdSelected": "已选择站点: {siteId}",
       "importCancelled": "导入已取消",
       "readFileFailedLog": "读取文件失败",
-      "importCommentsDone": "导入完成: {message}"
+      "importCommentsDone": "导入完成: {message}",
+      "detectMissingPrefix": "检测到 {count} 条 URL 缺失前缀，等待用户确认...",
+      "prefixAdded": "已添加前缀，继续导入...",
+      "prefixRequired": "请输入域名前缀",
+      "skipPrefix": "用户跳过前缀添加"
     }
   },
   "comments": {
@@ -315,11 +348,29 @@
       "adminLanguageHint": "设置后台管理系统的显示语言。",
       "save": "保存",
       "saving": "保存中..."
+    },
+    "common": {
+      "loading": "加载中...",
+      "saveSuccess": "保存成功",
+      "saveFailed": "保存失败"
     }
   },
   "common": {
     "saveSuccess": "保存成功",
     "saveFailed": "保存失败",
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "login": {
+      "subtitle": "简洁的自托管留言系统管理面板",
+      "apiUrl": "API 地址",
+      "adminName": "管理员账号",
+      "password": "密码",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码",
+      "submitting": "登录中...",
+      "submit": "登录",
+      "errorApiUrl": "请输入 API 地址",
+      "errorCredentials": "请输入账号和密码",
+      "errorFailed": "登录失败"
+    }
   }
 }

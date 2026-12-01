@@ -3,6 +3,8 @@ import { Bindings } from '../../bindings';
 import {
 	assertValidEmotionJsonUrl,
 	loadFeatureSettings,
+	normalizeAdminLanguage,
+	normalizeWidgetLanguage,
 	saveFeatureSettings
 } from '../../utils/featureSettings';
 
@@ -35,8 +37,9 @@ export const updateFeatureSettings = async (c: Context<{ Bindings: Bindings }>) 
 			? (body.visibleDomains as string[])
 			: undefined;
 		
-		const adminLanguage = typeof body.adminLanguage === 'string' ? body.adminLanguage : undefined;
-		const widgetLanguage = typeof body.widgetLanguage === 'string' ? body.widgetLanguage : undefined;
+		// 未提供时保持原值；提供了则按三语言白名单归一化，挡住已下线的语言码
+		const adminLanguage = typeof body.adminLanguage === 'string' ? normalizeAdminLanguage(body.adminLanguage) : undefined;
+		const widgetLanguage = typeof body.widgetLanguage === 'string' ? normalizeWidgetLanguage(body.widgetLanguage) : undefined;
 		const emotionJson =
 			typeof body.emotionJson === 'string' ? assertValidEmotionJsonUrl(body.emotionJson) : undefined;
 

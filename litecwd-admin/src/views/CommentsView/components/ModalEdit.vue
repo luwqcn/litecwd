@@ -1,98 +1,83 @@
 <template>
   <div v-if="visible" class="modal-overlay">
-    <div
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="comment-edit-modal-title"
-    >
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="comment-edit-modal-title">
       <h3 id="comment-edit-modal-title" class="modal-title">
-        {{ t("comments.editModal.title") }}
+        {{ t('comments.editModal.title') }}
       </h3>
-      <div v-if="form" class="modal-body">
+      <div v-if="localForm" class="modal-body">
         <div class="form-item">
           <label class="form-label" for="comment-edit-name">
-            {{ t("comments.editModal.name") }}
+            {{ t('comments.editModal.name') }}
           </label>
-          <input
-            id="comment-edit-name"
-            v-model="form.name"
-            class="form-input"
-            type="text"
-          />
+          <input id="comment-edit-name" v-model="localForm.name" class="form-input" type="text" />
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-email">
-            {{ t("comments.editModal.email") }}
+            {{ t('comments.editModal.email') }}
           </label>
           <input
             id="comment-edit-email"
-            v-model="form.email"
+            v-model="localForm.email"
             class="form-input"
             type="email"
           />
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-url">
-            {{ t("comments.editModal.url") }}
+            {{ t('comments.editModal.url') }}
           </label>
-          <input
-            id="comment-edit-url"
-            v-model="form.url"
-            class="form-input"
-            type="text"
-          />
+          <input id="comment-edit-url" v-model="localForm.url" class="form-input" type="text" />
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-post-slug">
-            {{ t("comments.editModal.postSlug") }}
+            {{ t('comments.editModal.postSlug') }}
           </label>
           <input
             id="comment-edit-post-slug"
-            v-model="form.postSlug"
+            v-model="localForm.postSlug"
             class="form-input"
             type="text"
           />
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-post-url">
-            {{ t("comments.editModal.postUrl") }}
+            {{ t('comments.editModal.postUrl') }}
           </label>
           <input
             id="comment-edit-post-url"
-            v-model="form.postUrl"
+            v-model="localForm.postUrl"
             class="form-input"
             type="text"
           />
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-content">
-            {{ t("comments.editModal.content") }}
+            {{ t('comments.editModal.content') }}
           </label>
           <textarea
             id="comment-edit-content"
-            v-model="form.contentText"
+            v-model="localForm.contentText"
             class="form-input"
             rows="4"
           ></textarea>
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-status">
-            {{ t("comments.editModal.status") }}
+            {{ t('comments.editModal.status') }}
           </label>
-          <select id="comment-edit-status" v-model="form.status" class="form-input">
-            <option value="approved">{{ t("comments.statusFilter.approved") }}</option>
-            <option value="pending">{{ t("comments.statusFilter.pending") }}</option>
-            <option value="rejected">{{ t("comments.statusFilter.rejected") }}</option>
+          <select id="comment-edit-status" v-model="localForm.status" class="form-input">
+            <option value="approved">{{ t('comments.statusFilter.approved') }}</option>
+            <option value="pending">{{ t('comments.statusFilter.pending') }}</option>
+            <option value="rejected">{{ t('comments.statusFilter.rejected') }}</option>
           </select>
         </div>
         <div class="form-item">
           <label class="form-label" for="comment-edit-priority">
-            {{ t("comments.editModal.priority") }}
+            {{ t('comments.editModal.priority') }}
           </label>
           <input
             id="comment-edit-priority"
-            v-model.number="form.priority"
+            v-model.number="localForm.priority"
             class="form-input"
             type="number"
             min="1"
@@ -101,16 +86,11 @@
       </div>
       <div class="modal-actions">
         <button class="modal-btn secondary" type="button" @click="handleClose">
-          {{ t("comments.editModal.cancel") }}
+          {{ t('comments.editModal.cancel') }}
         </button>
-        <button
-          class="modal-btn primary"
-          type="button"
-          :disabled="saving"
-          @click="handleSubmit"
-        >
-          <span v-if="saving">{{ t("comments.editModal.saving") }}</span>
-          <span v-else>{{ t("comments.editModal.save") }}</span>
+        <button class="modal-btn primary" type="button" :disabled="saving" @click="handleSubmit">
+          <span v-if="saving">{{ t('comments.editModal.saving') }}</span>
+          <span v-else>{{ t('comments.editModal.save') }}</span>
         </button>
       </div>
     </div>
@@ -118,7 +98,8 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from "vue-i18n";
+import { ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
@@ -134,23 +115,34 @@ interface EditForm {
   priority: number;
 }
 
-defineProps<{
+const props = defineProps<{
   visible: boolean;
   form: EditForm | null;
   saving: boolean;
 }>();
 
+// 编辑在副本上进行，取消时不会污染父组件列表里的原始对象
+const localForm = ref<EditForm | null>(props.form ? { ...props.form } : null);
+watch(
+  () => props.form,
+  (value) => {
+    localForm.value = value ? { ...value } : null;
+  },
+);
+
 const emit = defineEmits<{
-  (e: "close"): void;
-  (e: "submit"): void;
+  (e: 'close'): void;
+  (e: 'submit', form: EditForm): void;
 }>();
 
 function handleClose() {
-  emit("close");
+  emit('close');
 }
 
 function handleSubmit() {
-  emit("submit");
+  if (localForm.value) {
+    emit('submit', { ...localForm.value });
+  }
 }
 </script>
 

@@ -8,6 +8,18 @@ export const FEATURE_ADMIN_LANGUAGE_KEY = 'admin_language';
 export const FEATURE_WIDGET_LANGUAGE_KEY = 'widget_language';
 export const FEATURE_EMOTION_JSON_KEY = 'comment_feature_emotion_json';
 
+// 与管理端 src/i18n.ts 的 SUPPORTED_LOCALES 保持一致；widget 额外支持 auto
+const ADMIN_LANGUAGES = ['zh-CN', 'zh-TW', 'en-US'];
+const WIDGET_LANGUAGES = [...ADMIN_LANGUAGES, 'auto'];
+
+export function normalizeAdminLanguage(value: string | null | undefined): string {
+	return typeof value === 'string' && ADMIN_LANGUAGES.includes(value) ? value : 'zh-CN';
+}
+
+export function normalizeWidgetLanguage(value: string | null | undefined): string {
+	return typeof value === 'string' && WIDGET_LANGUAGES.includes(value) ? value : 'auto';
+}
+
 export type FeatureSettings = {
 	enableCommentLike: boolean;
 	enableImageLightbox: boolean;
@@ -76,8 +88,9 @@ export async function loadFeatureSettings(env: Bindings): Promise<FeatureSetting
 	const enableImageLightbox = enableImageLightboxRaw === '1';
 
 	const commentPlaceholder = map.get(FEATURE_COMMENT_PLACEHOLDER_KEY);
-	const adminLanguage = map.get(FEATURE_ADMIN_LANGUAGE_KEY);
-	const widgetLanguage = map.get(FEATURE_WIDGET_LANGUAGE_KEY);
+	// 历史脏数据（已下线语言码）在读取时归一，避免下发给 widget
+	const adminLanguage = normalizeAdminLanguage(map.get(FEATURE_ADMIN_LANGUAGE_KEY));
+	const widgetLanguage = normalizeWidgetLanguage(map.get(FEATURE_WIDGET_LANGUAGE_KEY));
 	const emotionJson = map.get(FEATURE_EMOTION_JSON_KEY) ?? '';
 
 	let visibleDomains: string[] | undefined;

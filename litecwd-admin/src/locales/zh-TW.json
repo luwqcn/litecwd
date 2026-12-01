@@ -92,7 +92,8 @@
         "source": {
           "litecwd": "LiteCWD (.json)",
           "twikoo": "Twikoo (.json)",
-          "artalk": "Artalk (.json)"
+          "artalk": "Artalk (.json)",
+          "valine": "Valine (.jsonl)"
         }
       },
       "config": {
@@ -136,6 +137,24 @@
         "download": "下載",
         "delete": "刪除",
         "confirmDelete": "確定要刪除備份 {file} 嗎？",
+        "autoBackup": "自動備份",
+        "autoBackupHint": "開啟後依計劃自動備份到 S3",
+        "backupFrequency": "備份頻率",
+        "freqHour": "每小時",
+        "freqHalfDay": "每半天",
+        "freqDay": "每天",
+        "freqWeek": "每週",
+        "freqMonth": "每月",
+        "backupWeekday": "星期",
+        "backupMonthDay": "日期",
+        "monthEnd": "月末",
+        "backupTime": "備份時間點（北京時間）",
+        "backupRetention": "備份保留份數",
+        "backupRetentionHint": "超出後自動刪除最舊的；0 表示不清理",
+        "backupStatus": "備份狀態",
+        "lastBackup": "上次備份",
+        "nextBackup": "下次執行",
+        "never": "從未",
         "deleteSuccess": "刪除成功"
       }
     },
@@ -154,6 +173,7 @@
     },
     "messages": {
       "exportSuccess": "導出成功",
+      "loadFailed": "設定載入失敗，請重新整理重試",
       "exportFailed": "導出失敗",
       "fileReadFailed": "讀取文件失敗",
       "jsonParseFailed": "JSON 解析失敗，請檢查文件格式",
@@ -170,7 +190,18 @@
       "prefixAdded": "已添加前綴，繼續導入...",
       "skipPrefix": "用戶跳過前綴添加",
       "readFileFailedLog": "讀取文件失敗",
-      "importCommentsDone": "導入完成: {message}"
+      "importCommentsDone": "導入完成: {message}",
+      "importCancelled": "匯入已取消",
+      "siteIdSelected": "已選擇站點: {siteId}"
+    },
+    "siteIdModal": {
+      "cancel": "取消",
+      "confirm": "確認匯入",
+      "customLabel": "自訂站點 ID（留空則使用上方選擇的站點）",
+      "customPlaceholder": "輸入自訂站點 ID",
+      "desc": "請選擇匯入留言所屬的站點 ID，或輸入自訂站點 ID。",
+      "selectLabel": "選擇站點",
+      "title": "選擇目標站點"
     }
   },
   "comments": {
@@ -322,6 +353,24 @@
       "saveSuccess": "保存成功",
       "saveFailed": "保存失敗",
       "loading": "加載中..."
+    }
+  },
+  "common": {
+    "loading": "載入中...",
+    "saveFailed": "儲存失敗",
+    "saveSuccess": "儲存成功",
+    "login": {
+      "subtitle": "簡潔的自託管留言系統管理面板",
+      "apiUrl": "API 位址",
+      "adminName": "管理員帳號",
+      "password": "密碼",
+      "showPassword": "顯示密碼",
+      "hidePassword": "隱藏密碼",
+      "submitting": "登入中...",
+      "submit": "登入",
+      "errorApiUrl": "請輸入 API 位址",
+      "errorCredentials": "請輸入帳號和密碼",
+      "errorFailed": "登入失敗"
     }
   }
 }

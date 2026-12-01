@@ -10,6 +10,7 @@ import { getComments } from './api/public/getComments';
 import { postComment } from './api/public/postComment';
 import { verifyAdminKey } from './api/public/verifyAdminKey';
 import { adminLogin } from './api/admin/login';
+import { adminLogout } from './api/admin/logout';
 import { deleteComment } from './api/admin/deleteComment';
 import { listComments } from './api/admin/listComments';
 import { exportComments } from './api/admin/exportComments';
@@ -38,6 +39,7 @@ import { getS3Settings, updateS3Settings } from './api/admin/s3Settings';
 import { triggerS3Backup, listS3Backups, deleteS3BackupHandler, downloadS3BackupHandler } from './api/admin/triggerS3Backup';
 import { telegramWebhook } from './api/telegram/webhook';
 import { ensureSchema } from './utils/dbMigration';
+import { runScheduledBackup } from './utils/s3Backup';
 
 const app = new Hono<{ Bindings: Bindings }>();
 const VERSION = `${packageJson.version}`;
@@ -285,6 +287,7 @@ app.get('/api/config/comments', async (c) => {
 
 app.post('/admin/login', adminLogin);
 app.use('/admin/*', adminAuth);
+app.post('/admin/logout', adminLogout);
 app.delete('/admin/comments/delete', deleteComment);
 app.get('/admin/comments/list', listComments);
 app.get('/admin/comments/export', exportComments);
@@ -500,4 +503,15 @@ app.post('/admin/comments/block-email', async (c) => {
 	}
 });
 
-export default app;
+export default {
+	fetch: (request: Request, env: Bindings, ctx: ExecutionContext) => app.fetch(request, env, ctx),
+
+	async scheduled(controller: ScheduledController, env: Bindings) {
+		try {
+			const result = await runScheduledBackup(env, controller.scheduledTime);
+			console.log('[s3-backup] scheduled', result);
+		} catch (error) {
+			console.error('[s3-backup] scheduled failed', error);
+		}
+	},
+};

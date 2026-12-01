@@ -137,6 +137,24 @@
         "download": "Download",
         "delete": "Delete",
         "confirmDelete": "Are you sure you want to delete backup {file}?",
+        "autoBackup": "Auto backup",
+        "autoBackupHint": "Run scheduled backups to S3",
+        "backupFrequency": "Frequency",
+        "freqHour": "Hourly",
+        "freqHalfDay": "Twice a day",
+        "freqDay": "Daily",
+        "freqWeek": "Weekly",
+        "freqMonth": "Monthly",
+        "backupWeekday": "Weekday",
+        "backupMonthDay": "Day of month",
+        "monthEnd": "End of month",
+        "backupTime": "Backup time (Beijing time)",
+        "backupRetention": "Retained backups",
+        "backupRetentionHint": "Oldest backups are removed when the limit is exceeded; 0 keeps all",
+        "backupStatus": "Backup status",
+        "lastBackup": "Last backup",
+        "nextBackup": "Next run",
+        "never": "Never",
         "deleteSuccess": "Deleted successfully"
       }
     },
@@ -152,8 +170,19 @@
       "cancel": "Cancel",
       "confirm": "Import"
     },
+    "prefixModal": {
+      "title": "URLs missing a prefix detected",
+      "descPart1": "Detected ",
+      "descPart2": " comments whose URLs lack a domain prefix (http/https).",
+      "descPart3": "Add it uniformly during import?",
+      "label": "Domain prefix (e.g. https://example.me)",
+      "placeholder": "Enter a domain prefix",
+      "confirm": "Add and import",
+      "skip": "Import directly (without prefix)"
+    },
     "messages": {
       "exportSuccess": "Export Success",
+      "loadFailed": "Failed to load settings, please refresh",
       "exportFailed": "Export Failed",
       "fileReadFailed": "File Read Failed",
       "jsonParseFailed": "JSON Parse Failed",
@@ -168,7 +197,11 @@
       "siteIdSelected": "Site selected: {siteId}",
       "importCancelled": "Import cancelled",
       "readFileFailedLog": "Read file failed",
-      "importCommentsDone": "Import Done: {message}"
+      "importCommentsDone": "Import Done: {message}",
+      "detectMissingPrefix": "Detected {count} URLs missing a prefix, waiting for confirmation...",
+      "prefixAdded": "Prefix added, continuing import...",
+      "prefixRequired": "Please enter a URL prefix",
+      "skipPrefix": "User skipped adding a prefix"
     }
   },
   "comments": {
@@ -315,11 +348,29 @@
       "adminLanguageHint": "Language for the admin panel.",
       "save": "Save",
       "saving": "Saving..."
+    },
+    "common": {
+      "loading": "Loading...",
+      "saveSuccess": "Saved successfully",
+      "saveFailed": "Save failed"
     }
   },
   "common": {
     "saveSuccess": "Saved Successfully",
     "saveFailed": "Save Failed",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "login": {
+      "subtitle": "A simple self-hosted comment system admin panel",
+      "apiUrl": "API URL",
+      "adminName": "Admin account",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submitting": "Signing in...",
+      "submit": "Sign in",
+      "errorApiUrl": "Please enter the API URL",
+      "errorCredentials": "Please enter your account and password",
+      "errorFailed": "Sign-in failed"
+    }
   }
 }

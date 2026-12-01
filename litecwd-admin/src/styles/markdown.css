@@ -54,12 +54,14 @@
   margin: 0 0 8px;
 }
 
-.cell-content-text li+li {
+.cell-content-text li + li {
   margin-top: 4px;
 }
 
 .cell-content-text code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
   font-size: 0.9em;
   background: var(--litecwd-bg-secondary, #f6f8fa);
   padding: 0.2em 0.4em;
