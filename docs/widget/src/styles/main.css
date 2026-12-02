@@ -184,6 +184,74 @@
   border-color: var(--litecwd-error);
 }
 
+/* ========== 文本框渲染层 ==========
+   文本框里存的是 <img class="tk-owo-emotion" ...> 源码，直接显示就是一串
+   HTML。这里把输入框的文字变透明（只剩光标和选区），同位置叠一层镜像
+   把文字转义、把表情标签画成图片，做到「输入框里看得见表情」。 */
+.litecwd-textarea-wrap {
+  display: grid;
+}
+
+.litecwd-textarea-wrap > textarea,
+.litecwd-textarea-mirror {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.litecwd-textarea-wrap > textarea {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--litecwd-text);
+}
+
+/* placeholder 要单独把颜色还回来，否则跟着一起透明 */
+.litecwd-textarea-wrap > textarea::placeholder {
+  color: var(--litecwd-text-secondary);
+  -webkit-text-fill-color: var(--litecwd-text-secondary);
+}
+
+.litecwd-textarea-wrap > textarea:focus::placeholder {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.litecwd-textarea-mirror {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: var(--litecwd-text);
+  border: 1px solid transparent;
+  border-radius: var(--litecwd-radius);
+  font-family: inherit;
+}
+
+/* 与各自文本框的排版参数保持一致，否则文字会错位 */
+.litecwd-form-field .litecwd-textarea-mirror {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--litecwd-font-size-input, 0.875rem);
+  line-height: 1.6;
+}
+
+.litecwd-reply-textarea-wrap .litecwd-textarea-mirror {
+  padding: 0.625rem 0.875rem;
+  font-size: var(--litecwd-font-size-input, 1rem);
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+.litecwd-preview-emotion {
+  width: 1.35em;
+  height: 1.35em;
+  margin: 0 0.1em;
+  vertical-align: -0.3em;
+  object-fit: contain;
+}
+
 .litecwd-form-field textarea {
   resize: vertical;
   min-height: 6.875rem;

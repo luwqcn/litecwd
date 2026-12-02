@@ -6,7 +6,7 @@ import { Component } from './Component.js';
 import { AdminAuthModal } from './AdminAuthModal.js';
 import { EmotionPicker } from './EmotionPicker.js';
 import { auth } from '../utils/auth.js';
-import { insertTextAtCursor } from '../utils/emotions.js';
+import { insertTextAtCursor, syncEmotionPreview } from '../utils/emotions.js';
 
 const DEFAULT_PLACEHOLDER = '雁过留痕...';
 
@@ -111,15 +111,29 @@ export class CommentForm extends Component {
 							className: 'litecwd-form-field',
 							children: [
 								this.createTextElement('label', this.t('writeComment'), 'litecwd-form-label'),
-								this.createElement('textarea', {
-									className: `litecwd-form-textarea ${formErrors.content ? 'litecwd-input-error' : ''}`,
-									attributes: {
-										rows: 4,
-										placeholder: placeholderText,
-										disabled: submitting,
-										onInput: (e) => this.handleFieldChange('content', e.target.value),
-										onKeydown: (e) => this.handleContentKeydown(e),
-									},
+								this.createElement('div', {
+									className: 'litecwd-textarea-wrap',
+									children: [
+										this.createElement('textarea', {
+											className: `litecwd-form-textarea ${formErrors.content ? 'litecwd-input-error' : ''}`,
+											attributes: {
+												rows: 4,
+												placeholder: placeholderText,
+												disabled: submitting,
+												onInput: (e) => {
+													this.handleFieldChange('content', e.target.value);
+													syncEmotionPreview(e.target);
+												},
+												onScroll: (e) => syncEmotionPreview(e.target),
+												onKeydown: (e) => this.handleContentKeydown(e),
+											},
+										}),
+										// 文字与表情的渲染层：输入框里的文字透明，靠这层显示
+										this.createElement('div', {
+											className: 'litecwd-textarea-mirror',
+											attributes: { 'aria-hidden': 'true' },
+										}),
+									],
 								}),
 								...(formErrors.content ? [this.createTextElement('span', formErrors.content, 'litecwd-error-text')] : []),
 							],
@@ -283,7 +297,9 @@ export class CommentForm extends Component {
 		}
 
 		// 查找并更新/移除错误提示元素
-		const parent = element.parentElement;
+		// 文本框外面多套了一层渲染镜像，错误提示挂在 .litecwd-form-field 上，
+		// 不能只看 parentElement
+		const parent = element.closest('.litecwd-form-field') || element.parentElement;
 		let errorSpan = parent.querySelector('.litecwd-error-text');
 		if (error) {
 			if (!errorSpan) {
@@ -346,7 +362,10 @@ export class CommentForm extends Component {
 		if (nameInput) nameInput.value = form.name || '';
 		if (emailInput) emailInput.value = form.email || '';
 		if (urlInput) urlInput.value = form.url || '';
-		if (contentTextarea) contentTextarea.value = form.content || '';
+		if (contentTextarea) {
+			contentTextarea.value = form.content || '';
+			syncEmotionPreview(contentTextarea);
+		}
 	}
 
 	handleFieldChange(field, value) {
@@ -373,6 +392,7 @@ export class CommentForm extends Component {
 
 		const nextValue = insertTextAtCursor(textarea, item.insertValue);
 		this.handleFieldChange('content', nextValue);
+		syncEmotionPreview(textarea);
 		textarea.focus();
 	}
 

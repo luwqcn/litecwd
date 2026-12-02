@@ -4,7 +4,7 @@
 
 import { Component } from './Component.js';
 import { EmotionPicker } from './EmotionPicker.js';
-import { insertTextAtCursor } from '../utils/emotions.js';
+import { insertTextAtCursor, syncEmotionPreview } from '../utils/emotions.js';
 
 const DEFAULT_PLACEHOLDER = '雁过留痕...';
 
@@ -76,15 +76,29 @@ export class ReplyEditor extends Component {
 					: []),
 
 				// 文本框
-				this.createElement('textarea', {
-					className: 'litecwd-reply-textarea',
-					attributes: {
-						rows: 3,
-						placeholder: placeholderText,
-						disabled: this.props.submitting,
-						onInput: (e) => this.handleInput(e),
-						onKeydown: (e) => this.handleTextareaKeydown(e),
-					},
+				this.createElement('div', {
+					className: 'litecwd-textarea-wrap litecwd-reply-textarea-wrap',
+					children: [
+						this.createElement('textarea', {
+							className: 'litecwd-reply-textarea',
+							attributes: {
+								rows: 3,
+								placeholder: placeholderText,
+								disabled: this.props.submitting,
+								onInput: (e) => {
+									this.handleInput(e);
+									syncEmotionPreview(e.target);
+								},
+								onScroll: (e) => syncEmotionPreview(e.target),
+								onKeydown: (e) => this.handleTextareaKeydown(e),
+							},
+						}),
+						// 文字与表情的渲染层：输入框里的文字透明，靠这层显示
+						this.createElement('div', {
+							className: 'litecwd-textarea-mirror',
+							attributes: { 'aria-hidden': 'true' },
+						}),
+					],
 				}),
 
 				// 错误提示
@@ -141,6 +155,7 @@ export class ReplyEditor extends Component {
 		const textarea = root.querySelector('textarea');
 		if (textarea) {
 			textarea.value = this.state.content;
+			syncEmotionPreview(textarea);
 		}
 
 		this.elements.root = root;
@@ -193,6 +208,7 @@ export class ReplyEditor extends Component {
 			const textarea = this.elements.root?.querySelector('.litecwd-reply-textarea');
 			if (textarea) {
 				textarea.value = this.state.content;
+				syncEmotionPreview(textarea);
 			}
 		}
 
@@ -234,6 +250,7 @@ export class ReplyEditor extends Component {
 		}
 
 		this.state.content = insertTextAtCursor(textarea, item.insertValue);
+		syncEmotionPreview(textarea);
 		if (this.props.onUpdate) {
 			this.props.onUpdate(this.state.content);
 		}
