@@ -157,9 +157,19 @@ export class ReplyEditor extends Component {
 	 */
 	renderEmotionPicker(root) {
 		const groups = Array.isArray(this.props.emotionGroups) ? this.props.emotionGroups : [];
-		const pickerContainer = root.querySelector('.litecwd-emotion-picker-container');
-		if (!pickerContainer || !groups.length) {
+		const pickerContainer = root && root.querySelector('.litecwd-emotion-picker-container');
+
+		// 同 CommentForm：表情包异步到达后要能补挂，先清掉上一份避免叠加
+		if (this.emotionPicker) {
+			this.emotionPicker.destroy();
 			this.emotionPicker = null;
+		}
+		if (!pickerContainer) {
+			return;
+		}
+		pickerContainer.innerHTML = '';
+
+		if (!groups.length) {
 			return;
 		}
 
@@ -172,6 +182,11 @@ export class ReplyEditor extends Component {
 	}
 
 	updateProps(prevProps) {
+		// 表情包异步到达时补挂表情按钮
+		if (this.props.emotionGroups !== prevProps.emotionGroups && this.elements.root) {
+			this.renderEmotionPicker(this.elements.root);
+		}
+
 		// 如果外部传入的 content 变化，更新内部状态
 		if (this.props.content !== this.state.content && this.props.content !== prevProps?.content) {
 			this.state.content = this.props.content;

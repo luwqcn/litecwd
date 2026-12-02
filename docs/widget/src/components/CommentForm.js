@@ -164,9 +164,19 @@ export class CommentForm extends Component {
 	 */
 	renderEmotionPicker(root) {
 		const groups = Array.isArray(this.props.emotionGroups) ? this.props.emotionGroups : [];
-		const pickerContainer = root.querySelector('.litecwd-emotion-picker-container');
-		if (!pickerContainer || !groups.length) {
+		const pickerContainer = root && root.querySelector('.litecwd-emotion-picker-container');
+
+		// 表情包在空闲时才异步到达，这里可能被调用第二次；先拆掉上一份，免得按钮叠出来
+		if (this.emotionPicker) {
+			this.emotionPicker.destroy();
 			this.emotionPicker = null;
+		}
+		if (!pickerContainer) {
+			return;
+		}
+		pickerContainer.innerHTML = '';
+
+		if (!groups.length) {
 			return;
 		}
 
@@ -179,6 +189,11 @@ export class CommentForm extends Component {
 	}
 
 	updateProps(prevProps) {
+		// 表单只在 render() 里挂表情按钮，而表情包是异步到的，这里补挂一次
+		if (this.props.emotionGroups !== prevProps.emotionGroups && this.elements.root) {
+			this.renderEmotionPicker(this.elements.root);
+		}
+
 		// 只在非提交状态时同步表单数据（避免覆盖用户正在输入的内容）
 		if (!this.props.submitting && this.props.form !== prevProps.form) {
 			// 保留当前正在输入的内容
