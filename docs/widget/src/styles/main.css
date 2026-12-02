@@ -203,6 +203,8 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   caret-color: var(--litecwd-text);
+  /* 滚动条会吃掉文本框的可用宽度；固定预留，镜像层才能跟它换行一致 */
+  scrollbar-gutter: stable;
 }
 
 /* placeholder 要单独把颜色还回来，否则跟着一起透明 */
@@ -221,6 +223,7 @@
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  scrollbar-gutter: stable;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
