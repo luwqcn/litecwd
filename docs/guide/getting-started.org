@@ -1,0 +1,87 @@
+#+TITLE: 快速开始
+#+DESCRIPTION: LiteCWD 留言系统是 CWD 的轻量精简版，基于 Cloudflare Workers + D1 运行在全球边缘网络上，无需自建服务器。
+
+*LiteCWD 留言系统*是 [[https://github.com/anghunk/cwd][CWD]] 的轻量精简版，基于 Cloudflare Workers + D1 运行在全球边缘网络上，无需自建服务器。
+
+数据存储在 Cloudflare D1 数据库中，通过 Worker 与数据库交互。根据对 Cloudflare 免费计划的分析，LiteCWD 的部署成本为零。
+
+* 与 CWD 的区别
+
+LiteCWD 面向「自用、要快」的场景，做了如下精简：
+
+| 项目 | CWD | LiteCWD |
+| 人机验证（Turnstile） | ✅ | ❌ 已移除 |
+| 文章点赞 | ✅ | ❌ 已移除 |
+| 留言点赞 | ✅ | ✅ 保留 |
+| 表情选择器 | ✅ | ✅ 保留（可自定义表情包） |
+| 界面语言 | 15 种 | 3 种（简体中文 / 繁体中文 / 英文） |
+| Markdown 前端预览 | ✅ | ❌ 已移除（改为后端渲染） |
+| 样式 | 默认 | 重新设计的暖调纸墨风 |
+| 组件体积（UMD） | ~183 KB | ~86 KB（gzip ~21 KB） |
+
+功能上，留言管理、嵌套回复、审核、IP / 邮箱黑名单、邮件通知、Telegram 通知、S3 自动备份、访问统计、数据迁移都保留了。
+
+* 免费额度
+
+| 指标 | 免费每日额度 | 单次消耗 | 理论极限 |
+| 行读取 | 500 万 | ~5 次/次访问 | 100 万次页面访问 |
+| 行写入 | 10 万 | ~2 次/次访问 | 5 万次页面访问 |
+| 存储 | 5GB | 1-2KB/留言 | 250 万 + 留言 |
+
+#+BEGIN_NOTE
+对个人博客或中小型站点来说，免费计划完全够用。
+#+END_NOTE
+
+* 特性
+
+- ⚡️ *极速响应*：基于 Cloudflare 全球边缘网络，组件 UMD 包 gzip 后约 21 KB
+- 🔒 *安全可靠*：管理员鉴权、管理员留言密钥、CORS 保护、IP / 邮箱黑名单
+- 🎨 *样式隔离*：组件运行在 Shadow DOM 中，不受宿主站点样式影响，自带暖调纸墨风
+- 💬 *完整留言体系*：嵌套回复、分页、留言点赞、图片灯箱、表情包、Markdown（后端渲染）
+- 🔧 *管理后台*：留言审核、置顶、编辑、数据看板、多站点切换
+- 📧 *通知*：邮件通知（SMTP）与 Telegram 通知，Telegram 内可直接批准待审核留言
+- 🔄 *数据迁移*：支持导入 Twikoo / Artalk / Valine(LeanCloud) 的留言数据
+- 💾 *自动备份*：按 Cron 定时把数据备份到 S3 兼容存储
+
+* 前置要求
+
+- Node.js 20+
+- Cloudflare 账号
+- Wrangler CLI（通过 =npx wrangler= 调用，无需全局安装）
+
+* 三步部署
+
+** 1. 后端（必需）
+
+#+BEGIN_SRC bash
+git clone https://github.com/luwqcn/litecwd
+cd litecwd-api
+npm install
+#+END_SRC
+
+创建 D1 数据库与 KV 命名空间，配置 =wrangler.jsonc= 后部署，详见[[./backend-config.html][后端配置]]。
+
+** 2. 管理后台（可选）
+
+#+BEGIN_SRC bash
+cd litecwd-admin
+npm install
+npm run deploy
+#+END_SRC
+
+也可以使用作者部署的在线后台，登录时填入你自己的 API 地址即可。
+
+** 3. 引入留言组件
+
+#+BEGIN_SRC html
+<div id="comments"></div>
+<script src="/path/to/litecwd.js"></script>
+<script>
+	new LiteCWDComments({
+		el: '#comments',
+		apiBaseUrl: 'https://your-api.example.com',
+	}).mount();
+</script>
+#+END_SRC
+
+完整参数与框架示例见[[./frontend-config.html][前端配置]]。

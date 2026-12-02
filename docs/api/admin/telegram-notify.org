@@ -1,0 +1,79 @@
+#+TITLE: Telegram 通知设置
+#+DESCRIPTION: Telegram 通知设置接口用于获取和更新 Telegram 机器人的配置，包括 Bot Token、Chat ID 以及 Webhook 设置。
+
+Telegram 通知设置接口用于获取和更新 Telegram 机器人的配置，包括 Bot Token、Chat ID 以及 Webhook 设置。
+
+所有接口都需要在请求头中携带 Bearer Token。
+
+#+BEGIN_SRC http
+Authorization: Bearer <token>
+#+END_SRC
+
+* 1.1 获取 Telegram 配置
+
+#+BEGIN_SRC text
+GET /admin/settings/telegram
+#+END_SRC
+
+获取当前的 Telegram 通知配置。
+
+- 方法：=GET=
+- 路径：=/admin/settings/telegram=
+- 鉴权：需要（Bearer Token）
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+	"botToken": "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11",
+	"chatId": "123456789",
+	"notifyEnabled": true
+}
+#+END_SRC
+
+* 1.2 更新 Telegram 配置
+
+#+BEGIN_SRC text
+PUT /admin/settings/telegram
+#+END_SRC
+
+更新 Telegram 通知配置。
+
+- 方法：=PUT=
+- 路径：=/admin/settings/telegram=
+- 鉴权：需要（Bearer Token）
+
+*请求体*
+
+#+BEGIN_SRC json
+{
+	"botToken": "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11",
+	"chatId": "123456789",
+	"notifyEnabled": true
+}
+#+END_SRC
+
+* 1.3 一键设置 Webhook
+
+#+BEGIN_SRC text
+POST /admin/settings/telegram/setup
+#+END_SRC
+
+自动设置 Telegram Webhook URL。此接口会使用当前 Worker 的域名构建 Webhook URL 并调用 Telegram API。
+
+- 方法：=POST=
+- 路径：=/admin/settings/telegram/setup=
+- 鉴权：需要（Bearer Token）
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+	"message": "Webhook 设置成功",
+	"webhookUrl": "https://your-domain.com/api/telegram/webhook"
+}
+#+END_SRC

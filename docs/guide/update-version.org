@@ -1,0 +1,48 @@
+#+TITLE: 更新部署
+#+DESCRIPTION: 重新拉取 GitHub 项目代码。
+
+重新拉取 GitHub 项目代码。
+
+* 后端更新
+
+接口逻辑相关的更新，需要重新部署到 Cloudflare Workers.
+
+#+BEGIN_SRC text
+cd litecwd-api
+npm install
+npm run deploy
+#+END_SRC
+
+重新部署到 Cloudflare Workers.
+
+* 前端更新
+
+** 管理后台
+
+如果用的是现成的在线后台（=cwd.weiqiang.org= / =litecwd-admin.pages.dev=），一般不需要更新，作者会跟进部署。
+
+#+BEGIN_WARNING
+需要留意版本错配：后台先升级、API 还是旧版时，后台可能调不到新接口导致报错。升级时先更 API，再更后台。
+#+END_WARNING
+
+自己部署的情形：
+
+#+BEGIN_SRC bash
+cd litecwd-admin
+npm install
+npm run build
+#+END_SRC
+
+把 =dist/= 更新到你托管的地方（Cloudflare Pages、GitHub Pages、Netlify 等）。如果是用 Git 集成部署到 Pages，推送代码就会自动重建，不用手动上传。
+
+** 留言端
+
+组件没有发布到 npm，更新时要重新构建并替换站点上的 =litecwd.js=：
+
+#+BEGIN_SRC bash
+cd docs/widget
+npm install
+npm run build
+#+END_SRC
+
+然后把新的 =dist/litecwd.js= 覆盖到站点静态目录。如果用了带版本号的 CDN 地址，记得同步改版本号，否则浏览器和 CDN 会继续用旧缓存。

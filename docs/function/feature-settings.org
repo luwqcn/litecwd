@@ -1,0 +1,99 @@
+#+TITLE: 功能开关
+#+DESCRIPTION: 在管理后台「设置 → 功能开关」中，可以控制前台组件的功能与个性化配置。这一页的设置在保存后会通过 GET /api/config/comments 下发给组件，前端实例化时的同名参数会被这里的值覆盖。
+
+在管理后台「设置 → 功能开关」中，可以控制前台组件的功能与个性化配置。这一页的设置在保存后会通过 =GET /api/config/comments= 下发给组件，*前端实例化时的同名参数会被这里的值覆盖*。
+
+* 点赞功能
+
+** 留言点赞
+
+控制是否启用留言点赞。开启后访客可以对单条留言点赞，同一条留言在同一浏览器里只能点一次（记录在 localStorage）。
+
+默认开启。
+
+* 图片预览
+
+** 图片灯箱预览
+
+控制留言内容里的图片是否可点击放大。开启后点击图片弹出大图，再次点击关闭。
+
+默认关闭。
+
+* 个性化设置
+
+** 留言框提示文案（Placeholder）
+
+自定义留言输入框的提示文字。
+
+- 支持换行
+- 留空则使用默认文案「雁过留痕...」
+
+示例：
+
+- 欢迎留下你的想法，我会认真回复每一条留言。
+- 有问题可以直接在这里问，看到就会回。
+
+** 组件语言
+
+选择前台留言组件的默认语言：
+
+| 选项 | 说明 |
+| =自动（跟随浏览器）= | 英文浏览器用英文，其余用简体中文 |
+| =简体中文=（=zh-CN=） | 固定简体中文 |
+| =繁体中文=（=zh-TW=） | 固定繁体中文 |
+| =English=（=en-US=） | 固定英文 |
+
+这个值只在站点没有通过 =lang= 参数指定语言时生效。优先级：前端 =lang= > 这里的设置 > 浏览器语言。
+
+** 表情 JSON
+
+填写一个 *OwO 格式的 JSON 文件地址*（不是把 JSON 内容粘进来），组件挂载后会去拉取它来渲染表情面板。留空则不显示表情按钮。
+
+地址格式要求：
+
+- 必须以 =http://=、=https://= 或 =/= 开头
+- 路径必须以 =.json= 结尾（带 =?v=1= 这类查询串也可以）
+
+两种用法：
+
+#+BEGIN_SRC text
+# 用别人托管好的表情包
+https://cwd.js.org/emotion/OwO.json
+
+# 放在自己站点根目录（同源，推荐）
+/emotion/OwO.json
+#+END_SRC
+
+#+BEGIN_WARNING
+同源路径是相对*博客页面*解析的，不是相对 API 域名。所以 =/emotion/OwO.json= 里的文件和图片要放在你的博客站点上，而不是 Worker 上。跨域使用别人的 JSON 时，对方服务器需要带 =Access-Control-Allow-Origin=。
+#+END_WARNING
+
+JSON 结构（顶层 key 就是面板上的分组名）：
+
+#+BEGIN_SRC json
+{
+  "颜文字": {
+    "type": "emoticon",
+    "container": [
+      { "icon": "OωO", "text": "惊讶" },
+      { "icon": "(๑•̀ㅁ•́ฅ)", "text": "Hi" }
+    ]
+  },
+  "小表情": {
+    "type": "image",
+    "name": "twemoji",
+    "baseUrl": "/emotion/twemoji",
+    "container": [
+      { "icon": "smile", "text": "微笑", "url": "/emotion/twemoji/smile.png" }
+    ]
+  }
+}
+#+END_SRC
+
+- =type: "emoticon"=：点击插入 =icon= 文本
+- =type: "image"=：点击插入 =<img class="tk-owo-emotion">=，后端 XSS 白名单只放行这个 class，改了就显示不出来
+- =icon= 必填，=text= 是悬停提示
+- 图片地址优先级：=item.url= → =baseUrl= + =/= + =icon= + =.png= → =/emotion/<name>/<icon>.png=
+- =name= 和 =icon= 拼路径时只保留 =[a-zA-Z0-9_-]=，中文名会被洗空，这时必须显式写 =url=
+
+仓库里的 =emotion/= 目录带了生成脚本：把图片放进 =emotion/twemoji/=、=emotion/aru/= 之类的子目录，跑 =node emotion/generate-owo.cjs= 就会扫出新的 =OwO.json=。

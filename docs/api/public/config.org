@@ -1,0 +1,68 @@
+#+TITLE: 配置接口
+#+DESCRIPTION: 获取留言系统对前端公开的配置。组件挂载时会先请求这个接口，把后台设置合并进运行时配置。
+
+获取留言系统对前端公开的配置。组件挂载时会先请求这个接口，把后台设置合并进运行时配置。
+
+* 获取配置
+
+#+BEGIN_SRC text
+GET /api/config/comments
+#+END_SRC
+
+- 方法：=GET=
+- 路径：=/api/config/comments=
+- 鉴权：不需要
+- 查询参数：无
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "adminEmail": "admin@example.com",
+  "adminBadge": "博主",
+  "avatarPrefix": "https://cravatar.cn/avatar",
+  "adminEnabled": true,
+  "allowedDomains": ["example.com"],
+  "requireReview": false,
+  "enableCommentLike": true,
+  "enableImageLightbox": false,
+  "commentPlaceholder": "雁过留痕...",
+  "widgetLanguage": "auto",
+  "adminLanguage": "zh-CN",
+  "emotionJson": "/emotion/OwO.json"
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名                | 类型             | 说明                                                             |
+| =adminEmail=          | string \| null   | 博主邮箱，匹配这条邮箱的留言显示博主标识，并触发管理员密钥验证        |
+| =adminBadge=          | string \| null   | 博主标识文字，例如 ="博主"=；为空时组件用默认图标                    |
+| =avatarPrefix=        | string \| null   | 头像服务前缀，例如 Cravatar 或 Gravatar 镜像地址                    |
+| =adminEnabled=        | boolean          | 是否显示博主标识                                                 |
+| =allowedDomains=      | string[]         | 允许调用组件的域名列表，空数组表示不限制                            |
+| =requireReview=       | boolean          | 新留言是否先审核再显示                                            |
+| =enableCommentLike=   | boolean          | 是否启用留言点赞（缺省为 =true=）                                  |
+| =enableImageLightbox= | boolean          | 是否启用图片灯箱（缺省为 =false=）                                 |
+| =commentPlaceholder=  | string           | 留言框占位文案，响应里没有该字段时组件用内置的「雁过留痕...」         |
+| =widgetLanguage=      | string           | 组件默认语言：=zh-CN= / =zh-TW= / =en-US= / =auto=                |
+| =adminLanguage=       | string           | 管理后台语言，只有后台会读                                        |
+| =emotionJson=         | string           | 表情包 JSON 地址，为空字符串表示不显示表情按钮                      |
+
+补充说明：
+
+- 未配置的项可能*不出现在响应里*（而不是返回 =null=），前端需要按缺省值处理。比如没填留言占位文案时就没有 =commentPlaceholder= 字段。
+- =blockedIps=、=blockedEmails= 属于风控配置，不会下发。
+- 这个接口不区分站点，多站点共用同一份配置；站点差异只体现在留言数据上。
+
+*错误响应*
+
+- 状态码：=500=
+
+#+BEGIN_SRC json
+{
+  "message": "加载留言配置失败"
+}
+#+END_SRC

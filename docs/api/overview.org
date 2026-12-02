@@ -1,0 +1,66 @@
+#+TITLE: API 概览
+#+DESCRIPTION: - 接口地址：https://your-worker-api.workers.dev 或你的自定义域名
+
+* 基础信息
+
+- *接口地址*：=https://your-worker-api.workers.dev= 或你的自定义域名
+- *数据格式*：JSON（UTF-8 编码）
+- *风格*：RESTful，无 Cookie 会话，管理端认证走 =Authorization= 请求头
+- *跨域*：所有 =/api/*= 与 =/admin/*= 都返回 =Access-Control-Allow-Origin: *=，允许的请求头为 =Content-Type=、=Authorization=、=X-Site-Id=
+
+* 接口一览
+
+** 公开接口
+
+| 方法 | 路径 | 说明 |
+| GET | =/api/comments= | 获取某篇文章的留言列表（支持分页、嵌套、站点筛选） |
+| POST | =/api/comments= | 提交留言或回复 |
+| POST | =/api/comments/like= | 给留言点赞 |
+| DELETE | =/api/comments/like= | 取消点赞 |
+| POST | =/api/verify-admin= | 校验管理员留言密钥 |
+| POST | =/api/analytics/visit= | 记录一次页面访问 |
+| GET | =/api/analytics/pv= | 查询某页面的访问量 |
+| GET | =/api/config/comments= | 获取前台公开配置（博主信息、开关、语言、表情包等） |
+| POST | =/api/telegram/webhook= | Telegram 机器人回调（给按钮点击用，无需前端调用） |
+
+** 管理接口
+
+路径前缀 =/admin/*=，除 =POST /admin/login= 外都需要 Bearer Token。明细见[[./admin.html][管理员 API]]。
+
+- 留言：列表、状态、内容、置顶、删除、IP / 邮箱黑名单
+- 数据：留言导出导入、配置导出导入、统计导出导入、全量备份恢复
+- 设置：留言设置、功能设置、邮件通知、Telegram、S3、后台显示
+- 统计：留言统计、访问概览、访问明细、站点列表
+
+* 鉴权方式
+
+- 公开接口无需认证
+- 管理接口需要：
+
+#+BEGIN_SRC http
+Authorization: Bearer <token>
+#+END_SRC
+
+Token 通过 =POST /admin/login= 获取，有效期 *48 小时*，会话信息存在 Worker 的 KV（=LITECWD_AUTH_KV=）里，每次请求校验。登录失败次数过多会临时锁定该 IP。
+
+* 版本信息
+
+直接访问 Base URL（=/=），返回类似：
+
+#+BEGIN_SRC json
+{
+  "version": "0.1.1",
+  "data": "成功部署 LiteCWD 留言系统 API！"
+}
+#+END_SRC
+
+* HTTP 状态码
+
+| 状态码 | 说明 | 典型场景 |
+| 200 | 请求成功 | 正常查询、操作成功 |
+| 400 | 请求参数错误 | 缺少必填字段、JSON 格式不对、表情 JSON 地址不合法 |
+| 401 | 未授权 | 未带 Token / Token 失效；管理员留言未带密钥 |
+| 403 | 禁止访问 | IP 或邮箱在黑名单；验证失败次数过多被锁 |
+| 404 | 资源不存在 | 当前未显式使用 |
+| 429 | 请求过于频繁 | 同一 IP 10 秒内重复留言 |
+| 500 | 服务器内部错误 | 未捕获异常、数据库错误 |

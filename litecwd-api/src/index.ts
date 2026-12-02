@@ -262,7 +262,7 @@ app.use('/admin/*', async (c, next) => {
 
 app.get('/', (c) => {
 	c.header('Access-Control-Allow-Origin', '*');
-	return c.json({ version: VERSION, data: '成功部署 LiteCWD 留言系统 API！文档地址 https://cwd.js.org' });
+	return c.json({ version: VERSION, data: '成功部署 LiteCWD 留言系统 API！' });
 });
 
 app.get('/api/comments', getComments);

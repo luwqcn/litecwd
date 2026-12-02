@@ -1,0 +1,262 @@
+#+TITLE: 前端配置
+#+DESCRIPTION: 这里提供一套开箱即用的组件方案。个人开发者也可以根据 API 文档 自行编写前端。
+
+*这里提供一套开箱即用的组件方案。个人开发者也可以根据 [[../api/overview.html][API 文档]] 自行编写前端。*
+
+组件源码目录：=/docs/widget=
+
+* 获取组件产物
+
+组件包目前*没有发布到 npm*，所以 =unpkg= / =jsdelivr= 上的 =litecwd-widget= 链接不可用。请从仓库构建：
+
+#+BEGIN_SRC bash
+cd docs/widget
+npm install
+npm run build
+#+END_SRC
+
+产物在 =dist/= 下：
+
+| 文件 | 格式 | 用途 |
+| =litecwd.js= | UMD | =<script>= 直接引入，挂到 =window.LiteCWDComments= |
+| =litecwd.umd.js= | UMD | 与 =litecwd.js= 内容相同 |
+| =litecwd.es.js= | ESM | 打包器里 =import= 使用 |
+| =index.d.ts= | 类型声明 | TypeScript 类型提示 |
+
+把 =litecwd.js= 放到你站点的静态目录（例如 =/litecwd.js=），或者交给 CDN 托管，然后用下面的方式引入。
+
+* 组件特性
+
+组件基于 *Shadow DOM* 渲染，具备以下优势：
+
+- *样式隔离*：内置样式不会与宿主页面的样式冲突，也不会被 Bootstrap / Tailwind 之类的框架污染
+- *DOM 隔离*：组件内部结构独立，宿主页面的选择器影响不到
+- *自带外观*：默认就是暖调纸墨风，深浅色模式各自校准，开箱即用
+- *可覆盖*：需要微调时再通过 =customCssUrl= 注入样式表（可选）
+
+* 初始化
+
+#+BEGIN_SRC html
+<div id="comments"></div>
+<script src="/litecwd.js"></script>
+
+<script>
+	const comments = new LiteCWDComments({
+		el: '#comments', // 必填
+		apiBaseUrl: 'https://your-api.example.com', // 必填，换成你的 API 地址
+		postSlug: 'post-unique-id-001', // 选填，自定义留言标识符
+		siteId: 'blog', // 选填，推荐配置，用于多站点数据隔离
+		lang: 'auto', // 选填，组件语言
+	});
+	comments.mount();
+</script>
+#+END_SRC
+
+如果你的站点是多语言结构（例如 =/en/post/1= 和 =/zh/post/1=），或者不同路径需要共享同一份留言数据，可以通过 =postSlug= 手动指定唯一标识符；未指定时默认使用 =window.location.pathname=。
+
+** 参数说明
+
+| 参数           | 类型                    | 必填 | 默认值                     | 说明                                     |
+| =el=           | =string \| HTMLElement= | 是   | -                          | 挂载元素选择器或 DOM 元素                |
+| =apiBaseUrl=   | =string=                | 是   | -                          | API 基础地址                             |
+| =siteId=       | =string=                | 否   | -                          | 站点 ID，用于多站点数据隔离，推荐配置    |
+| =postSlug=     | =string=                | 否   | =window.location.pathname= | 自定义留言标识符，用于跨路径/多语言聚合  |
+| =lang=         | =string=                | 否   | =auto=                     | 组件语言，支持 =zh-CN=、=zh-TW=、=en-US=、=auto= |
+| =theme=        | ='light' \| 'dark'=     | 否   | ='light'=                  | 主题模式                                 |
+| =pageSize=     | =number=                | 否   | =20=                       | 每页显示留言数                           |
+| =customCssUrl= | =string=                | 否   | -                          | 追加到 Shadow DOM 底部的覆盖样式表       |
+| =emotionJson=  | =string \| object=      | 否   | -                          | 表情包 JSON 的链接或对象，留空则不显示表情按钮 |
+
+补充说明：
+
+- =postTitle=、=postUrl= 不需要传，组件会自动取 =document.title= 与当前页面 URL。
+- 当前版本*没有* =enableCommentLike= / =enableImageLightbox= 这类前端开关。留言点赞、图片灯箱、表情包、留言框占位文案统一由后端「功能设置」下发，在前端传参不会生效。
+
+** 和后端配置的关系
+
+组件挂载时会先请求 =GET /api/config/comments=，把后端设置合并进来。优先级如下（箭头左边优先）：
+
+| 配置项 | 生效顺序 |
+| =lang= | 前端 =lang= → 后端 =widgetLanguage= → 浏览器语言 |
+| =emotionJson= | 后端设置 → 前端 =emotionJson= |
+| =commentPlaceholder= | 后端设置 → 前端 =commentPlaceholder= → 内置默认文案「雁过留痕...」 |
+| =enableCommentLike= / =enableImageLightbox= | 只认后端设置 |
+| =avatarPrefix= / =adminEmail= / =adminBadge= / =allowedDomains= | 只认后端设置 |
+
+所以同一个后端服务多个站点时，外观类开关在后台统一改即可，不用逐个站点调前端参数。
+
+** 多语言配置说明
+
+组件只内置三种语言：=zh-CN=（简体中文）、=zh-TW=（繁体中文）、=en-US=（英文）。
+
+1. 前端实例化时传入的 =lang=（最高优先级）
+1. 后端「功能设置」中的 =widgetLanguage=（通过 =/api/config/comments= 下发）
+1. 浏览器语言自动检测：=auto= 时英文浏览器用 =en-US=，其余用 =zh-CN=
+
+传入其他语言代码不会报错，会回退到 =zh-CN=。
+
+** 管理员身份
+
+当后端「留言设置」里配置了博主邮箱（=adminEmail=）后：
+
+- 前台组件会把这个邮箱当作管理员邮箱
+- 用该邮箱发表留言时，邮箱输入框失焦后会触发管理员密钥验证弹窗
+- 验证通过后密钥保存在浏览器本地，之后提交留言自动带上 =adminToken=
+- 带正确密钥的留言直接通过审核，不受「先审核再显示」限制
+- 同一 IP 连续验证失败 3 次会被锁定 30 分钟
+
+* 实例方法
+
+| 方法                   | 说明                                               |
+| =mount()=              | 挂载组件到 DOM                                     |
+| =unmount()=            | 卸载组件并清理 Shadow DOM、事件与订阅              |
+| =updateConfig(config)= | 更新配置，改动 =apiBaseUrl= / =postSlug= / =siteId= / =pageSize= 时重新拉取留言 |
+| =getConfig()=          | 获取当前配置                                       |
+
+*使用示例*
+
+#+BEGIN_SRC javascript
+// 动态切换主题
+comments.updateConfig({ theme: 'dark' });
+
+// 单页应用路由切换时更新留言标识符
+comments.updateConfig({ postSlug: '/new-post-slug' });
+
+// 注入自定义样式（以 <link> 形式追加到 Shadow DOM 底部）
+comments.updateConfig({
+	customCssUrl: 'https://your-cdn.example.com/litecwd-custom.css',
+});
+#+END_SRC
+
+* 其他框架示例
+
+** HTML
+
+适用于 Hexo、Hugo、Jekyll、WordPress 等任意能插入 HTML 的框架。
+
+#+BEGIN_SRC html
+<div id="comments"></div>
+<script src="/litecwd.js"></script>
+
+<script>
+	const comments = new LiteCWDComments({
+		el: '#comments',
+		apiBaseUrl: 'https://your-api.example.com', // 换成你的 API 地址
+	});
+	comments.mount();
+</script>
+#+END_SRC
+
+如果脚本在 =<head>= 里、需要等 DOM 就绪：
+
+#+BEGIN_SRC html
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const comments = new window.LiteCWDComments({
+			el: '#comments',
+			apiBaseUrl: 'https://your-api.example.com',
+		});
+		comments.mount();
+	});
+</script>
+#+END_SRC
+
+** Astro
+
+#+BEGIN_SRC html
+<div id="comments"></div>
+<script src="/litecwd.js" is:inline></script>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const comments = new window.LiteCWDComments({
+      el: '#comments',
+      apiBaseUrl: 'https://your-api.example.com', // 换成你的 API 地址
+    });
+    comments.mount();
+  });
+</script>
+#+END_SRC
+
+** Vue 3
+
+把 =litecwd.js= 放进 =public/= 目录，在 =index.html= 里引入，或者用动态脚本加载：
+
+#+BEGIN_SRC html
+<div id="comments"></div>
+#+END_SRC
+
+#+BEGIN_SRC javascript
+onMounted(() => {
+	const comments = new window.LiteCWDComments({
+		el: '#comments',
+		apiBaseUrl: 'https://your-api.example.com',
+	});
+	comments.mount();
+
+	onUnmounted(() => comments.unmount());
+});
+#+END_SRC
+
+** Vue 2
+
+#+BEGIN_SRC javascript
+mounted() {
+	const comments = new window.LiteCWDComments({
+		el: '#comments',
+		apiBaseUrl: 'https://your-api.example.com',
+	});
+	comments.mount();
+},
+beforeDestroy() {
+	this.comments && this.comments.unmount();
+},
+#+END_SRC
+
+** React
+
+#+BEGIN_SRC javascript
+import { useEffect, useRef } from 'react';
+
+function Comments() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!containerRef.current || !window.LiteCWDComments) return;
+
+    const comments = new window.LiteCWDComments({
+      el: containerRef.current,
+      apiBaseUrl: 'https://your-api.example.com',
+    });
+    comments.mount();
+
+    return () => comments.unmount();
+  }, []);
+
+  return <div ref={containerRef} />;
+}
+
+export default Comments;
+#+END_SRC
+
+组件会自动从后端设置里读取语言、占位文案等配置，宿主框架只需要提供挂载点。
+
+* 样式定制
+
+组件运行在 Shadow DOM 里，站点样式进不去，只能通过 =customCssUrl= 覆盖。内置变量（写在 =.litecwd-comments-container= 上）：
+
+#+BEGIN_SRC css
+.litecwd-comments-container {
+  --litecwd-bg: #fffdf9;
+  --litecwd-bg-secondary: #f6efe3;
+  --litecwd-text: #3a332d;
+  --litecwd-text-secondary: #8c8279;
+  --litecwd-border: #e7ddcd;
+  --litecwd-border-active: #b4552f;
+  --litecwd-primary: #d1977e;
+  --litecwd-primary-hover: #9c4a28;
+  --litecwd-radius: 8px;
+}
+#+END_SRC
+
+=customCssUrl= 指向的样式表会被追加在内置样式之后，同权重下后者胜出。深色模式的选择器是 =.litecwd-comments-container[data-theme="dark"]=。

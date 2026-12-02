@@ -1,0 +1,198 @@
+#+TITLE: 后端配置
+#+DESCRIPTION: 拥有一个 Cloudflare 账号（使用邮箱即可注册，官网地址）
+
+* 部署条件
+
+- 拥有一个 Cloudflare 账号（使用邮箱即可注册，[[https://www.cloudflare.com/][官网地址]]）
+- 拥有一个 Node.js 运行环境，版本 >= 22（本地部署需要）
+- 拥有一个域名并托管在 Cloudflare 上（这个不是必须项，但可以提高国内访问速度，也更方便）
+
+后端项目目录为 =/litecwd-api=，基于 Cloudflare Workers + D1 + KV 实现。
+
+* 自部署
+
+*以下部署指令均在该目录下执行，不在根目录下*
+
+fork 项目后，进入 =/litecwd-api= 目录，执行以下命令安装依赖：
+
+#+BEGIN_SRC text
+cd litecwd-api
+#+END_SRC
+
+** 本地部署
+
+*** 1. 下载代码，安装依赖
+
+可以直接克隆仓库代码
+
+#+BEGIN_SRC text
+npm install
+#+END_SRC
+
+*** 2. 配置 Cloudflare Workers
+
+对于 D1 和 KV 配置，有两种方法，第一种是直接使用命令行配置，第二种是使用网页面板创建后填写配置文件，这里推荐使用第一种方法。如果想要使用之前 Cloudflare 上面已经创建的数据库，可以选择自行配置 =wrangler.jsonc= 文件。
+
+下面介绍第一种方法。
+
+- *登录到 Cloudflare*
+#+BEGIN_SRC bash
+  npx wrangler login
+#+END_SRC
+
+- *创建数据库和数据库表*，如果遇到提示，请按回车继续
+
+#+BEGIN_SRC bash
+  npx wrangler d1 create LITECWD_DB
+  npx wrangler d1 execute LITECWD_DB --remote --file=./schemas/comment.sql
+#+END_SRC
+
+  运行完成后可以确认一下 =wrangler.jsonc= 中是否有如下配置
+
+#+BEGIN_SRC javascript
+  "d1_databases": [
+    {
+      "binding": "LITECWD_DB",
+      "database_name": "LITECWD_DB",
+      "database_id": "xxxxxx" // D1 数据库 ID
+    }
+  ]
+#+END_SRC
+
+  如果 =binding= 字段不是 =LITECWD_DB=，请修改为 =LITECWD_DB=。
+
+- *创建 KV 存储*，如果遇到提示，按回车继续
+
+#+BEGIN_SRC bash
+  npx wrangler kv namespace create LITECWD_AUTH_KV
+#+END_SRC
+
+  运行完成后可以确认一下 =wrangler.jsonc= 中是否有如下配置
+
+#+BEGIN_SRC javascript
+  "kv_namespaces": [
+    {
+      "binding": "LITECWD_AUTH_KV",
+      "id": "xxxxxxx" // KV 存储 ID
+    }
+  ]
+#+END_SRC
+
+- *部署上线*
+
+#+BEGIN_SRC bash
+  npm run deploy
+#+END_SRC
+
+没有异常报错后，可以进入 Cloudflare Workers 面板查看是否部署成功，若显示存在一个名称为 =litecwd-api= 的项目即推送成功。
+
+*** 3. 配置环境变量
+
+- 登录 Worker 面板，点击项目右侧的 Settings (设置) 选项卡，选择 =查看设置=
+- 点击变量和机密右侧的添加按钮，给项目添加环境变量，环境变量 [[*环境变量与绑定][参考]]
+- 部署生效：点击底部的 Save and deploy (保存并部署)。
+
+*** 4. 检测部署情况
+
+部署成功后回得到一个域名，即为后端的域名（格式一般为=https://litecwd-api.xxx.workers.dev=。访问该域名，如果显示部署成功页面，说明 API 部署成功，可以到管理后台进行登录，当然也可以使用自定义域名。
+
+可以直接访问域名，确认是否部署成功。如果成功，则会显示 
+
+#+BEGIN_SRC json
+{
+  "version": "0.1.1",
+  "data": "成功部署 LiteCWD 留言系统 API！"
+}
+#+END_SRC
+
+* 环境变量与绑定
+
+后端通过 Cloudflare Worker 的绑定和环境变量控制行为，类型定义见 =litecwd-api/src/bindings.ts=。
+
+必须配置的环境变量：
+
+| 名称               | 类型        | 描述                                                                  |
+| =ADMIN_NAME=       | string      | 管理后台登录名称                                                      |
+| =ADMIN_PASSWORD=   | string      | 管理后台登录密码                                                      |
+
+可选环境变量：
+
+| 名称                   | 类型   | 描述                                                                 |
+| =MAIL_GATEWAY_URL=     | string | 自建邮件网关地址。SMTP 发送失败后会退化为调用它发信，不用可以不配      |
+| =MAIL_GATEWAY_TOKEN=   | string | 调用邮件网关时附带的 =X-Auth-Token=                                   |
+
+必须的绑定：
+
+| 绑定名            | 类型            | 用途                                   |
+| =LITECWD_DB=      | D1 Database     | 留言、配置、统计等全部数据             |
+| =LITECWD_AUTH_KV= | KV Namespace    | 登录会话、管理员密钥失败计数与锁定状态 |
+
+#+BEGIN_NOTE
+=bindings.ts= 里还声明了 =ALLOW_ORIGIN=，当前版本跨域策略固定为允许所有来源，这个变量暂未使用，配不配都不影响。
+#+END_NOTE
+
+在 Cloudflare 控制台中配置方式：
+
+- 打开 Worker 项目 -> =Settings= -> =Variables and Secrets=
+- 添加 =ADMIN_NAME=、=ADMIN_PASSWORD=
+- 在 =D1 Databases= 中绑定 =LITECWD_DB=
+- 在 =KV Namespaces= 中绑定 =LITECWD_AUTH_KV=
+
+密码等敏感信息建议通过 Wrangler Secret 保存：
+
+#+BEGIN_SRC bash
+npx wrangler secret put ADMIN_PASSWORD
+#+END_SRC
+
+* 定时任务（S3 自动备份）
+
+后台 S3 备份依赖 Cron 触发。在 =wrangler.jsonc= 里加：
+
+#+BEGIN_SRC javascript
+"triggers": {
+  "crons": ["0 * * * *"]
+}
+#+END_SRC
+
+示例是每小时检查一次，是否真正备份由后台「数据管理 → S3 备份」里的启用状态和频率决定。不打算用 S3 备份可以不配。
+
+* 参考模板
+
+一份完整的参考模板，如遇到部署问题可以对照参数进行检查。
+
+#+BEGIN_SRC javascript
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "litecwd-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-01-03",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": true,
+	"preview_urls": true,
+	"triggers": {
+		"crons": ["0 * * * *"]
+	},
+	"d1_databases": [
+		{
+			"binding": "LITECWD_DB",
+			"database_name": "LITECWD_DB",
+			"database_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"remote": true
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "LITECWD_AUTH_KV",
+			"id": "xxxxxxxxxxxxxxxxxxxxxxx"
+		}
+	],
+	"vars": {
+		"ADMIN_NAME": "admin@example.com",
+		"ADMIN_PASSWORD": "123456"
+	}
+}
+#+END_SRC
+
+仓库里的 =wrangler.jsonc.example= 是精简版，只保留了 =name= / =main= / 兼容性配置 / =send_email= / =crons=，D1 与 KV 需要自己补或者在 =wrangler d1 create=、=wrangler kv namespace create= 之后由命令行写入。

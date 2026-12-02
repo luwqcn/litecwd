@@ -1,0 +1,14 @@
+#+TITLE: 页面浏览量
+#+DESCRIPTION: 组件挂载后会自动记录当前页面的访问，如果页面上存在 id="litecwd-page-pv" 的元素，还会把 PV 数字填进去。
+
+组件挂载后会自动记录当前页面的访问，如果页面上存在 =id="litecwd-page-pv"= 的元素，还会把 PV 数字填进去。
+
+#+BEGIN_SRC html
+<div>已有 <span id="litecwd-page-pv">0</span> 人阅读本文！</div>
+#+END_SRC
+
+数字会自动加千分位分隔符（例如 =1,024=），并同时在元素上写入 =data-litecwd-pv= 属性，方便用 CSS 做样式。
+
+#+BEGIN_NOTE
+要统计到访问量，组件本身需要挂载（哪怕页面上没有留言），并且 =apiBaseUrl= 指向可用的后端。
+#+END_NOTE

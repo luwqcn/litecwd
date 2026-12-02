@@ -1,0 +1,431 @@
+#+TITLE: 留言接口
+#+DESCRIPTION: 留言相关的公开接口，包括获取留言列表、提交留言、留言点赞等。
+
+留言相关的公开接口，包括获取留言列表、提交留言、留言点赞等。
+
+* 获取留言列表
+
+#+BEGIN_SRC text
+GET /api/comments
+#+END_SRC
+
+获取指定文章的留言列表，支持分页和嵌套结构。
+
+- 方法：=GET=
+- 路径：=/api/comments=
+- 鉴权：不需要
+
+*查询参数*
+
+| 名称        | 位置  | 类型    | 必填 | 说明                                       |
+| =post_slug= | query | string  | 是   | 文章 slug，与前端 =LiteCWDComments= 的 =postSlug= 参数对应 |
+| =site_id=   | query | string  | 否   | 站点 ID，用于多站点数据隔离；不传则只返回无站点归属的留言 |
+| =page=      | query | integer | 否   | 页码，默认 =1=                             |
+| =limit=     | query | integer | 否   | 每页数量，默认 =20=，最大 =50=             |
+| =nested=    | query | string  | 否   | 是否返回嵌套结构，默认 =true=；传 =false= 返回扁平列表 |
+| =avatar_prefix= | query | string | 否 | 头像服务前缀，不传则用后台配置的值        |
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "张三",
+      "email": "zhangsan@example.com",
+      "url": "https://example.com",
+      "contentText": "很棒的文章！",
+      "contentHtml": "很棒的文章！",
+      "created": 1767225600000,
+      "postSlug": "/blog/hello-world",
+      "postUrl": "https://example.com/blog/hello-world",
+      "avatar": "https://gravatar.com/avatar/...",
+      "isAdmin": false,
+      "priority": 2,
+      "likes": 5,
+      "parentId": null,
+      "replies": [
+        {
+          "id": 2,
+          "name": "李四",
+          "email": "lisi@example.com",
+          "url": null,
+          "contentText": "同感！",
+          "contentHtml": "同感！",
+          "created": 1767229200000,
+          "postSlug": "/blog/hello-world",
+          "postUrl": "https://example.com/blog/hello-world",
+          "avatar": "https://gravatar.com/avatar/...",
+          "isAdmin": false,
+          "parentId": 1,
+          "replyToAuthor": "张三",
+          "priority": 1,
+          "likes": 2
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalCount": 2
+  }
+}
+#+END_SRC
+
+返回字段说明：
+
+| 字段名      | 类型   | 说明                       |
+| =id=        | number | 留言 ID                    |
+| =name=      | string | 留言者昵称                 |
+| =email=     | string | 留言者邮箱（明文，组件用它算头像） |
+| =url=       | string \| null | 留言者个人主页地址  |
+| =contentText= | string | 留言内容（纯文本）        |
+| =contentHtml= | string | 留言内容（后端渲染的 HTML，Markdown 已转换、XSS 已过滤） |
+| =created=   | number | 发布时间，毫秒时间戳       |
+| =postSlug=  | string | 文章标识                   |
+| =postUrl=   | string \| null | 文章完整 URL        |
+| =avatar=    | string | 头像 URL                   |
+| =isAdmin=   | boolean | 是否为博主本人（邮箱匹配后台配置的博主邮箱） |
+| =priority=  | number | 置顶权重，数值越大排序越靠前 |
+| =likes=     | number | 点赞数，默认为 0           |
+| =parentId=  | number \| null | 父留言 ID（回复时） |
+| =replies=   | array  | 子留言列表（嵌套结构时）   |
+| =replyToAuthor= | string \| null | 被回复者的昵称（回复时） |
+
+说明：
+
+- 当 =nested=true=（默认）时，接口返回的是"根留言列表"，每条根留言包含其 =replies=。
+- 当 =nested=false= 时，接口返回扁平列表，所有留言都在 =data= 中，=replies= 为空。
+- =priority= 字段：留言的置顶权重，数值越大排序越靠前。
+- =likes= 字段：留言的点赞数，默认为 0。
+
+*错误响应*
+
+- 缺少 =post_slug=：
+
+  - 状态码：=400=
+
+#+BEGIN_SRC json
+  {
+    "message": "post_slug is required"
+  }
+#+END_SRC
+
+- 服务器内部错误：
+
+  - 状态码：=500=
+
+#+BEGIN_SRC json
+  {
+    "message": "错误信息"
+  }
+#+END_SRC
+
+* 提交留言
+
+#+BEGIN_SRC text
+POST /api/comments
+#+END_SRC
+
+提交新留言或回复。
+
+- 方法：=POST=
+- 路径：=/api/comments=
+- 鉴权：不需要
+
+*请求头*
+
+| 名称           | 必填 | 示例                         |
+| =Content-Type= | 是   | =application/json=           |
+
+*请求体（Request Body）*
+
+#+BEGIN_SRC json
+{
+  "post_slug": "hello-world",
+  "post_title": "博客标题，可选",
+  "post_url": "https://example.com/blog/hello-world",
+  "name": "张三",
+  "email": "zhangsan@example.com",
+  "url": "https://zhangsan.me",
+  "content": "很棒的文章！",
+  "parent_id": 1,
+  "adminToken": "your-admin-key"
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名       | 类型   | 必填 | 说明                                                                 |
+| =post_slug=  | string | 是   | 文章 slug，应与前端组件初始化时的 =postSlug= 值一致，如 =hello-world= |
+| =post_title= | string | 否   | 文章标题，用于邮件 / Telegram 通知内容                                  |
+| =post_url=   | string | 否   | 文章完整 URL，用于通知里的跳转链接                                      |
+| =site_id=    | string | 否   | 站点 ID，与查询时的 =site_id= 对应，用于多站点数据隔离                  |
+| =name=       | string | 是   | 留言者昵称                                                           |
+| =email=      | string | 是   | 留言者邮箱，需为合法邮箱格式                                         |
+| =url=        | string | 否   | 留言者个人主页或站点地址                                             |
+| =content=    | string | 是   | 留言内容，内部会过滤 =<script>...</script>= 片段，其余按 Markdown 渲染   |
+| =parent_id=  | number | 否   | 父留言 ID，用于回复；缺省或 =null= 表示根留言                          |
+| =adminToken= | string | 否   | 管理员留言密钥。使用博主邮箱发留言时必须带上，否则返回 =401=；带对了的留言直接通过审核 |
+
+*成功响应*
+
+- 状态码：=200=
+
+留言直接通过时：
+
+#+BEGIN_SRC json
+{
+  "message": "留言已提交",
+  "status": "approved"
+}
+#+END_SRC
+
+留言进入待审核状态时（开启"先审核再显示"且非管理员留言）：
+
+#+BEGIN_SRC json
+{
+  "message": "已提交留言，待管理员审核后显示",
+  "status": "pending"
+}
+#+END_SRC
+
+*错误响应*
+
+- 同一 IP 在 10 秒内重复留言：
+
+  - 状态码：=429=
+
+#+BEGIN_SRC json
+  {
+    "message": "留言频繁，等10s后再试"
+  }
+#+END_SRC
+
+- 请求体缺失或字段类型错误：
+  - 状态码：=400=
+
+#+BEGIN_SRC json
+  {
+    "message": "无效的请求体"
+  }
+#+END_SRC
+
+- 缺少必填字段：
+
+  - =post_slug= 为空：
+
+#+BEGIN_SRC json
+    {
+      "message": "post_slug 必填"
+    }
+#+END_SRC
+
+  - =content= 为空：
+
+#+BEGIN_SRC json
+    {
+      "message": "留言内容不能为空"
+    }
+#+END_SRC
+
+  - =name= 为空：
+
+#+BEGIN_SRC json
+    {
+      "message": "昵称不能为空"
+    }
+#+END_SRC
+
+  - =email= 为空或格式不正确：
+
+#+BEGIN_SRC json
+    {
+      "message": "邮箱不能为空"
+    }
+#+END_SRC
+
+    或
+
+#+BEGIN_SRC json
+    {
+      "message": "邮箱格式不正确"
+    }
+#+END_SRC
+
+- IP 或邮箱被限制：
+
+  - IP 被限制：
+    - 状态码：=403=
+
+#+BEGIN_SRC json
+    {
+      "message": "当前 IP 已被限制留言，请联系站长进行处理"
+    }
+#+END_SRC
+
+  - 邮箱被限制：
+    - 状态码：=403=
+
+#+BEGIN_SRC json
+    {
+      "message": "当前邮箱已被限制留言，请联系站长进行处理"
+    }
+#+END_SRC
+
+- 管理员留言验证失败：
+
+  - 未输入密钥：
+    - 状态码：=401=
+
+#+BEGIN_SRC json
+    {
+      "message": "请输入管理员密钥",
+      "requireAuth": true
+    }
+#+END_SRC
+
+  - 密钥错误：
+    - 状态码：=401=
+
+#+BEGIN_SRC json
+    {
+      "message": "密钥错误"
+    }
+#+END_SRC
+
+  - 验证失败次数过多：
+    - 状态码：=403=
+
+#+BEGIN_SRC json
+    {
+      "message": "验证失败次数过多，请 30 分钟后再试"
+    }
+#+END_SRC
+
+- 服务器内部错误：
+
+  - 状态码：=500=
+
+#+BEGIN_SRC json
+  {
+    "message": "Internal Server Error"
+  }
+#+END_SRC
+
+* 点赞留言
+
+#+BEGIN_SRC text
+POST /api/comments/like
+#+END_SRC
+
+对指定留言进行点赞操作。
+
+- 方法：=POST=
+- 路径：=/api/comments/like=
+- 鉴权：不需要
+
+*请求头*
+
+| 名称           | 必填 | 示例               |
+| =Content-Type= | 是   | =application/json= |
+
+*请求体*
+
+#+BEGIN_SRC json
+{
+  "id": 123
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名 | 类型   | 必填 | 说明       |
+| =id=   | number | 是   | 留言 ID |
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "message": "点赞成功",
+  "likes": 5
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名  | 类型   | 说明           |
+| =likes= | number | 更新后的点赞数 |
+
+*错误响应*
+
+- 状态码：=400=
+
+#+BEGIN_SRC json
+{
+  "message": "留言不存在"
+}
+#+END_SRC
+
+* 取消点赞留言
+
+#+BEGIN_SRC text
+DELETE /api/comments/like
+#+END_SRC
+
+取消对指定留言的点赞。
+
+- 方法：=DELETE=
+- 路径：=/api/comments/like=
+- 鉴权：不需要
+
+*请求头*
+
+| 名称           | 必填 | 示例               |
+| =Content-Type= | 是   | =application/json= |
+
+*请求体*
+
+#+BEGIN_SRC json
+{
+  "id": 123
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名 | 类型   | 必填 | 说明       |
+| =id=   | number | 是   | 留言 ID |
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "message": "取消点赞成功",
+  "likes": 4
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名  | 类型   | 说明           |
+| =likes= | number | 更新后的点赞数 |
+
+*错误响应*
+
+- 状态码：=400=
+
+#+BEGIN_SRC json
+{
+  "message": "留言不存在"
+}
+#+END_SRC

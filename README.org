@@ -31,14 +31,16 @@ CWD 功能完整但体积较大、加载偏慢。LiteCWD 面向「自用、要�
 litecwd/
 ├── litecwd-api/     # 后端：Cloudflare Workers + Hono + D1
 ├── litecwd-admin/   # 后台：Vue 3 + Vite 管理面板
-├── docs/            # 文档（VitePress）
-│   └── widget/      # 评论组件（前端，Vite library mode 打包）
+├── docs/            # 文档（Org 源 + ox-publish 静态站）
+│   ├── widget/      # 评论组件（前端，Vite library mode 打包）
+│   └── scripts/     # 文档站构建脚本
 ├── emotion/         # 表情包资源
 └── LICENSE
 #+END_SRC
 
 - =litecwd-api/= —— 后端服务，路由入口 =src/index.ts=，公开/管理员接口在 =src/api/**=，D1 表结构 =schemas/comment.sql=。
 - =litecwd-admin/= —— 管理后台（纯静态 SPA），页面 =src/views/**=，多语言 =src/locales/*.json=。
+- =docs/= —— 文档站。源文件是 =docs/**/*.org=，用 Emacs 的 =ox-publish= 导出到 =docs/dist/=，发布在 [[https://litecwd.luwq.cn][litecwd.luwq.cn]]。
 - =docs/widget/= —— 可发布的评论组件包，核心逻辑 =src/core/**=，组件 =src/components/**=，样式 =src/styles/**=，语言包 =src/locales/**=。
 
 * 快速开始
@@ -85,8 +87,18 @@ npm run deploy   # 构建后 wrangler pages deploy 到 litecwd-admin
 
 * 文档
 
-- [[./docs/widget/README.org][组件使用与配置]]
+- 在线文档：[[https://litecwd.luwq.cn][litecwd.luwq.cn]]
+- 组件使用与配置：[[./docs/widget/README.org][组件使用与配置]]
 - 后端接口：=litecwd-api/src/index.ts= 中的路由，或后台接口封装 =litecwd-api/src/api/**=
+
+文档站以 Org 为唯一源，改完 =docs/*.org= 后本地构建即可预览：
+
+#+BEGIN_SRC bash
+emacs --batch -l docs/scripts/build-docs.el -f docs-build
+cd docs/dist && python3 -m http.server 4182   # 任意静态服务器都行
+#+END_SRC
+
+产物在 =docs/dist/=。推送 =main= 时 =GitHub Actions= 会自动构建并推到 =gh-pages= 分支，自定义域名靠 =docs/public/CNAME=。
 
 * License
 

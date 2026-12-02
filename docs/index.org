@@ -1,0 +1,33 @@
+#+TITLE: LiteCWD 留言系统
+#+DESCRIPTION: 基于 CWD 的精简留言系统，部署于 Cloudflare Workers 与全球边缘网络，免服务器、极速安全、即插即用。
+#+OPTIONS: title:nil
+
+#+BEGIN_EXPORT html
+<section class="hero">
+  <div class="hero-copy">
+    <h1>轻量极速的<em>留言系统</em></h1>
+    <p>LiteCWD 是 <a href="https://cwd.js.org">CWD（Cloudflare Workers Discuss）</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络，免服务器、极速安全、即插即用。</p>
+    <div class="hero-actions">
+      <a class="btn btn-brand" href="/guide/getting-started.html">开始使用</a>
+      <a class="btn" href="https://github.com/luwqcn/litecwd">GitHub</a>
+      <a class="btn" href="/common-problems.html">常见问题</a>
+    </div>
+  </div>
+  <div class="hero-art"><img src="/logo.png" alt="LiteCWD"></div>
+</section>
+
+<section class="features">
+  <div class="feature"><div class="f-icon">⚡️</div><h3>全球边缘加速</h3><p>基于 Cloudflare 全球 300+ 节点，毫秒级响应，自动扩缩容，无需管理服务器。</p></div>
+  <div class="feature"><div class="f-icon">💬</div><h3>完善留言体系</h3><p>多站点隔离、嵌套回复、分页加载、Markdown 渲染、访客信息记忆。</p></div>
+  <div class="feature"><div class="f-icon">🔔</div><h3>邮件通知</h3><p>新留言与回复提醒实时推送，支持自定义模板，兼容主流邮箱服务商。</p></div>
+  <div class="feature"><div class="f-icon">📊</div><h3>数据看板</h3><p>留言趋势、页面访问量、访问明细，可按站点筛选查看。</p></div>
+  <div class="feature"><div class="f-icon">🛡️</div><h3>内容风控</h3><p>手动审核、IP 屏蔽、邮箱黑名单，有效拦截垃圾留言。</p></div>
+  <div class="feature"><div class="f-icon">🔄</div><h3>数据迁移</h3><p>一键导入 Twikoo / Artalk / Valine 的留言数据，保留历史互动。</p></div>
+  <div class="feature"><div class="f-icon">🔒</div><h3>安全防护</h3><p>管理员鉴权与留言密钥、XSS 过滤、参数化查询防注入。</p></div>
+  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 21 KB，也可按 REST API 自行实现前端。</p></div>
+</section>
+
+<div class="home-note">
+  <p><strong>关于文档</strong>：维护者只有一个人，功能更新后文档可能滞后。遇到问题请先翻一遍文档；如果描述与实际不符，欢迎到 <a href="https://github.com/luwqcn/litecwd/issues">GitHub Issues</a> 反馈。较重要的变更都记在<a href="/guide/changelog.html">更新记录</a>里。</p>
+</div>
+#+END_EXPORT

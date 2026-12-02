@@ -4,36 +4,64 @@ on:
   push:
     branches:
       - main
-      - master
+    paths:
+      - 'docs/*.org'
+      - 'docs/**/*.org'
+      - 'docs/assets/**'
+      - 'docs/public/**'
+      - 'docs/scripts/**'
+      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: docs-gh-pages
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
-    if: github.repository == 'anghunk/cwd'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - name: Set up Emacs
+        uses: jcs090218/setup-emacs@master
         with:
-          node-version: '22'
+          version: 29.4
+
+      # Emacs 29 自带 Org 9.6，导出细节与本地开发用的 9.8 有差异，
+      # 这里从 GNU ELPA 装上 9.8 再构建，保证 CI 与本地产物一致。
+      - name: Install Org 9.8
+        run: |
+          emacs --batch --eval '(progn
+            (require (quote package))
+            (setq package-archives (quote (("gnu" . "https://elpa.gnu.org/packages/"))))
+            (setq package-install-upgrade-built-in t)
+            (package-initialize)
+            (package-refresh-contents)
+            (package-install (quote org)))'
+
+      - name: Show Emacs and Org version
+        run: |
+          emacs --batch --eval '(progn
+            (require (quote package))
+            (package-initialize)
+            (require (quote org))
+            (princ (format "Emacs %s / Org %s\n" emacs-version org-version)))'
 
       - name: Build docs
         run: |
-          cd docs
-          npm install
-          npm run build
+          emacs --batch --eval '(progn (require (quote package)) (package-initialize))' \
+            -l docs/scripts/build-docs.el -f docs-build
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs/.vitepress/dist
+          publish_dir: ./docs/dist
           publish_branch: gh-pages
+          cname: litecwd.luwq.cn
+          commit_message: 'docs: ${{ github.event.head_commit.message }}'
