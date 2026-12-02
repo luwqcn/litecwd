@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteCWD 留言系统</title>
+<meta name="description" content="基于 CWD 的精简留言系统，部署于 Cloudflare Workers 与全球边缘网络，免服务器、极速安全、即插即用。">
+<link rel="canonical" href="https://litecwd.luwq.cn/">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body class="page-home">
+<header class="topbar"><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header>
+<main class="home-main">
+<section class="hero">
+  <div class="hero-copy">
+    <h1>轻量极速的<em>留言系统</em></h1>
+    <p>LiteCWD 是 <a href="https://cwd.js.org">CWD（Cloudflare Workers Discuss）</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络，免服务器、极速安全、即插即用。</p>
+    <div class="hero-actions">
+      <a class="btn btn-brand" href="/guide/getting-started.html">开始使用</a>
+      <a class="btn" href="https://github.com/luwqcn/litecwd">GitHub</a>
+      <a class="btn" href="/common-problems.html">常见问题</a>
+    </div>
+  </div>
+  <div class="hero-art"><img src="/logo.png" alt="LiteCWD"></div>
+</section>
+
+<section class="features">
+  <div class="feature"><div class="f-icon">⚡️</div><h3>全球边缘加速</h3><p>基于 Cloudflare 全球 300+ 节点，毫秒级响应，自动扩缩容，无需管理服务器。</p></div>
+  <div class="feature"><div class="f-icon">💬</div><h3>完善留言体系</h3><p>多站点隔离、嵌套回复、分页加载、Markdown 渲染、访客信息记忆。</p></div>
+  <div class="feature"><div class="f-icon">🔔</div><h3>邮件通知</h3><p>新留言与回复提醒实时推送，支持自定义模板，兼容主流邮箱服务商。</p></div>
+  <div class="feature"><div class="f-icon">📊</div><h3>数据看板</h3><p>留言趋势、页面访问量、访问明细，可按站点筛选查看。</p></div>
+  <div class="feature"><div class="f-icon">🛡️</div><h3>内容风控</h3><p>手动审核、IP 屏蔽、邮箱黑名单，有效拦截垃圾留言。</p></div>
+  <div class="feature"><div class="f-icon">🔄</div><h3>数据迁移</h3><p>一键导入 Twikoo / Artalk / Valine 的留言数据，保留历史互动。</p></div>
+  <div class="feature"><div class="f-icon">🔒</div><h3>安全防护</h3><p>管理员鉴权与留言密钥、XSS 过滤、参数化查询防注入。</p></div>
+  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 21 KB，也可按 REST API 自行实现前端。</p></div>
+</section>
+
+<div class="home-note">
+  <p><strong>关于文档</strong>：维护者只有一个人，功能更新后文档可能滞后。遇到问题请先翻一遍文档；如果描述与实际不符，欢迎到 <a href="https://github.com/luwqcn/litecwd/issues">GitHub Issues</a> 反馈。较重要的变更都记在<a href="/guide/changelog.html">更新记录</a>里。</p>
+</div>
+
+</main>
+<footer class="home-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a> · <a href="https://github.com/luwqcn/litecwd">GitHub</a></p></footer>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言接口 · LiteCWD 文档</title>
+<meta name="description" content="留言相关的公开接口，包括获取留言列表、提交留言、留言点赞等。">
+<link rel="canonical" href="https://litecwd.luwq.cn/api/public/comments.html">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="active" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link active" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<article class="doc-content">
+<p>
+留言相关的公开接口，包括获取留言列表、提交留言、留言点赞等。
+</p>
+<nil id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">获取留言列表</h2>
+<div class="outline-text-2" id="text-sec-1">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /api/comments
+</code></pre>
+</div>
+
+<p>
+获取指定文章的留言列表，支持分页和嵌套结构。
+</p>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/api/comments=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>查询参数</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">位置</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>post_slug</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">文章 slug，与前端 <code>LiteCWDComments</code> 的 <code>postSlug</code> 参数对应</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>site_id</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">站点 ID，用于多站点数据隔离；不传则只返回无站点归属的留言</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>page</code></td>
+<td class="org-left">query</td>
+<td class="org-left">integer</td>
+<td class="org-left">否</td>
+<td class="org-left">页码，默认 <code>1</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>limit</code></td>
+<td class="org-left">query</td>
+<td class="org-left">integer</td>
+<td class="org-left">否</td>
+<td class="org-left">每页数量，默认 <code>20</code>，最大 <code>50</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>nested</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">是否返回嵌套结构，默认 <code>true</code>；传 <code>false</code> 返回扁平列表</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>avatar_prefix</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">头像服务前缀，不传则用后台配置的值</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "data": [
+    {
+      "id": 1,
+      "name": "张三",
+      "email": "zhangsan@example.com",
+      "url": "https://example.com",
+      "contentText": "很棒的文章！",
+      "contentHtml": "很棒的文章！",
+      "created": 1767225600000,
+      "postSlug": "/blog/hello-world",
+      "postUrl": "https://example.com/blog/hello-world",
+      "avatar": "https://gravatar.com/avatar/...",
+      "isAdmin": false,
+      "priority": 2,
+      "likes": 5,
+      "parentId": null,
+      "replies": [
+        {
+          "id": 2,
+          "name": "李四",
+          "email": "lisi@example.com",
+          "url": null,
+          "contentText": "同感！",
+          "contentHtml": "同感！",
+          "created": 1767229200000,
+          "postSlug": "/blog/hello-world",
+          "postUrl": "https://example.com/blog/hello-world",
+          "avatar": "https://gravatar.com/avatar/...",
+          "isAdmin": false,
+          "parentId": 1,
+          "replyToAuthor": "张三",
+          "priority": 1,
+          "likes": 2
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalCount": 2
+  }
+}
+</code></pre>
+</div>
+
+<p>
+返回字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>id</code></td>
+<td class="org-left">number</td>
+<td class="org-left">留言 ID</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>name</code></td>
+<td class="org-left">string</td>
+<td class="org-left">留言者昵称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>email</code></td>
+<td class="org-left">string</td>
+<td class="org-left">留言者邮箱（明文，组件用它算头像）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>url</code></td>
+<td class="org-left">string \</td>
+<td class="org-left">null</td>
+<td class="org-left">留言者个人主页地址</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>contentText</code></td>
+<td class="org-left">string</td>
+<td class="org-left">留言内容（纯文本）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>contentHtml</code></td>
+<td class="org-left">string</td>
+<td class="org-left">留言内容（后端渲染的 HTML，Markdown 已转换、XSS 已过滤）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>created</code></td>
+<td class="org-left">number</td>
+<td class="org-left">发布时间，毫秒时间戳</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postSlug</code></td>
+<td class="org-left">string</td>
+<td class="org-left">文章标识</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postUrl</code></td>
+<td class="org-left">string \</td>
+<td class="org-left">null</td>
+<td class="org-left">文章完整 URL</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>avatar</code></td>
+<td class="org-left">string</td>
+<td class="org-left">头像 URL</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>isAdmin</code></td>
+<td class="org-left">boolean</td>
+<td class="org-left">是否为博主本人（邮箱匹配后台配置的博主邮箱）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>priority</code></td>
+<td class="org-left">number</td>
+<td class="org-left">置顶权重，数值越大排序越靠前</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>likes</code></td>
+<td class="org-left">number</td>
+<td class="org-left">点赞数，默认为 0</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>parentId</code></td>
+<td class="org-left">number \</td>
+<td class="org-left">null</td>
+<td class="org-left">父留言 ID（回复时）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>replies</code></td>
+<td class="org-left">array</td>
+<td class="org-left">子留言列表（嵌套结构时）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>replyToAuthor</code></td>
+<td class="org-left">string \</td>
+<td class="org-left">null</td>
+<td class="org-left">被回复者的昵称（回复时）</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>当 <code>replies</code>true=（默认）时，接口返回的是"根留言列表"，每条根留言包含其 <code>nested</code>。</li>
+<li>当 <code>nested</code>false= 时，接口返回扁平列表，所有留言都在 <code>data</code> 中，=replies= 为空。</li>
+<li><code>priority</code> 字段：留言的置顶权重，数值越大排序越靠前。</li>
+<li><code>likes</code> 字段：留言的点赞数，默认为 0。</li>
+</ul>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>缺少 <code>post_slug</code>：
+
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "post_slug is required"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>服务器内部错误：
+
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "错误信息"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-2" class="outline-2">
+<h2 id="sec-2">提交留言</h2>
+<div class="outline-text-2" id="text-sec-2">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /api/comments
+</code></pre>
+</div>
+
+<p>
+提交新留言或回复。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/api/comments=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>请求头</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">必填</td>
+<td class="org-left">示例</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>Content-Type</code></td>
+<td class="org-left">是</td>
+<td class="org-left"><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>请求体（Request Body）</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "post_slug": "hello-world",
+  "post_title": "博客标题，可选",
+  "post_url": "https://example.com/blog/hello-world",
+  "name": "张三",
+  "email": "zhangsan@example.com",
+  "url": "https://zhangsan.me",
+  "content": "很棒的文章！",
+  "parent_id": 1,
+  "adminToken": "your-admin-key"
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>post_slug</code></td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">文章 slug，应与前端组件初始化时的 <code>postSlug</code> 值一致，如 <code>hello-world</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>post_title</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">文章标题，用于邮件 / Telegram 通知内容</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>post_url</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">文章完整 URL，用于通知里的跳转链接</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>site_id</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">站点 ID，与查询时的 <code>site_id</code> 对应，用于多站点数据隔离</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>name</code></td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">留言者昵称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>email</code></td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">留言者邮箱，需为合法邮箱格式</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>url</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">留言者个人主页或站点地址</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>content</code></td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">留言内容，内部会过滤 <code>&lt;script&gt;...&lt;/script&gt;</code> 片段，其余按 Markdown 渲染</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>parent_id</code></td>
+<td class="org-left">number</td>
+<td class="org-left">否</td>
+<td class="org-left">父留言 ID，用于回复；缺省或 <code>null</code> 表示根留言</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>adminToken</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">管理员留言密钥。使用博主邮箱发留言时必须带上，否则返回 <code>401</code>；带对了的留言直接通过审核</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<p>
+留言直接通过时：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "留言已提交",
+  "status": "approved"
+}
+</code></pre>
+</div>
+
+<p>
+留言进入待审核状态时（开启"先审核再显示"且非管理员留言）：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "已提交留言，待管理员审核后显示",
+  "status": "pending"
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>同一 IP 在 10 秒内重复留言：
+
+<ul class="org-ul">
+<li>状态码：=429=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "留言频繁，等10s后再试"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>请求体缺失或字段类型错误：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "无效的请求体"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>缺少必填字段：
+
+<ul class="org-ul">
+<li><code>post_slug</code> 为空：</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "post_slug 必填"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li><code>content</code> 为空：</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "留言内容不能为空"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li><code>name</code> 为空：</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "昵称不能为空"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li><code>email</code> 为空或格式不正确：</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "邮箱不能为空"
+}
+</code></pre>
+</div>
+
+<p>
+或
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "邮箱格式不正确"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>IP 或邮箱被限制：
+
+<ul class="org-ul">
+<li>IP 被限制：
+<ul class="org-ul">
+<li>状态码：=403=</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "当前 IP 已被限制留言，请联系站长进行处理"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>邮箱被限制：
+<ul class="org-ul">
+<li>状态码：=403=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "当前邮箱已被限制留言，请联系站长进行处理"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>管理员留言验证失败：
+
+<ul class="org-ul">
+<li>未输入密钥：
+<ul class="org-ul">
+<li>状态码：=401=</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "请输入管理员密钥",
+  "requireAuth": true
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>密钥错误：
+<ul class="org-ul">
+<li>状态码：=401=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "密钥错误"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>验证失败次数过多：
+<ul class="org-ul">
+<li>状态码：=403=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "验证失败次数过多，请 30 分钟后再试"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>服务器内部错误：
+
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "Internal Server Error"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-3" class="outline-2">
+<h2 id="sec-3">点赞留言</h2>
+<div class="outline-text-2" id="text-sec-3">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /api/comments/like
+</code></pre>
+</div>
+
+<p>
+对指定留言进行点赞操作。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/api/comments/like=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>请求头</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">必填</td>
+<td class="org-left">示例</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>Content-Type</code></td>
+<td class="org-left">是</td>
+<td class="org-left"><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "id": 123
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>id</code></td>
+<td class="org-left">number</td>
+<td class="org-left">是</td>
+<td class="org-left">留言 ID</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "点赞成功",
+  "likes": 5
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>likes</code></td>
+<td class="org-left">number</td>
+<td class="org-left">更新后的点赞数</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "留言不存在"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-4" class="outline-2">
+<h2 id="sec-4">取消点赞留言</h2>
+<div class="outline-text-2" id="text-sec-4">
+<div class="org-src-container">
+<pre class="src src-text"><code>DELETE /api/comments/like
+</code></pre>
+</div>
+
+<p>
+取消对指定留言的点赞。
+</p>
+
+<ul class="org-ul">
+<li>方法：=DELETE=</li>
+<li>路径：=/api/comments/like=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>请求头</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">必填</td>
+<td class="org-left">示例</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>Content-Type</code></td>
+<td class="org-left">是</td>
+<td class="org-left"><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "id": 123
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>id</code></td>
+<td class="org-left">number</td>
+<td class="org-left">是</td>
+<td class="org-left">留言 ID</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "取消点赞成功",
+  "likes": 4
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>likes</code></td>
+<td class="org-left">number</td>
+<td class="org-left">更新后的点赞数</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "留言不存在"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+
+</article>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">获取留言列表</a></li><li class="toc-l1"><a href="#sec-2">提交留言</a></li><li class="toc-l1"><a href="#sec-3">点赞留言</a></li><li class="toc-l1"><a href="#sec-4">取消点赞留言</a></li></ul></nav></aside>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/api/public/comments.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/overview.html"><span>上一篇</span>概览</a><a class="pager-next" href="/api/public/config.html"><span>下一篇</span>配置接口</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+</main>
+</div>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

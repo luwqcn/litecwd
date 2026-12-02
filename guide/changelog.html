@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新记录 · LiteCWD 文档</title>
+<meta name="description" content="本次是一次比较大的精简与重构，核心目标是减体积、去冗余、统一叫法。">
+<link rel="canonical" href="https://litecwd.luwq.cn/guide/changelog.html">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="active" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="active" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link active" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<article class="doc-content">
+<nil id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">0.1.1</h2>
+<div class="outline-text-2" id="text-sec-1">
+<p>
+本次是一次比较大的精简与重构，核心目标是<strong>减体积、去冗余、统一叫法</strong>。
+</p>
+</div>
+<div id="outline-container-sec-2" class="outline-3">
+<h3 id="sec-2">更名</h3>
+<div class="outline-text-3" id="text-sec-2">
+<p>
+项目由 *CWD<strong> 更名为 </strong>LiteCWD*。
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">项目</td>
+<td class="org-left">旧</td>
+<td class="org-left">新</td>
+</tr>
+
+<tr>
+<td class="org-left">根包名</td>
+<td class="org-left"><code>cwd</code></td>
+<td class="org-left"><code>litecwd</code></td>
+</tr>
+
+<tr>
+<td class="org-left">组件包</td>
+<td class="org-left"><code>cwd-widget</code></td>
+<td class="org-left"><code>litecwd-widget</code></td>
+</tr>
+
+<tr>
+<td class="org-left">API 目录</td>
+<td class="org-left"><code>cwd-api/</code></td>
+<td class="org-left"><code>litecwd-api/</code></td>
+</tr>
+
+<tr>
+<td class="org-left">后台目录</td>
+<td class="org-left"><code>cwd-admin/</code></td>
+<td class="org-left"><code>litecwd-admin/</code></td>
+</tr>
+
+<tr>
+<td class="org-left">文档包名</td>
+<td class="org-left"><code>cwd-docs</code></td>
+<td class="org-left"><code>litecwd-docs</code></td>
+</tr>
+
+<tr>
+<td class="org-left">全局类名</td>
+<td class="org-left"><code>CWDComments</code></td>
+<td class="org-left"><code>LiteCWDComments</code></td>
+</tr>
+
+<tr>
+<td class="org-left">UMD 全局变量</td>
+<td class="org-left"><code>window.CWDComments</code></td>
+<td class="org-left"><code>window.LiteCWDComments</code></td>
+</tr>
+
+<tr>
+<td class="org-left">构建产物</td>
+<td class="org-left"><code>cwd.umd.js</code> / <code>cwd.es.js</code> / <code>cwd.js</code></td>
+<td class="org-left"><code>litecwd.umd.js</code> / <code>litecwd.es.js</code> / <code>litecwd.js</code></td>
+</tr>
+
+<tr>
+<td class="org-left">D1 绑定</td>
+<td class="org-left"><code>CWD_DB</code></td>
+<td class="org-left"><code>LITECWD_DB</code></td>
+</tr>
+
+<tr>
+<td class="org-left">KV 绑定</td>
+<td class="org-left"><code>CWD_AUTH_KV</code></td>
+<td class="org-left"><code>LITECWD_AUTH_KV</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+::: warning 升级注意
+</p>
+<ul class="org-ul">
+<li>CSS 类名（<code>--litecwd-*</code>）和 CSS 变量（<code>.litecwd-*</code>）<strong>没有改名</strong>，已有的自定义样式表可以继续使用。</li>
+<li>更换绑定名后，需要在 <code>wrangler.jsonc</code> 里同步修改 <code>binding</code>。=database<sub>name</sub>= 和 <code>id</code> 保持不变，数据不会丢。</li>
+<li>组件包的引用地址要改成 <code>LiteCWDComments</code>，UMD 全局变量要改成 <code>litecwd-widget</code>。</li>
+</ul>
+<p>
+:::
+</p>
+</div>
+</div>
+<div id="outline-container-sec-3" class="outline-3">
+<h3 id="sec-3">移除的功能</h3>
+<div class="outline-text-3" id="text-sec-3">
+<ul class="org-ul">
+<li>*Cloudflare Turnstile 人机验证*：整块删除。服务端不再校验 token，前端不再渲染验证码，=/api/config/comments= 不再下发 <code>turnstileSiteKey</code>，=TURNSTILE<sub>SITE</sub><sub>KEY</sub>= / <code>TURNSTILE_SECRET_KEY</code> / <code>TURNSTILE_ALLOWED_HOSTNAMES</code> 三个环境变量作废。留言防刷改由「IP 频率限制 + IP/邮箱黑名单 + 审核开关」承担。</li>
+<li>*文章点赞<strong>：整块删除。html:&lt;code&gt;/api/like&lt;/code&gt;@@、=/admin/likes/&lt;/strong&gt;@@= 路由、后台「点赞排行」卡片、=enableArticleLike= 开关全部移除。</li>
+<li>*留言点赞没有移除*，=enableCommentLike= 开关仍然有效。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-sec-4" class="outline-3">
+<h3 id="sec-4">措辞调整</h3>
+<div class="outline-text-3" id="text-sec-4">
+<p>
+前台面向访客的文案统一由「评论」改为「<strong>留言</strong>」：
+</p>
+
+<ul class="org-ul">
+<li>标题「写下留言」、按钮「提交留言」、统计「共 N 条留言」</li>
+<li>输入框默认占位符为「<strong>雁过留痕...</strong>」</li>
+<li>昵称、邮箱字段标签补上必填星号 <code>*</code></li>
+<li>留言系统后端返回的提示语（如「留言频繁」「留言内容不能为空」）、通知邮件标题与 Telegram 消息一并改为「留言」</li>
+<li>管理后台（=zh-CN= 语言包）与文档全站的「评论」措辞同步改为「留言」</li>
+</ul>
+
+<p>
+::: tip 未改动的部分
+接口路径（<code>enableCommentLike</code>）、数据库表名、字段名（<code>/api/comments</code>、=commentPlaceholder= 等）、
+CSS 类名与变量前缀<strong>全部保持原样</strong>，仅调整面向人的中文文案。
+:::
+</p>
+</div>
+</div>
+<div id="outline-container-sec-5" class="outline-3">
+<h3 id="sec-5">样式</h3>
+<div class="outline-text-3" id="text-sec-5">
+<ul class="org-ul">
+<li>*组件自带完整视觉样式*，不再需要额外加载 <code>cwd.css</code>。=customCssUrl= 退化为可选的覆盖入口，默认不加载。</li>
+<li>主色调整为柔和赤陶色系（<code>--litecwd-primary: #d1977e</code>），深浅色模式各自校准。</li>
+<li>提交按钮：字号 1.5rem、<strong>字重加粗（600）</strong>、<code>padding: 1rem 1.25rem</code>、圆角 0.4rem。</li>
+<li>禁用态改为实心主色底、仅文字降低一档透明度，不再退成灰底灰字。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-sec-6" class="outline-3">
+<h3 id="sec-6">性能</h3>
+<div class="outline-text-3" id="text-sec-6">
+<p>
+组件包体积大幅下降：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">产物</td>
+<td class="org-left">优化前</td>
+<td class="org-left">优化后</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>litecwd.umd.js</code></td>
+<td class="org-left">403.42 KB（gzip 96.06）</td>
+<td class="org-left"><b>86 KB（gzip 21.2）</b></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>litecwd.es.js</code></td>
+<td class="org-left">601.86 KB（gzip 119.53）</td>
+<td class="org-left"><b>139.5 KB（gzip 29.6）</b></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+主要手段：
+</p>
+
+<ul class="org-ul">
+<li>移除 <code>node-emoji</code> 依赖（连带 256 KB 的 <code>emojilib</code>），改用内置表情映射表。</li>
+<li><code>marked</code> 与 <code>dompurify</code> 改为按需动态加载，首屏不引入。</li>
+<li>表情包、访问统计等非关键逻辑延后到浏览器空闲时执行。</li>
+<li>ES 格式下 <code>marked</code> / <code>dompurify</code> 独立成 chunk，可被浏览器缓存复用。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-sec-7" class="outline-3">
+<h3 id="sec-7">修复</h3>
+<div class="outline-text-3" id="text-sec-7">
+<ul class="org-ul">
+<li>*CORS 请求头白名单*：=allowHeaders= 由 <code>X-CWD-Like-User</code> 改为 <code>X-Site-Id</code>。此前浏览器端带 <code>X-Site-Id</code> 的请求预检会失败，导致前端无法连接 API。</li>
+<li>*留言表单提交按钮恒为禁用*：修复 <code>updateProps</code> 中引用未定义变量导致的运行时异常，该异常会打断输入事件的后续处理。</li>
+</ul>
+</div>
+</div>
+</nil>
+
+</article>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">0.1.1</a></li><li class="toc-l2"><a href="#sec-2">更名</a></li><li class="toc-l2"><a href="#sec-3">移除的功能</a></li><li class="toc-l2"><a href="#sec-4">措辞调整</a></li><li class="toc-l2"><a href="#sec-5">样式</a></li><li class="toc-l2"><a href="#sec-6">性能</a></li><li class="toc-l2"><a href="#sec-7">修复</a></li></ul></nav></aside>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/guide/changelog.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/guide/update-version.html"><span>上一篇</span>更新部署</a><a class="pager-next" href="/function/admin-panel.html"><span>下一篇</span>后台设置</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+</main>
+</div>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

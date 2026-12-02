@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言数据导入导出 · LiteCWD 文档</title>
+<meta name="description" content="数据导入导出接口用于从其他留言系统迁移数据或备份当前留言数据。">
+<link rel="canonical" href="https://litecwd.luwq.cn/api/admin/data-migration.html">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="active" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link active" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<article class="doc-content">
+<p>
+数据导入导出接口用于从其他留言系统迁移数据或备份当前留言数据。
+</p>
+
+<p>
+所有接口都需要在请求头中携带 Bearer Token。
+</p>
+
+<div class="org-src-container">
+<pre class="src src-http"><code>Authorization: Bearer &lt;token&gt;
+</code></pre>
+</div>
+<nil id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">1.1 导出所有留言数据</h2>
+<div class="outline-text-2" id="text-sec-1">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /admin/comments/export
+</code></pre>
+</div>
+
+<p>
+导出留言数据，返回格式为 JSON，字段与数据库结构一致。
+</p>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/admin/comments/export=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>查询参数</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">位置</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>siteId</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">按站点 ID 筛选导出的留言数据，如 <code>blog</code>、=docs=</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>当提供 <code>siteId</code> 参数且不为 <code>default</code> 时，仅导出该站点下的留言数据</li>
+<li>不提供 <code>siteId</code> 参数时，导出所有留言数据</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>[
+        {
+                "id": 1,
+                "pub_date": "2026-01-13 10:00:00",
+                "post_slug": "/blog/hello-world",
+                "author": "张三",
+                "email": "zhangsan@example.com",
+                "url": "https://zhangsan.me",
+                "ip_address": "127.0.0.1",
+                "device": "Desktop",
+                "os": "Windows 10",
+                "browser": "Chrome 90",
+                "user_agent": "Mozilla/5.0 ...",
+                "content_text": "很棒的文章！",
+                "content_html": "很棒的文章！",
+                "parent_id": null,
+                "status": "approved",
+                "site_id": "blog"
+        }
+]
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导出失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导出失败"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-2" class="outline-2">
+<h2 id="sec-2">1.2 导入留言数据</h2>
+<div class="outline-text-2" id="text-sec-2">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /admin/comments/import
+</code></pre>
+</div>
+
+<p>
+导入留言数据，支持 JSON 格式，可以是单个对象或数组。接口会根据字段特征自动识别来源格式（LiteCWD / Twikoo / Artalk / Valine-LeanCloud），不需要额外传来源类型。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/admin/comments/import=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>[
+        {
+                "id": 5,
+                "pub_date": "2026-01-20T04:36:57.636Z",
+                "post_slug": "",
+                "author": "1024605422",
+                "email": "1024605422@qq.com",
+                "url": null,
+                "ip_address": "15.235.156.27",
+                "device": "Desktop",
+                "os": "Windows 10",
+                "browser": "Chrome 143.0.0.0",
+                "user_agent": "Mozilla/5.0 ...",
+                "content_text": "试一下",
+                "content_html": "试一下",
+                "parent_id": null,
+                "status": "approved"
+        }
+]
+</code></pre>
+</div>
+
+<p>
+字段说明：与导出格式一致。如果不提供 <code>id</code>，则会自动生成。
+</p>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>若从 LiteCWD 自身导出的留言数据进行恢复，可直接将 <code>/admin/comments/export</code> 接口导出的 JSON 原样提交到本接口；</li>
+<li>若从 Twikoo / Artalk 等其他留言系统迁移数据，可通过管理后台「留言数据导入」功能</li>
+<li>上传对应的 JSON 文件，前端会自动转换为上述结构后调用本接口。</li>
+<li>数据导入采用 <code>INSERT OR REPLACE</code> 策略，若提供 <code>id</code> 字段且存在则会覆盖原有数据</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "成功导入 1 条留言"
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导入数据为空：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入数据为空"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>导入失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入失败"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-3" class="outline-2">
+<h2 id="sec-3">2. 配置数据导入导出</h2>
+<div class="outline-text-2" id="text-sec-3">
+<p>
+配置数据对应数据库中的 <code>Settings</code> 表，主要用于存储留言配置、邮件配置、功能开关等键值对信息。
+</p>
+</div>
+<div id="outline-container-sec-4" class="outline-3">
+<h3 id="sec-4">2.1 导出配置数据</h3>
+<div class="outline-text-3" id="text-sec-4">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /admin/export/config
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/admin/export/config=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>[
+        {
+                "key": "comment_admin_email",
+                "value": "admin@example.com"
+        }
+]
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导出失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导出配置失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-sec-5" class="outline-3">
+<h3 id="sec-5">2.2 导入配置数据</h3>
+<div class="outline-text-3" id="text-sec-5">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /admin/import/config
+</code></pre>
+</div>
+
+<p>
+导入配置数据，支持单个对象或对象数组。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/admin/import/config=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>[
+        {
+                "key": "comment_admin_email",
+                "value": "admin@example.com"
+        }
+]
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<ul class="org-ul">
+<li><code>key</code>：配置键名，对应 Settings 表中的 <code>key</code> 字段；</li>
+<li><code>value</code>：配置值，必须为字符串。</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "成功导入 1 条配置"
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导入数据为空：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入数据为空"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>没有有效的配置数据（缺少 key 或 value 非字符串）：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "没有有效的配置数据"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>导入失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入配置失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-6" class="outline-2">
+<h2 id="sec-6">3. 访问 / 点赞统计数据导入导出</h2>
+<div class="outline-text-2" id="text-sec-6">
+<p>
+统计数据包括页面访问汇总、按日访问明细以及点赞明细。
+</p>
+</div>
+<div id="outline-container-sec-7" class="outline-3">
+<h3 id="sec-7">3.1 导出访问 / 点赞统计数据</h3>
+<div class="outline-text-3" id="text-sec-7">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /admin/export/stats
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/admin/export/stats=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>查询参数</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">位置</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>siteId</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">按站点 ID 筛选导出的统计数据，如 <code>blog</code>、=docs=</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>当提供 <code>siteId</code> 参数且不为 <code>default</code> 时，仅导出该站点下的统计数据（包括页面访问汇总、按日访问明细以及点赞明细）</li>
+<li>不提供 <code>siteId</code> 参数时，导出所有站点的统计数据</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "page_stats": [
+                {
+                        "id": 1,
+                        "post_slug": "https://example.com/blog/hello-world",
+                        "post_title": "Hello World",
+                        "post_url": "https://example.com/blog/hello-world",
+                        "pv": 100,
+                        "last_visit_at": 1738060800000,
+                        "created_at": 1738060800000,
+                        "updated_at": 1738147200000
+                }
+        ],
+        "page_visit_daily": [
+                {
+                        "id": 1,
+                        "date": "2026-01-28",
+                        "domain": "example.com",
+                        "count": 50,
+                        "created_at": 1738060800000,
+                        "updated_at": 1738147200000,
+                        "site_id": "blog"
+                }
+        ],
+        "likes": [
+                {
+                        "id": 1,
+                        "page_slug": "https://example.com/blog/hello-world",
+                        "user_id": "some-user-id",
+                        "created_at": 1738060800000,
+                        "site_id": "blog"
+                }
+        ]
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导出失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导出统计数据失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-sec-8" class="outline-3">
+<h3 id="sec-8">3.2 导入访问 / 点赞统计数据</h3>
+<div class="outline-text-3" id="text-sec-8">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /admin/import/stats
+</code></pre>
+</div>
+
+<p>
+导入访问 / 点赞统计数据，请求体结构需与导出格式一致。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/admin/import/stats=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "page_stats": [],
+        "page_visit_daily": [],
+        "likes": []
+}
+</code></pre>
+</div>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>三个字段均为可选数组，不提供则视为不导入该类数据；</li>
+<li>若包含 <code>id</code> 字段，将执行插入或替换操作。</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "成功导入 0 条统计数据"
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>数据格式错误（请求体不是对象）：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "数据格式错误"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>导入失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入统计数据失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-9" class="outline-2">
+<h2 id="sec-9">4. 全量备份与恢复</h2>
+<div class="outline-text-2" id="text-sec-9">
+<p>
+通过全量导出 / 导入，可以一次性备份或恢复留言、配置和统计数据。
+</p>
+</div>
+<div id="outline-container-sec-10" class="outline-3">
+<h3 id="sec-10">4.1 全量导出（备份）</h3>
+<div class="outline-text-3" id="text-sec-10">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /admin/export/backup
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/admin/export/backup=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "version": "1.0",
+        "timestamp": 1738147200000,
+        "comments": [],
+        "settings": [],
+        "page_stats": [],
+        "page_visit_daily": [],
+        "likes": []
+}
+</code></pre>
+</div>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li><code>comments</code> 字段等同于 <code>/admin/comments/export</code> 导出的结果；</li>
+<li><code>settings</code> 字段等同于 <code>/admin/export/config</code> 导出的结果；</li>
+<li><code>page_stats</code> / <code>page_visit_daily</code> / <code>likes</code> 字段等同于 <code>/admin/export/stats</code> 导出的结果。</li>
+</ul>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>导出失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "全量导出失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-sec-11" class="outline-3">
+<h3 id="sec-11">4.2 全量导入（恢复）</h3>
+<div class="outline-text-3" id="text-sec-11">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /admin/import/backup
+</code></pre>
+</div>
+
+<p>
+使用 <code>/admin/export/backup</code> 导出的 JSON 文件进行一键恢复。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/admin/import/backup=</li>
+<li>鉴权：需要（Bearer Token）</li>
+</ul>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "version": "1.0",
+        "timestamp": 1738147200000,
+        "comments": [],
+        "settings": [],
+        "page_stats": [],
+        "page_visit_daily": [],
+        "likes": []
+}
+</code></pre>
+</div>
+
+<p>
+说明：
+</p>
+
+<ul class="org-ul">
+<li>若某个字段为空数组或未提供，则不会对对应数据进行导入；</li>
+<li>留言导入时支持带 <code>id</code> 字段的覆盖写入。</li>
+</ul>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "导入结果： 留言 0 条; 配置 0 条; 统计数据 0 条;"
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>数据格式错误（请求体不是对象）：
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "数据格式错误"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>导入失败：
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+        "message": "全量导入失败"
+}
+</code></pre>
+</div>
+</div>
+</div>
+</nil>
+
+</article>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">1.1 导出所有留言数据</a></li><li class="toc-l1"><a href="#sec-2">1.2 导入留言数据</a></li><li class="toc-l1"><a href="#sec-3">2. 配置数据导入导出</a></li><li class="toc-l2"><a href="#sec-4">2.1 导出配置数据</a></li><li class="toc-l2"><a href="#sec-5">2.2 导入配置数据</a></li><li class="toc-l1"><a href="#sec-6">3. 访问 / 点赞统计数据导入导出</a></li><li class="toc-l2"><a href="#sec-7">3.1 导出访问 / 点赞统计数据</a></li><li class="toc-l2"><a href="#sec-8">3.2 导入访问 / 点赞统计数据</a></li><li class="toc-l1"><a href="#sec-9">4. 全量备份与恢复</a></li><li class="toc-l2"><a href="#sec-10">4.1 全量导出（备份）</a></li><li class="toc-l2"><a href="#sec-11">4.2 全量导入（恢复）</a></li></ul></nav></aside>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/api/admin/data-migration.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/admin/analytics.html"><span>上一篇</span>访问统计</a><a class="pager-next" href="/common-problems.html"><span>下一篇</span>常见问题</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+</main>
+</div>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

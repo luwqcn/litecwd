@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮箱提醒 · LiteCWD 文档</title>
+<meta name="description" content="目前支持进行通知的邮箱有：">
+<link rel="canonical" href="https://litecwd.luwq.cn/function/email-reminder.html">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="active" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link active" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<article class="doc-content">
+<p>
+目前支持进行通知的邮箱有：
+</p>
+
+<ul class="org-ul">
+<li>QQ 邮箱</li>
+<li>163 邮箱</li>
+<li>自定义 SMTP</li>
+</ul>
+
+<p>
+后续会添加其他邮箱服务，可以提交反馈。
+</p>
+<nil id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">邮箱服务配置</h2>
+<div class="outline-text-2" id="text-sec-1">
+</div>
+<div id="outline-container-sec-2" class="outline-3">
+<h3 id="sec-2">QQ 邮箱</h3>
+<div class="outline-text-3" id="text-sec-2">
+<ol class="org-ol">
+<li>登录 QQ 邮箱，进入 <code>设置 &gt; 账户</code></li>
+<li>开启 <code>POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV 服务</code>，并获取授权码</li>
+<li>在管理后台设置中配置 QQ 邮箱账号和授权码</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-sec-3" class="outline-3">
+<h3 id="sec-3">163 邮箱</h3>
+<div class="outline-text-3" id="text-sec-3">
+<ol class="org-ol">
+<li>登录 163 邮箱，进入 <code>设置</code></li>
+<li>开启 <code>POP3/SMTP/IMAP</code>，并获取授权码</li>
+<li>在管理后台设置中配置 163 邮箱账号和授权码</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-sec-4" class="outline-3">
+<h3 id="sec-4">自定义 SMTP 邮箱</h3>
+<div class="outline-text-3" id="text-sec-4">
+<p>
+配置自己的 SMTP 邮箱需要以下信息：
+</p>
+
+<ul class="org-ul">
+<li>SMTP 服务器地址</li>
+<li>SMTP 服务器端口</li>
+<li>发件邮箱账号</li>
+<li>邮箱密码或授权码</li>
+</ul>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-5" class="outline-2">
+<h2 id="sec-5">邮件通知配置</h2>
+<div class="outline-text-2" id="text-sec-5">
+<p>
+在后台「设置」页面可以配置邮件通知功能，包括：
+</p>
+</div>
+<div id="outline-container-sec-6" class="outline-3">
+<h3 id="sec-6">全局开关</h3>
+<div class="outline-text-3" id="text-sec-6">
+<p>
+控制是否启用邮件通知功能。
+</p>
+</div>
+</div>
+<div id="outline-container-sec-7" class="outline-3">
+<h3 id="sec-7">SMTP 配置</h3>
+<div class="outline-text-3" id="text-sec-7">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段</td>
+<td class="org-left">说明</td>
+<td class="org-left">示例</td>
+</tr>
+
+<tr>
+<td class="org-left">主机</td>
+<td class="org-left">SMTP 服务器地址</td>
+<td class="org-left"><code>smtp.qq.com</code></td>
+</tr>
+
+<tr>
+<td class="org-left">端口</td>
+<td class="org-left">SMTP 服务器端口</td>
+<td class="org-left"><code>465</code></td>
+</tr>
+
+<tr>
+<td class="org-left">用户名</td>
+<td class="org-left">发件邮箱</td>
+<td class="org-left"><code>noreply@qq.com</code></td>
+</tr>
+
+<tr>
+<td class="org-left">密码</td>
+<td class="org-left">邮箱密码或授权码</td>
+<td class="org-left"><code>your_password</code></td>
+</tr>
+
+<tr>
+<td class="org-left">安全连接</td>
+<td class="org-left">是否使用 SSL/TLS</td>
+<td class="org-left"><code>true</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-sec-8" class="outline-3">
+<h3 id="sec-8">邮件模板</h3>
+<div class="outline-text-3" id="text-sec-8">
+<p>
+支持自定义 HTML 邮件模板，包含以下变量：
+</p>
+
+<p>
+*回复留言模板变量*：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">变量名</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${toEmail}</code></td>
+<td class="org-left">收件人邮箱</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${toName}</code></td>
+<td class="org-left">收件人昵称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${postTitle}</code></td>
+<td class="org-left">文章标题</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${parentComment}</code></td>
+<td class="org-left">被回复的留言内容</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${replyAuthor}</code></td>
+<td class="org-left">回复者昵称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${replyContent}</code></td>
+<td class="org-left">回复内容</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${postUrl}</code></td>
+<td class="org-left">文章链接</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+*新留言通知模板变量*：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">变量名</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${postTitle}</code></td>
+<td class="org-left">文章标题</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${postUrl}</code></td>
+<td class="org-left">文章链接</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${commentAuthor}</code></td>
+<td class="org-left">留言者昵称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>${commentContent}</code></td>
+<td class="org-left">留言内容</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-sec-9" class="outline-3">
+<h3 id="sec-9">测试邮件</h3>
+<div class="outline-text-3" id="text-sec-9">
+<p>
+配置完成后，可以使用「发送测试邮件」功能验证配置是否正确。
+</p>
+
+<p>
+测试邮件和实际的新留言通知收件人，都会使用「留言显示配置」中的管理员邮箱（<code>adminEmail</code>）。无需在「通知邮箱设置」中单独配置收件邮箱。
+</p>
+</div>
+</div>
+</nil>
+
+</article>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">邮箱服务配置</a></li><li class="toc-l2"><a href="#sec-2">QQ 邮箱</a></li><li class="toc-l2"><a href="#sec-3">163 邮箱</a></li><li class="toc-l2"><a href="#sec-4">自定义 SMTP 邮箱</a></li><li class="toc-l1"><a href="#sec-5">邮件通知配置</a></li><li class="toc-l2"><a href="#sec-6">全局开关</a></li><li class="toc-l2"><a href="#sec-7">SMTP 配置</a></li><li class="toc-l2"><a href="#sec-8">邮件模板</a></li><li class="toc-l2"><a href="#sec-9">测试邮件</a></li></ul></nav></aside>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/email-reminder.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/function/admin-panel.html"><span>上一篇</span>后台设置</a><a class="pager-next" href="/function/telegram-notify.html"><span>下一篇</span>Telegram 通知</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+</main>
+</div>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

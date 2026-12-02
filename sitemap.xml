@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://litecwd.luwq.cn/index.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/analytics.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/auth.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/comments.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/data-migration.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/email-notify.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/feature-settings.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/s3-backup.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/settings.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/stats.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/admin/telegram-notify.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/overview.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/public/analytics.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/public/auth.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/public/comments.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/api/public/config.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/common-problems.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/config/site-isolation.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/config/views-display.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/admin-panel.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/data-migration.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/data-statistics.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/email-reminder.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/feature-settings.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/security-settings.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/function/telegram-notify.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/backend-config.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/changelog.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/feedback.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/frontend-config.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/getting-started.html</loc></url>
+  <url><loc>https://litecwd.luwq.cn/guide/update-version.html</loc></url>
+</urlset>

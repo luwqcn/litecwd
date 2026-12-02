@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访问统计 · LiteCWD 文档</title>
+<meta name="description" content="页面访问统计接口，用于记录和分析页面访问数据。">
+<link rel="canonical" href="https://litecwd.luwq.cn/api/public/analytics.html">
+<link rel="icon" href="/icon.png">
+<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/highlight.css">
+</head>
+<body>
+<header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="active" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link active" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<article class="doc-content">
+<p>
+页面访问统计接口，用于记录和分析页面访问数据。
+</p>
+<nil id="outline-container-sec-1" class="outline-2">
+<h2 id="sec-1">记录页面访问</h2>
+<div class="outline-text-2" id="text-sec-1">
+<div class="org-src-container">
+<pre class="src src-text"><code>POST /api/analytics/visit
+</code></pre>
+</div>
+
+<p>
+前端组件在加载时调用此接口，记录页面访问数据，用于后台访问统计分析。
+</p>
+
+<ul class="org-ul">
+<li>方法：=POST=</li>
+<li>路径：=/api/analytics/visit=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>请求头</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">必填</td>
+<td class="org-left">示例</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>Content-Type</code></td>
+<td class="org-left">是</td>
+<td class="org-left"><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>请求体</b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "postSlug": "https://example.com/blog/hello-world",
+  "postTitle": "博客标题",
+  "postUrl": "https://example.com/blog/hello-world",
+  "siteId": "blog"
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postSlug</code></td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">文章唯一标识符，=window.location.origin + window.location.pathname=</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postTitle</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">文章标题，用于后台展示页面名称</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postUrl</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">文章 URL，用于后台展示页面链接和域名统计</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>siteId</code></td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">站点 ID，与留言使用同一个值，后台按站点筛选数据</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "success": true
+}
+</code></pre>
+</div>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>缺少 <code>postSlug</code>：
+
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "postSlug is required"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>服务器内部错误：
+
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "记录访问数据失败"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+<nil id="outline-container-sec-2" class="outline-2">
+<h2 id="sec-2">获取页面访问量</h2>
+<div class="outline-text-2" id="text-sec-2">
+<div class="org-src-container">
+<pre class="src src-text"><code>GET /api/analytics/pv
+</code></pre>
+</div>
+
+<p>
+获取指定页面的访问量（PV），用于在前端展示页面访问次数。
+</p>
+
+<ul class="org-ul">
+<li>方法：=GET=</li>
+<li>路径：=/api/analytics/pv=</li>
+<li>鉴权：不需要</li>
+</ul>
+
+<p>
+<b>查询参数</b>
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">名称</td>
+<td class="org-left">位置</td>
+<td class="org-left">类型</td>
+<td class="org-left">必填</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>post_slug</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">是</td>
+<td class="org-left">文章唯一标识符</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>siteId</code></td>
+<td class="org-left">query</td>
+<td class="org-left">string</td>
+<td class="org-left">否</td>
+<td class="org-left">站点 ID，用于多站点数据隔离，默认 <code>default</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>成功响应</b>
+</p>
+
+<ul class="org-ul">
+<li>状态码：=200=</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "pv": 100,
+  "postSlug": "https://example.com/blog/hello-world"
+}
+</code></pre>
+</div>
+
+<p>
+字段说明：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">字段名</td>
+<td class="org-left">类型</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>pv</code></td>
+<td class="org-left">number</td>
+<td class="org-left">页面访问量（PV）</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>postSlug</code></td>
+<td class="org-left">string</td>
+<td class="org-left">文章唯一标识符</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>错误响应</b>
+</p>
+
+<ul class="org-ul">
+<li>缺少 <code>post_slug</code>：
+
+<ul class="org-ul">
+<li>状态码：=400=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "post_slug is required"
+}
+</code></pre>
+</div>
+
+<ul class="org-ul">
+<li>服务器内部错误：
+
+<ul class="org-ul">
+<li>状态码：=500=</li>
+</ul></li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-json"><code>{
+  "message": "获取访问量失败"
+}
+</code></pre>
+</div>
+</div>
+</nil>
+
+</article>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">记录页面访问</a></li><li class="toc-l1"><a href="#sec-2">获取页面访问量</a></li></ul></nav></aside>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/api/public/analytics.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/public/auth.html"><span>上一篇</span>身份验证</a><a class="pager-next" href="/api/admin.html"><span>下一篇</span>管理端概览</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+</main>
+</div>
+<div class="search-mask" id="search-mask" hidden></div>
+<div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
+<script src="/assets/highlight.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
