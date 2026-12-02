@@ -121,19 +121,19 @@ export class CommentForm extends Component {
 										onKeydown: (e) => this.handleContentKeydown(e),
 									},
 								}),
-								this.createElement('div', {
-									className: 'litecwd-emotion-picker-container',
-								}),
 								...(formErrors.content ? [this.createTextElement('span', formErrors.content, 'litecwd-error-text')] : []),
 							],
 						}),
 					],
 				}),
 
-				// 操作按钮
+				// 操作按钮：表情靠左，提交靠右，同一行垂直居中
 				this.createElement('div', {
 					className: 'litecwd-form-actions',
 					children: [
+						this.createElement('div', {
+							className: 'litecwd-emotion-picker-container',
+						}),
 						this.createElement('button', {
 							className: 'litecwd-btn litecwd-btn-primary',
 							attributes: {

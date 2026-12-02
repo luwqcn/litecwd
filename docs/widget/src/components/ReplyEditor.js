@@ -86,9 +86,6 @@ export class ReplyEditor extends Component {
 						onKeydown: (e) => this.handleTextareaKeydown(e),
 					},
 				}),
-				this.createElement('div', {
-					className: 'litecwd-emotion-picker-container litecwd-reply-emotion-picker-container',
-				}),
 
 				// 错误提示
 				...(this.props.error
@@ -110,10 +107,13 @@ export class ReplyEditor extends Component {
 						]
 					: []),
 
-				// 操作按钮
+				// 操作按钮：表情靠左，提交/取消靠右，同一行垂直居中
 				this.createElement('div', {
 					className: 'litecwd-reply-actions',
 					children: [
+						this.createElement('div', {
+							className: 'litecwd-emotion-picker-container',
+						}),
 						this.createElement('button', {
 							className: 'litecwd-btn litecwd-btn-primary litecwd-btn-small',
 							attributes: {
