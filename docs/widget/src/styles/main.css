@@ -134,7 +134,8 @@
 }
 
 .litecwd-form-field input,
-.litecwd-form-field textarea {
+.litecwd-form-field textarea,
+.litecwd-form-field .litecwd-form-textarea {
   width: 100%;
   padding: 0.5rem 0.75rem;
   font-size: var(--litecwd-font-size-input, 0.875rem);
@@ -167,7 +168,8 @@
 }
 
 .litecwd-form-field input:focus,
-.litecwd-form-field textarea:focus {
+.litecwd-form-field textarea:focus,
+.litecwd-form-field .litecwd-form-textarea:focus {
   outline: none;
   border-color: var(--litecwd-primary);
   box-shadow: none;
@@ -180,79 +182,51 @@
 }
 
 .litecwd-form-field input.litecwd-input-error,
-.litecwd-form-field textarea.litecwd-input-error {
+.litecwd-form-field textarea.litecwd-input-error,
+.litecwd-form-field .litecwd-form-textarea.litecwd-input-error {
   border-color: var(--litecwd-error);
 }
 
-/* ========== 文本框渲染层 ==========
-   文本框里存的是 <img class="tk-owo-emotion" ...> 源码，直接显示就是一串
-   HTML。这里把输入框的文字变透明（只剩光标和选区），同位置叠一层镜像
-   把文字转义、把表情标签画成图片，做到「输入框里看得见表情」。 */
-.litecwd-textarea-wrap {
-  display: grid;
-}
-
-.litecwd-textarea-wrap > textarea,
-.litecwd-textarea-mirror {
-  grid-area: 1 / 1;
-  width: 100%;
-  min-width: 0;
-}
-
-.litecwd-textarea-wrap > textarea {
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  caret-color: var(--litecwd-text);
-  /* 滚动条会吃掉文本框的可用宽度；固定预留，镜像层才能跟它换行一致 */
-  scrollbar-gutter: stable;
-}
-
-/* placeholder 要单独把颜色还回来，否则跟着一起透明 */
-.litecwd-textarea-wrap > textarea::placeholder {
-  color: var(--litecwd-text-secondary);
-  -webkit-text-fill-color: var(--litecwd-text-secondary);
-}
-
-.litecwd-textarea-wrap > textarea:focus::placeholder {
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.litecwd-textarea-mirror {
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-  scrollbar-gutter: stable;
+/* ========== 富文本输入框（contenteditable） ==========
+   表情存成真正的 <img> 节点，排版和文字一致。旧做法是 textarea 里塞 HTML
+   源码，占位长度按源码算，图标后面会拖一大截空白，光标也对不上。 */
+.litecwd-richtext {
+  min-height: 6.6rem;
+  max-height: 22rem;
+  overflow-y: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  word-break: break-word;
-  color: var(--litecwd-text);
-  border: 1px solid transparent;
-  border-radius: var(--litecwd-radius);
-  font-family: inherit;
+  outline: none;
+  cursor: text;
 }
 
-/* 与各自文本框的排版参数保持一致，否则文字会错位 */
-.litecwd-form-field .litecwd-textarea-mirror {
-  padding: 0.5rem 0.75rem;
-  font-size: var(--litecwd-font-size-input, 0.875rem);
-  line-height: 1.6;
+.litecwd-reply-textarea.litecwd-richtext {
+  min-height: 6.3rem;
 }
 
-.litecwd-reply-textarea-wrap .litecwd-textarea-mirror {
-  padding: 0.625rem 0.875rem;
-  font-size: var(--litecwd-font-size-input, 1rem);
-  line-height: 1.7;
-  margin-bottom: 0.5rem;
+/* 空的时候才显示提示文字 */
+.litecwd-richtext[data-empty="true"]::before {
+  content: attr(data-placeholder);
+  color: var(--litecwd-text-secondary);
+  pointer-events: none;
 }
 
-.litecwd-preview-emotion {
+.litecwd-richtext:focus[data-empty="true"]::before {
+  color: transparent;
+}
+
+/* 编辑器里的表情图标，随字号缩放，基线跟文字对齐 */
+.litecwd-richtext img.tk-owo-emotion {
   width: 1.35em;
   height: 1.35em;
   margin: 0 0.1em;
   vertical-align: -0.3em;
   object-fit: contain;
+}
+
+.litecwd-richtext[contenteditable="false"] {
+  background: var(--litecwd-bg-disabled);
+  cursor: not-allowed;
 }
 
 .litecwd-form-field textarea {

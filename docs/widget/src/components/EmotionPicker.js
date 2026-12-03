@@ -19,6 +19,7 @@ export class EmotionPicker extends Component {
 			open: false,
 			activeGroup: props.groups?.[0]?.name || '',
 		};
+		this.outsideHandler = null;
 	}
 
 	render() {
@@ -77,6 +78,57 @@ export class EmotionPicker extends Component {
 		this.elements.root = root;
 		this.empty(this.container);
 		this.container.appendChild(root);
+
+		// 面板开着的时候，点面板外面任何地方都收起
+		if (this.state.open) {
+			this.bindOutsideClick();
+		} else {
+			this.unbindOutsideClick();
+		}
+	}
+
+	/**
+	 * 监听外部点击（捕获阶段，先于业务点击）。
+	 */
+	bindOutsideClick() {
+		this.unbindOutsideClick();
+		this.outsideHandler = (event) => {
+			const root = this.elements.root;
+			if (!root) {
+				return;
+			}
+			// 组件在 Shadow DOM 里，target 会被重定向，必须走 composedPath
+			const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+			const inside = path.length ? path.includes(root) : root.contains(event.target);
+			if (inside) {
+				return;
+			}
+			this.close();
+		};
+		document.addEventListener('pointerdown', this.outsideHandler, true);
+	}
+
+	unbindOutsideClick() {
+		if (this.outsideHandler) {
+			document.removeEventListener('pointerdown', this.outsideHandler, true);
+			this.outsideHandler = null;
+		}
+	}
+
+	/**
+	 * 收起面板。
+	 */
+	close() {
+		if (!this.state.open) {
+			return;
+		}
+		this.state.open = false;
+		this.render();
+	}
+
+	destroy() {
+		this.unbindOutsideClick();
+		super.destroy();
 	}
 
 	/**

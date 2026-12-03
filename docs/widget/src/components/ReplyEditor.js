@@ -4,7 +4,16 @@
 
 import { Component } from './Component.js';
 import { EmotionPicker } from './EmotionPicker.js';
-import { insertTextAtCursor, syncEmotionPreview } from '../utils/emotions.js';
+import {
+	captureCaret,
+	createEmotionImage,
+	insertNodeAtCaret,
+	insertTextAtCaret,
+	readRichContent,
+	refreshRichEmptyState,
+	restoreCaret,
+	setRichContent,
+} from '../utils/richtext.js';
 
 const DEFAULT_PLACEHOLDER = '雁过留痕...';
 
@@ -77,28 +86,20 @@ export class ReplyEditor extends Component {
 
 				// 文本框
 				this.createElement('div', {
-					className: 'litecwd-textarea-wrap litecwd-reply-textarea-wrap',
-					children: [
-						this.createElement('textarea', {
-							className: 'litecwd-reply-textarea',
-							attributes: {
-								rows: 3,
-								placeholder: placeholderText,
-								disabled: this.props.submitting,
-								onInput: (e) => {
-									this.handleInput(e);
-									syncEmotionPreview(e.target);
-								},
-								onScroll: (e) => syncEmotionPreview(e.target),
-								onKeydown: (e) => this.handleTextareaKeydown(e),
-							},
-						}),
-						// 文字与表情的渲染层：输入框里的文字透明，靠这层显示
-						this.createElement('div', {
-							className: 'litecwd-textarea-mirror',
-							attributes: { 'aria-hidden': 'true' },
-						}),
-					],
+					className: 'litecwd-reply-textarea litecwd-richtext',
+					attributes: {
+						contenteditable: this.props.submitting ? 'false' : 'true',
+						role: 'textbox',
+						'aria-multiline': 'true',
+						'aria-label': placeholderText,
+						'data-placeholder': placeholderText,
+						spellcheck: 'false',
+						onInput: () => this.handleInput(),
+						onKeydown: (e) => this.handleTextareaKeydown(e),
+						onPaste: (e) => this.handlePaste(e),
+						onDrop: (e) => e.preventDefault(),
+						onBlur: () => this.saveContentRange(),
+					},
 				}),
 
 				// 错误提示
@@ -152,10 +153,10 @@ export class ReplyEditor extends Component {
 		});
 
 		// 设置文本框内容
-		const textarea = root.querySelector('textarea');
-		if (textarea) {
-			textarea.value = this.state.content;
-			syncEmotionPreview(textarea);
+		const editor = root.querySelector('.litecwd-richtext');
+		if (editor) {
+			setRichContent(editor, this.state.content);
+			refreshRichEmptyState(editor);
 		}
 
 		this.elements.root = root;
@@ -205,10 +206,10 @@ export class ReplyEditor extends Component {
 		// 如果外部传入的 content 变化，更新内部状态
 		if (this.props.content !== this.state.content && this.props.content !== prevProps?.content) {
 			this.state.content = this.props.content;
-			const textarea = this.elements.root?.querySelector('.litecwd-reply-textarea');
-			if (textarea) {
-				textarea.value = this.state.content;
-				syncEmotionPreview(textarea);
+			const editor = this.elements.root?.querySelector('.litecwd-richtext');
+			if (editor) {
+				setRichContent(editor, this.state.content);
+				refreshRichEmptyState(editor);
 			}
 		}
 
@@ -219,13 +220,53 @@ export class ReplyEditor extends Component {
 	}
 
 	handleTextareaKeydown(e) {
+		// 回车统一插 \n，别让浏览器生成 <div>/<br>
+		if (e.key === 'Enter' && !e.isComposing) {
+			e.preventDefault();
+			insertTextAtCaret(this.elements.root.querySelector('.litecwd-richtext'), '\n');
+			this.handleInput();
+			return;
+		}
+
 		if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
 			e.stopPropagation();
 		}
 	}
 
-	handleInput(e) {
-		this.state.content = e.target.value;
+	/**
+	 * 记下光标位置：点表情按钮会让编辑器失焦，插入前要还原。
+	 */
+	saveContentRange() {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
+			return;
+		}
+		this.contentRange = captureCaret(editor);
+	}
+
+	/**
+	 * 粘贴只收纯文本。
+	 *
+	 * @param {ClipboardEvent} e - 粘贴事件
+	 */
+	handlePaste(e) {
+		e.preventDefault();
+		const text = e.clipboardData?.getData('text/plain') || '';
+		if (!text) {
+			return;
+		}
+		insertTextAtCaret(this.elements.root.querySelector('.litecwd-richtext'), text);
+		this.handleInput();
+	}
+
+	handleInput() {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
+			return;
+		}
+
+		refreshRichEmptyState(editor);
+		this.state.content = readRichContent(editor);
 
 		// 更新提交按钮的禁用状态
 		const submitBtn = this.elements.root?.querySelector('.litecwd-btn-primary');
@@ -244,18 +285,26 @@ export class ReplyEditor extends Component {
 	 * @param {Object} item - 表情项
 	 */
 	handleEmotionSelect(item) {
-		const textarea = this.elements.root?.querySelector('.litecwd-reply-textarea');
-		if (!textarea) {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
 			return;
 		}
 
-		this.state.content = insertTextAtCursor(textarea, item.insertValue);
-		syncEmotionPreview(textarea);
+		restoreCaret(editor, this.contentRange);
+
+		if (item.type === 'image' && item.url) {
+			insertNodeAtCaret(editor, createEmotionImage(item.url, item.label));
+		} else {
+			insertTextAtCaret(editor, item.icon || item.label || '');
+		}
+
+		refreshRichEmptyState(editor);
+		this.state.content = readRichContent(editor);
 		if (this.props.onUpdate) {
 			this.props.onUpdate(this.state.content);
 		}
 		this.updateActionState();
-		textarea.focus();
+		editor.focus();
 	}
 
 	/**
@@ -322,9 +371,13 @@ export class ReplyEditor extends Component {
 			return;
 		}
 
-		root.querySelectorAll('input, textarea').forEach((field) => {
+		root.querySelectorAll('input').forEach((field) => {
 			field.disabled = !!this.props.submitting;
 		});
+		const editor = root.querySelector('.litecwd-richtext');
+		if (editor) {
+			editor.setAttribute('contenteditable', this.props.submitting ? 'false' : 'true');
+		}
 		const submitBtn = root.querySelector('.litecwd-btn-primary');
 		if (submitBtn) {
 			submitBtn.textContent = this.props.submitting ? this.t('submitting') : this.t('submit');
@@ -363,9 +416,10 @@ export class ReplyEditor extends Component {
 	 */
 	setContent(content) {
 		this.state.content = content;
-		const textarea = this.elements.root?.querySelector('textarea');
-		if (textarea) {
-			textarea.value = content;
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (editor) {
+			setRichContent(editor, content);
+			refreshRichEmptyState(editor);
 		}
 	}
 
@@ -381,9 +435,9 @@ export class ReplyEditor extends Component {
 	 * 聚焦文本框
 	 */
 	focus() {
-		const textarea = this.elements.root?.querySelector('textarea');
-		if (textarea) {
-			textarea.focus();
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (editor) {
+			editor.focus();
 		}
 	}
 

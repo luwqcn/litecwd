@@ -6,7 +6,16 @@ import { Component } from './Component.js';
 import { AdminAuthModal } from './AdminAuthModal.js';
 import { EmotionPicker } from './EmotionPicker.js';
 import { auth } from '../utils/auth.js';
-import { insertTextAtCursor, syncEmotionPreview } from '../utils/emotions.js';
+import {
+	captureCaret,
+	createEmotionImage,
+	insertNodeAtCaret,
+	insertTextAtCaret,
+	readRichContent,
+	refreshRichEmptyState,
+	restoreCaret,
+	setRichContent,
+} from '../utils/richtext.js';
 
 const DEFAULT_PLACEHOLDER = '雁过留痕...';
 
@@ -112,28 +121,20 @@ export class CommentForm extends Component {
 							children: [
 								this.createTextElement('label', this.t('writeComment'), 'litecwd-form-label'),
 								this.createElement('div', {
-									className: 'litecwd-textarea-wrap',
-									children: [
-										this.createElement('textarea', {
-											className: `litecwd-form-textarea ${formErrors.content ? 'litecwd-input-error' : ''}`,
-											attributes: {
-												rows: 4,
-												placeholder: placeholderText,
-												disabled: submitting,
-												onInput: (e) => {
-													this.handleFieldChange('content', e.target.value);
-													syncEmotionPreview(e.target);
-												},
-												onScroll: (e) => syncEmotionPreview(e.target),
-												onKeydown: (e) => this.handleContentKeydown(e),
-											},
-										}),
-										// 文字与表情的渲染层：输入框里的文字透明，靠这层显示
-										this.createElement('div', {
-											className: 'litecwd-textarea-mirror',
-											attributes: { 'aria-hidden': 'true' },
-										}),
-									],
+									className: `litecwd-form-textarea litecwd-richtext ${formErrors.content ? 'litecwd-input-error' : ''}`,
+									attributes: {
+										contenteditable: submitting ? 'false' : 'true',
+										role: 'textbox',
+										'aria-multiline': 'true',
+										'aria-label': this.t('writeComment'),
+										'data-placeholder': placeholderText,
+										spellcheck: 'false',
+										onInput: () => this.handleContentInput(),
+										onKeydown: (e) => this.handleContentKeydown(e),
+										onPaste: (e) => this.handleContentPaste(e),
+										onDrop: (e) => e.preventDefault(),
+										onBlur: () => this.saveContentRange(),
+									},
 								}),
 								...(formErrors.content ? [this.createTextElement('span', formErrors.content, 'litecwd-error-text')] : []),
 							],
@@ -255,10 +256,14 @@ export class CommentForm extends Component {
 		}
 
 		// 更新输入框禁用状态
-		const inputs = this.elements.root.querySelectorAll('input, textarea');
+		const inputs = this.elements.root.querySelectorAll('input');
 		inputs.forEach((input) => {
 			input.disabled = submitting;
 		});
+		const editor = this.elements.root.querySelector('.litecwd-richtext');
+		if (editor) {
+			editor.setAttribute('contenteditable', submitting ? 'false' : 'true');
+		}
 
 		// 更新错误提示
 		this.updateErrors(formErrors);
@@ -279,8 +284,8 @@ export class CommentForm extends Component {
 		const urlInput = this.elements.root.querySelector('input[name="url"]');
 		this.updateFieldError(urlInput, formErrors?.url);
 
-		const contentTextarea = this.elements.root.querySelector('textarea');
-		this.updateFieldError(contentTextarea, formErrors?.content);
+		const contentEditor = this.elements.root.querySelector('.litecwd-richtext');
+		this.updateFieldError(contentEditor, formErrors?.content);
 	}
 
 	/**
@@ -357,14 +362,19 @@ export class CommentForm extends Component {
 		const nameInput = root.querySelector('input[name="name"]');
 		const emailInput = root.querySelector('input[name="email"]');
 		const urlInput = root.querySelector('input[name="url"]');
-		const contentTextarea = root.querySelector('textarea');
+		const contentEditor = root.querySelector('.litecwd-richtext');
 
 		if (nameInput) nameInput.value = form.name || '';
 		if (emailInput) emailInput.value = form.email || '';
 		if (urlInput) urlInput.value = form.url || '';
-		if (contentTextarea) {
-			contentTextarea.value = form.content || '';
-			syncEmotionPreview(contentTextarea);
+		if (contentEditor) {
+			// 每次按键都会经 store 回流一次表单数据；内容没变就别重建节点，
+			// 否则光标会被送回开头
+			const nextContent = form.content || '';
+			if (readRichContent(contentEditor) !== nextContent) {
+				setRichContent(contentEditor, nextContent);
+			}
+			refreshRichEmptyState(contentEditor);
 		}
 	}
 
@@ -380,23 +390,84 @@ export class CommentForm extends Component {
 	}
 
 	/**
+	 * 编辑器内容变化。
+	 */
+	handleContentInput() {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
+			return;
+		}
+		refreshRichEmptyState(editor);
+		this.handleFieldChange('content', readRichContent(editor));
+	}
+
+	/**
+	 * 记下光标位置：点表情按钮会让编辑器失焦，插入前要还原。
+	 */
+	saveContentRange() {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
+			return;
+		}
+		this.contentRange = captureCaret(editor);
+	}
+
+	/**
+	 * 把光标还原到失焦前的位置。
+	 *
+	 * @param {HTMLElement} editor - 编辑器根元素
+	 */
+	restoreContentRange(editor) {
+		restoreCaret(editor, this.contentRange);
+	}
+
+	/**
+	 * 粘贴只收纯文本，避免把外部富文本样式带进来。
+	 *
+	 * @param {ClipboardEvent} e - 粘贴事件
+	 */
+	handleContentPaste(e) {
+		e.preventDefault();
+		const text = e.clipboardData?.getData('text/plain') || '';
+		if (!text) {
+			return;
+		}
+		insertTextAtCaret(this.elements.root.querySelector('.litecwd-richtext'), text);
+		this.handleContentInput();
+	}
+
+	/**
 	 * 插入选中的表情。
 	 *
 	 * @param {Object} item - 表情项
 	 */
 	handleEmotionSelect(item) {
-		const textarea = this.elements.root?.querySelector('.litecwd-form-textarea');
-		if (!textarea) {
+		const editor = this.elements.root?.querySelector('.litecwd-richtext');
+		if (!editor) {
 			return;
 		}
 
-		const nextValue = insertTextAtCursor(textarea, item.insertValue);
-		this.handleFieldChange('content', nextValue);
-		syncEmotionPreview(textarea);
-		textarea.focus();
+		this.restoreContentRange(editor);
+		if (item.type === 'image' && item.url) {
+			insertNodeAtCaret(editor, createEmotionImage(item.url, item.label));
+		} else {
+			insertTextAtCaret(editor, item.icon || item.label || '');
+		}
+
+		refreshRichEmptyState(editor);
+		this.handleFieldChange('content', readRichContent(editor));
+		editor.focus();
 	}
 
 	handleContentKeydown(e) {
+		// 回车交给浏览器会插 <div>/<br>，这里统一成 \n，读写才对得上
+		if (e.key === 'Enter' && !e.isComposing) {
+			e.preventDefault();
+			insertTextAtCaret(this.elements.root.querySelector('.litecwd-richtext'), '\n');
+			this.handleContentInput();
+			return;
+		}
+
 		if (
 			e.key === '/' &&
 			!e.ctrlKey &&
