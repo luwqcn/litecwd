@@ -13,26 +13,123 @@
 </head>
 <body>
 <header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="active" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
-<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link active" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
+<aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link active" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/sites.html">站点管理</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
 <article class="doc-content">
 <p>
 管理后台用于审核留言、删除留言和管理留言设置。
 </p>
-<nil id="outline-container-sec-1" class="outline-2">
+<div id="outline-container-sec-1" class="outline-2">
 <h2 id="sec-1">多站点管理</h2>
 <div class="outline-text-2" id="text-sec-1">
+</div>
+<div id="outline-container-sec-2" class="outline-3">
+<h3 id="sec-2">顶部站点切换</h3>
+<div class="outline-text-3" id="text-sec-2">
 <p>
-管理后台顶部导航栏提供了站点下拉选择器，用于在多站点之间切换数据视图。
+管理后台顶部导航栏提供了站点下拉选择器，用于在多站点之间切换数据视图。选择结果存在浏览器本地，下次打开沿用。
+</p>
+
+<p>
+下拉框里的站点来自留言与访问上报里的 <code>siteId</code>——后台没有单独的站点表，也没有「新建站点」按钮。页面第一次带新的 <code>siteId</code> 发请求，它就会自动出现在下拉框和「站点管理」列表里。
 </p>
 </div>
-</nil>
-<nil id="outline-container-sec-2" class="outline-2">
-<h2 id="sec-2">设置</h2>
-<div class="outline-text-2" id="text-sec-2">
 </div>
 <div id="outline-container-sec-3" class="outline-3">
-<h3 id="sec-3">头像服务前缀</h3>
+<h3 id="sec-3">站点管理页</h3>
 <div class="outline-text-3" id="text-sec-3">
+<p>
+左侧菜单「站点管理」把所有出现过的站点列成一张表：
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">列</td>
+<td class="org-left">说明</td>
+</tr>
+
+<tr>
+<td class="org-left">站点</td>
+<td class="org-left"><code>default（未设置 siteId）</code> 或站点名，下面一行显示原始 <code>siteId</code></td>
+</tr>
+
+<tr>
+<td class="org-left">留言</td>
+<td class="org-left">留言总数，有待审时旁边标橙色「待审 N」</td>
+</tr>
+
+<tr>
+<td class="org-left">页面 / PV</td>
+<td class="org-left">产生过访问记录的页面数与浏览量合计</td>
+</tr>
+
+<tr>
+<td class="org-left">点赞</td>
+<td class="org-left">留言点赞数合计</td>
+</tr>
+
+<tr>
+<td class="org-left">最近活跃</td>
+<td class="org-left">最近一条留言或最近一次访问的时间，取较新者</td>
+</tr>
+
+<tr>
+<td class="org-left">操作</td>
+<td class="org-left">改名 / 清空</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-sec-4" class="outline-4">
+<h4 id="sec-4">改名</h4>
+<div class="outline-text-4" id="text-sec-4">
+<p>
+点「改名」输入新站点名，会把留言、点赞、页面统计、访问统计四张表里的 <code>site_id</code> 一次性换掉。
+</p>
+
+<ul class="org-ul">
+<li>目标名已有数据时<strong>拒绝改名</strong>，不会自动合并（合并要处理留言树、点赞唯一键、PV 去重，容易把数据搅乱）</li>
+<li><code>default</code> 不能作为新名字（它是保留名）</li>
+<li>改的是数据，不是配置。<strong>页面里的 siteId 要同步改</strong>，否则旧站点之后会重新出现</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-sec-5" class="outline-4">
+<h4 id="sec-5">清空</h4>
+<div class="outline-text-4" id="text-sec-5">
+<p>
+点「清空」需要手动输入站点名才能提交，删除该站点的全部留言、点赞与访问统计，不可恢复。
+</p>
+
+<p>
+<code>default</code> 不能清空——它是所有没填 <code>siteId</code> 的数据混在一起，误删无法区分来源。
+</p>
+
+<div class="WARNING" id="orgefbb47e">
+<p>
+站点不是账号，没有注册与注销。改名与清空都只作用于已有数据，不拦截后续上报：
+页面继续用旧 <code>siteId</code> 发请求，站点就会重新出现。要彻底停用某个站点，得先把页面上的组件摘掉或改掉 <code>siteId</code>。
+</p>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-sec-6" class="outline-2">
+<h2 id="sec-6">设置</h2>
+<div class="outline-text-2" id="text-sec-6">
+</div>
+<div id="outline-container-sec-7" class="outline-3">
+<h3 id="sec-7">头像服务前缀</h3>
+<div class="outline-text-3" id="text-sec-7">
 <p>
 常用的 Gravatar 镜像服务：
 </p>
@@ -69,9 +166,9 @@
 </table>
 </div>
 </div>
-<div id="outline-container-sec-4" class="outline-3">
-<h3 id="sec-4">显示博主标签</h3>
-<div class="outline-text-3" id="text-sec-4">
+<div id="outline-container-sec-8" class="outline-3">
+<h3 id="sec-8">显示博主标签</h3>
+<div class="outline-text-3" id="text-sec-8">
 <p>
 开启是否显示博主标签，配置博主邮箱，即可在留言中显示博主标签；关闭为不显示。
 </p>
@@ -81,9 +178,9 @@
 </p>
 </div>
 </div>
-<div id="outline-container-sec-5" class="outline-3">
-<h3 id="sec-5">留言置顶</h3>
-<div class="outline-text-3" id="text-sec-5">
+<div id="outline-container-sec-9" class="outline-3">
+<h3 id="sec-9">留言置顶</h3>
+<div class="outline-text-3" id="text-sec-9">
 <p>
 在留言管理页面，点击"编辑"按钮可修改留言的置顶权重：
 </p>
@@ -98,16 +195,16 @@
 </p>
 </div>
 </div>
-</nil>
-<nil id="outline-container-sec-6" class="outline-2">
-<h2 id="sec-6">使用现成的管理后台</h2>
-<div class="outline-text-2" id="text-sec-6">
+</div>
+<div id="outline-container-sec-10" class="outline-2">
+<h2 id="sec-10">使用现成的管理后台</h2>
+<div class="outline-text-2" id="text-sec-10">
 <p>
 后台是纯静态 SPA，作者部署了一份在线版本，可以直接拿来用：
 </p>
 
 <ul class="org-ul">
-<li><code>litecwd.weiqiang.org</code>（作者自用实例，API 指向 <code>https://cwd.weiqiang.org</code>）</li>
+<li><code>https://cwd.weiqiang.org</code>（作者自用实例，API 指向 <code>litecwd.weiqiang.org</code>）</li>
 <li><code>https://litecwd-admin.pages.dev</code>（Cloudflare Pages 上的同名实例）</li>
 </ul>
 
@@ -115,22 +212,22 @@
 登录页填入你自己的 API 地址、管理员账号和密码即可，API 地址会存到 <code>localStorage</code>，下次不用再填。
 </p>
 
-<div class="NOTE" id="orgc4ec2f2">
+<div class="NOTE" id="orgfb8a0a2">
 <p>
 用别人的后台登录自己的 API 是安全的：账号密码直接发往你的 Worker，不经过后台页面所属的服务器。介意的话还是自己部署一份。
 </p>
 
 </div>
 </div>
-</nil>
-<nil id="outline-container-sec-7" class="outline-2">
-<h2 id="sec-7">留言数据修改</h2>
-<div class="outline-text-2" id="text-sec-7">
+</div>
+<div id="outline-container-sec-11" class="outline-2">
+<h2 id="sec-11">留言数据修改</h2>
+<div class="outline-text-2" id="text-sec-11">
 <p>
 支持单条留言的修改，包括状态、内容等。
 </p>
 
-<div class="WARNING" id="org1de199a">
+<div class="WARNING" id="org2ba53bd">
 <p>
 如若批量修改留言信息，请前往 Cloudflare D1 SQL 控制台执行 SQL 语句。
 高危操作，请保证你熟悉 SQL 语句，避免对留言数据造成不可逆的损失。建议使用前先导出留言数据备份。
@@ -138,10 +235,10 @@
 
 </div>
 </div>
-</nil>
-<nil id="outline-container-sec-8" class="outline-2">
-<h2 id="sec-8">自部署</h2>
-<div class="outline-text-2" id="text-sec-8">
+</div>
+<div id="outline-container-sec-12" class="outline-2">
+<h2 id="sec-12">自部署</h2>
+<div class="outline-text-2" id="text-sec-12">
 <div class="org-src-container">
 <pre class="src src-bash"><code>cd litecwd-admin
 
@@ -173,9 +270,9 @@ npm run preview
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-sec-9" class="outline-3">
-<h3 id="sec-9">环境变量</h3>
-<div class="outline-text-3" id="text-sec-9">
+<div id="outline-container-sec-13" class="outline-3">
+<h3 id="sec-13">环境变量</h3>
+<div class="outline-text-3" id="text-sec-13">
 <p>
 管理后台只需要一个构建时变量，写在 <code>/litecwd-admin/.env</code>：
 </p>
@@ -212,31 +309,31 @@ npm run preview
 <ul class="org-ul">
 <li>这个值只是<strong>登录页的默认填充</strong>，实际请求哪个 API 由登录时填写的地址决定，并持久化在 <code>localStorage</code></li>
 <li>注意填的是 API Worker 的地址，不是后台自己所在的域名</li>
-<li>*不要把管理员账号密码写进 <code>VITE_@@html:&lt;strong&gt;</code> 变量&lt;/strong&gt;@@：所有 <code>VITE_*</code> 都会内联进前端 JS，等于公开。账号密码只应该放在 Worker 的 <code>ADMIN_NAME</code> / <code>ADMIN_PASSWORD</code> 里</li>
+<li><strong>不要把管理员账号密码写进 VITE_ 变量</strong>：所有 <code>VITE_*</code> 都会内联进前端 JS，等于公开。账号密码只应该放在 Worker 的 <code>ADMIN_NAME</code> / <code>ADMIN_PASSWORD</code> 里</li>
 </ul>
 </div>
 </div>
-</nil>
-<nil id="outline-container-sec-10" class="outline-2">
-<h2 id="sec-10">显示设置</h2>
-<div class="outline-text-2" id="text-sec-10">
+</div>
+<div id="outline-container-sec-14" class="outline-2">
+<h2 id="sec-14">显示设置</h2>
+<div class="outline-text-2" id="text-sec-14">
 <p>
 「设置 → 显示」里可以改两样东西，只影响后台自己：
 </p>
 
 <ul class="org-ul">
-<li>*后台标题*：左上角显示的名字，默认「LiteCWD 留言系统」</li>
-<li>*后台语言*：简体中文 / 繁體中文 / English 三选一</li>
+<li><strong>后台标题</strong>：左上角显示的名字，默认「LiteCWD 留言系统」</li>
+<li><strong>后台语言</strong>：简体中文 / 繁體中文 / English 三选一</li>
 </ul>
 </div>
-</nil>
+</div>
 
 </article>
-<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">多站点管理</a></li><li class="toc-l1"><a href="#sec-2">设置</a></li><li class="toc-l2"><a href="#sec-3">头像服务前缀</a></li><li class="toc-l2"><a href="#sec-4">显示博主标签</a></li><li class="toc-l2"><a href="#sec-5">留言置顶</a></li><li class="toc-l1"><a href="#sec-6">使用现成的管理后台</a></li><li class="toc-l1"><a href="#sec-7">留言数据修改</a></li><li class="toc-l1"><a href="#sec-8">自部署</a></li><li class="toc-l2"><a href="#sec-9">环境变量</a></li><li class="toc-l1"><a href="#sec-10">显示设置</a></li></ul></nav></aside>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">多站点管理</a></li><li class="toc-l2"><a href="#sec-2">顶部站点切换</a></li><li class="toc-l2"><a href="#sec-3">站点管理页</a></li><li class="toc-l1"><a href="#sec-6">设置</a></li><li class="toc-l2"><a href="#sec-7">头像服务前缀</a></li><li class="toc-l2"><a href="#sec-8">显示博主标签</a></li><li class="toc-l2"><a href="#sec-9">留言置顶</a></li><li class="toc-l1"><a href="#sec-10">使用现成的管理后台</a></li><li class="toc-l1"><a href="#sec-11">留言数据修改</a></li><li class="toc-l1"><a href="#sec-12">自部署</a></li><li class="toc-l2"><a href="#sec-13">环境变量</a></li><li class="toc-l1"><a href="#sec-14">显示设置</a></li></ul></nav></aside>
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/admin-panel.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/guide/changelog.html"><span>上一篇</span>更新记录</a><a class="pager-next" href="/function/email-reminder.html"><span>下一篇</span>邮箱提醒</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/function/admin-panel" data-api="https://litecwd.weiqiang.org" data-site="docs" data-css="/assets/litecwd-comments.css" data-src="/assets/litecwd.js?v=51209acb"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/function/admin-panel" data-api="https://litecwd.weiqiang.org" data-site="docs" data-css="/assets/litecwd-comments.css" data-src="/assets/litecwd.js?v=89d24f43"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
