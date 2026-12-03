@@ -211,11 +211,8 @@
   pointer-events: none;
 }
 
-.litecwd-richtext:focus[data-empty="true"]::before {
-  color: transparent;
-}
-
-/* 编辑器里的表情图标，随字号缩放，基线跟文字对齐 */
+/* 聚焦后提示文字照样留着：点进去光标闪烁时还在，真正输入内容才消失。
+   和站点既有的输入框行为保持一致，别在这里把它藏掉。 */
 .litecwd-richtext img.tk-owo-emotion {
   width: 1.35em;
   height: 1.35em;
