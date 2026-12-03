@@ -238,10 +238,18 @@ export class LiteCWDComments {
 				}
 			}
 
+			// 占位文字优先级：页面显式传入 > 后台「功能设置」的全局值 > 内置默认。
+			// 页面级参数更具体，理应压过全局；文档站要「对这一节有疑问？写下来。」
+			// 这类贴合语境的文案，靠的就是这一条。页面没传就跟着后台走。
+			const pagePlaceholder =
+				typeof this.config.commentPlaceholder === 'string' && this.config.commentPlaceholder.trim()
+					? this.config.commentPlaceholder
+					: '';
 			this.config.commentPlaceholder =
-				typeof serverConfig.commentPlaceholder === 'string' && serverConfig.commentPlaceholder.trim()
+				pagePlaceholder ||
+				(typeof serverConfig.commentPlaceholder === 'string' && serverConfig.commentPlaceholder.trim()
 					? serverConfig.commentPlaceholder
-					: this.config.commentPlaceholder || DEFAULT_PLACEHOLDER;
+					: DEFAULT_PLACEHOLDER);
 
 			const emotionSource =
 				typeof serverConfig.emotionJson === 'string' && serverConfig.emotionJson.trim()
