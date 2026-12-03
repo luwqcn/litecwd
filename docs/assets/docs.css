@@ -426,7 +426,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 /* ---------------------------------------------------------------- 页尾 */
 
 .doc-meta {
-  grid-column: 1 / -1;
+  grid-column: 1;
   margin-top: 2.6rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
@@ -436,7 +436,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 .doc-meta a:hover { color: var(--accent); }
 
 .pager {
-  grid-column: 1 / -1;
+  grid-column: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -457,7 +457,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 .pager-next { text-align: right; }
 
 .doc-footer {
-  grid-column: 1 / -1;
+  grid-column: 1;
   margin-top: 2.4rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--line);
