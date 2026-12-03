@@ -161,11 +161,10 @@
   opacity: 1;
 }
 
-/* 聚焦后藏掉 placeholder，避免和光标重叠 */
-.litecwd-form-field input:focus::placeholder,
-.litecwd-form-field textarea:focus::placeholder {
-  color: transparent;
-}
+/* 聚焦时 placeholder 照常显示：只有真正输入内容才会被顶掉。
+   早先这里有 input:focus::placeholder{color:transparent}，点进输入框提示就没了，
+   像空框一样没法判断该填什么。（博客端靠站点 CSS 覆盖回可见，文档端没人覆盖，
+   于是只有文档页露馅。） */
 
 .litecwd-form-field input:focus,
 .litecwd-form-field textarea:focus,
@@ -535,10 +534,6 @@
 .litecwd-reply-textarea::placeholder {
   color: var(--litecwd-text-secondary);
   opacity: 1;
-}
-
-.litecwd-reply-textarea:focus::placeholder {
-  color: transparent;
 }
 
 .litecwd-reply-textarea:focus {
