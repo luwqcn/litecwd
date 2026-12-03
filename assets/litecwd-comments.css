@@ -1,0 +1,30 @@
+/* 文档页评论区的外观校正
+ *
+ * 组件在 Shadow DOM 里自带一套「纸感」配色与 19px 正文，单独看很完整；
+ * 但文档站正文是 16px 的系统栈，直接嵌进来会明显偏大、颜色也浅一档。
+ * 这里只做两件事：把字号压回正文尺度、把主色换成文档站的赭石。
+ * 变量定义在组件内部的选择器上，靠 customCssUrl 的 <link> 排在后面覆盖。 */
+
+.litecwd-comments-container {
+  --litecwd-primary: #c07b5e;
+  --litecwd-primary-hover: #a9664b;
+  --litecwd-primary-active: #97573c;
+  --litecwd-primary-ink: #b0664a;
+
+  /* 正文 16px，次要信息 15px，元信息 13.5px */
+  --litecwd-font-size: 1rem;
+  --litecwd-font-size-sm: 0.94rem;
+  --litecwd-font-size-xs: 0.85rem;
+  --litecwd-font-size-input: 0.94rem;
+  --litecwd-font-size-title: 1rem;
+  --litecwd-font-size-btn: 0.94rem;
+
+  --litecwd-radius: 6px;
+}
+
+.litecwd-comments-container[data-theme='dark'] {
+  --litecwd-primary: #a9664b;
+  --litecwd-primary-hover: #b97457;
+  --litecwd-primary-active: #8f533a;
+  --litecwd-primary-ink: #d9946f;
+}

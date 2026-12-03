@@ -115,7 +115,7 @@
 登录页填入你自己的 API 地址、管理员账号和密码即可，API 地址会存到 <code>localStorage</code>，下次不用再填。
 </p>
 
-<div class="NOTE" id="orgd134e80">
+<div class="NOTE" id="orgacbd784">
 <p>
 用别人的后台登录自己的 API 是安全的：账号密码直接发往你的 Worker，不经过后台页面所属的服务器。介意的话还是自己部署一份。
 </p>
@@ -130,7 +130,7 @@
 支持单条留言的修改，包括状态、内容等。
 </p>
 
-<div class="WARNING" id="org2ee3bfa">
+<div class="WARNING" id="org6a2640d">
 <p>
 如若批量修改留言信息，请前往 Cloudflare D1 SQL 控制台执行 SQL 语句。
 高危操作，请保证你熟悉 SQL 语句，避免对留言数据造成不可逆的损失。建议使用前先导出留言数据备份。
@@ -233,12 +233,18 @@ npm run preview
 
 </article>
 <aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">多站点管理</a></li><li class="toc-l1"><a href="#sec-2">设置</a></li><li class="toc-l2"><a href="#sec-3">头像服务前缀</a></li><li class="toc-l2"><a href="#sec-4">显示博主标签</a></li><li class="toc-l2"><a href="#sec-5">留言置顶</a></li><li class="toc-l1"><a href="#sec-6">使用现成的管理后台</a></li><li class="toc-l1"><a href="#sec-7">留言数据修改</a></li><li class="toc-l1"><a href="#sec-8">自部署</a></li><li class="toc-l2"><a href="#sec-9">环境变量</a></li><li class="toc-l1"><a href="#sec-10">显示设置</a></li></ul></nav></aside>
-<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/admin-panel.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/guide/changelog.html"><span>上一篇</span>更新记录</a><a class="pager-next" href="/function/email-reminder.html"><span>下一篇</span>邮箱提醒</a></nav><footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
+<div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/admin-panel.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/guide/changelog.html"><span>上一篇</span>更新记录</a><a class="pager-next" href="/function/email-reminder.html"><span>下一篇</span>邮箱提醒</a></nav><section class="doc-comments" id="comments" aria-label="评论">
+<h2 class="doc-comments-title">评论</h2>
+<p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
+<div class="doc-comments-body" id="doc-comments" data-slug="/function/admin-panel" data-api="https://litecwd.weiqiang.org" data-site="docs" data-css="/assets/litecwd-comments.css" data-src="/assets/litecwd.js?v=27bf4593"></div>
+</section>
+<footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
 </div>
 <div class="search-mask" id="search-mask" hidden></div>
 <div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
 <script src="/assets/highlight.min.js"></script>
 <script src="/assets/app.js"></script>
+<script src="/assets/comments.js" defer></script>
 </body>
 </html>
