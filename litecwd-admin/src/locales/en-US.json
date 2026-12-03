@@ -4,7 +4,8 @@
     "stats": "Dashboard",
     "analytics": "Analytics",
     "settings": "Settings",
-    "data": "Data"
+    "data": "Data",
+    "sites": "Sites"
   },
   "layout": {
     "toggleMenu": "Toggle Menu",
@@ -371,6 +372,44 @@
       "errorApiUrl": "Please enter the API URL",
       "errorCredentials": "Please enter your account and password",
       "errorFailed": "Sign-in failed"
+    }
+  },
+  "sites": {
+    "title": "Sites",
+    "tip": "Sites come from the siteId reported with comments and visits — there is no separate sites table",
+    "refresh": "Refresh",
+    "empty": "No site data yet",
+    "current": "Current",
+    "defaultName": "default (no siteId)",
+    "clickToClose": "click to dismiss",
+    "pending": "{n} pending",
+    "cancel": "Cancel",
+    "columns": {
+      "site": "Site",
+      "comments": "Comments",
+      "pages": "Pages / PV",
+      "likes": "Likes",
+      "active": "Last active",
+      "actions": "Actions"
+    },
+    "actions": {
+      "rename": "Rename",
+      "purge": "Clear"
+    },
+    "rename": {
+      "title": "Rename site",
+      "desc": "Rewrites the siteId in comments, likes, page stats and visit stats. If a page still reports the old siteId, that site will reappear later.",
+      "label": "New site name",
+      "placeholder": "e.g. blog",
+      "from": "Current: {from}",
+      "confirm": "Rename",
+      "empty": "New site name cannot be empty"
+    },
+    "purge": {
+      "title": "Clear site data",
+      "desc": "Deletes all comments, likes and visit stats of this site. This cannot be undone.",
+      "label": "Type the site name to confirm",
+      "confirm": "Clear"
     }
   }
 }

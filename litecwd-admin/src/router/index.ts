@@ -4,6 +4,7 @@ import LayoutView from '../views/LayoutView/index.vue';
 import { getAdminToken } from '../utils/token';
 
 const CommentsView = () => import('../views/CommentsView/index.vue');
+const SitesView = () => import('../views/SitesView/index.vue');
 const SettingsView = () => import('../views/SettingsView/index.vue');
 const DataView = () => import('../views/DataView/index.vue');
 const StatsView = () => import('../views/StatsView/index.vue');
@@ -29,6 +30,14 @@ const routes: RouteRecordRaw[] = [
         component: CommentsView,
         meta: {
           title: '评论管理',
+        },
+      },
+      {
+        path: 'sites',
+        name: 'sites',
+        component: SitesView,
+        meta: {
+          title: '站点管理',
         },
       },
       {

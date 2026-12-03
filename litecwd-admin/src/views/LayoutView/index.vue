@@ -84,6 +84,17 @@
           <li>
             <button
               class="menu-item"
+              :class="{ active: isRouteActive('sites') }"
+              type="button"
+              @click="goSites"
+            >
+              <PhGlobeSimple class="menu-item-icon" :size="18" />
+              <span>{{ t('menu.sites') }}</span>
+            </button>
+          </li>
+          <li>
+            <button
+              class="menu-item"
               :class="{ active: isRouteActive('stats') }"
               type="button"
               @click="goStats"
@@ -348,6 +359,11 @@ function closeActions() {
 
 function goComments() {
   router.push({ name: 'comments' });
+  closeSider();
+}
+
+function goSites() {
+  router.push({ name: 'sites' });
   closeSider();
 }
 

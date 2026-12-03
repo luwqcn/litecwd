@@ -354,6 +354,36 @@ export function fetchSiteList(): Promise<SiteListResponse> {
   return get<SiteListResponse>('/admin/stats/sites');
 }
 
+export type SiteOverview = {
+  id: string;
+  total: number;
+  approved: number;
+  pending: number;
+  rejected: number;
+  lastComment: number | null;
+  pages: number;
+  pv: number;
+  likes: number;
+  visits: number;
+  lastVisit: number | null;
+};
+
+export type SitesOverviewResponse = {
+  sites: SiteOverview[];
+};
+
+export function fetchSitesOverview(): Promise<SitesOverviewResponse> {
+  return get<SitesOverviewResponse>('/admin/sites');
+}
+
+export function renameSite(from: string, to: string): Promise<{ message: string }> {
+  return put<{ message: string }>('/admin/sites/rename', { from, to });
+}
+
+export function purgeSite(id: string): Promise<{ message: string }> {
+  return del<{ message: string }>(`/admin/sites?id=${encodeURIComponent(id)}`);
+}
+
 export function fetchFeatureSettings(): Promise<FeatureSettingsResponse> {
   return get<FeatureSettingsResponse>('/admin/settings/features');
 }

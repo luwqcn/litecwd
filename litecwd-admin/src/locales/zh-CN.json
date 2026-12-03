@@ -4,7 +4,8 @@
     "stats": "数据看板",
     "analytics": "访问统计",
     "settings": "网站设置",
-    "data": "数据管理"
+    "data": "数据管理",
+    "sites": "站点管理"
   },
   "layout": {
     "toggleMenu": "切换菜单",
@@ -371,6 +372,44 @@
       "errorApiUrl": "请输入 API 地址",
       "errorCredentials": "请输入账号和密码",
       "errorFailed": "登录失败"
+    }
+  },
+  "sites": {
+    "title": "站点",
+    "tip": "站点来自留言与访问上报里的 siteId，没有单独的站点表",
+    "refresh": "刷新",
+    "empty": "还没有任何站点数据",
+    "current": "当前",
+    "defaultName": "default（未设置 siteId）",
+    "clickToClose": "点击关闭",
+    "pending": "待审 {n}",
+    "cancel": "取消",
+    "columns": {
+      "site": "站点",
+      "comments": "留言",
+      "pages": "页面 / PV",
+      "likes": "点赞",
+      "active": "最近活跃",
+      "actions": "操作"
+    },
+    "actions": {
+      "rename": "改名",
+      "purge": "清空"
+    },
+    "rename": {
+      "title": "重命名站点",
+      "desc": "会把留言、点赞、页面与访问统计里的 siteId 一起换成新名字。页面里仍在用旧 siteId 的话，之后会重新冒出一个旧站点。",
+      "label": "新站点名",
+      "placeholder": "例如 blog",
+      "from": "原名：{from}",
+      "confirm": "改名",
+      "empty": "新站点名不能为空"
+    },
+    "purge": {
+      "title": "清空站点数据",
+      "desc": "会删除该站点的全部留言、点赞和访问统计，不可恢复。",
+      "label": "输入站点名确认",
+      "confirm": "清空"
     }
   }
 }

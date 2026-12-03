@@ -9,6 +9,7 @@ import {
   PhEye,
   PhEyeSlash,
   PhGear,
+  PhGlobeSimple,
   PhMoon,
   PhSquaresFour,
   PhSun,
@@ -18,7 +19,7 @@ import {
   PhX,
 } from '@phosphor-icons/vue';
 
-// 只注册模板里实际用到的 16 个图标。
+// 只注册模板里实际用到的图标。
 // 之前 app.use(PhosphorIcons) 会把全部 1512 个图标塞进主包（约 5 MB）。
 const icons = {
   PhAirplay,
@@ -30,6 +31,7 @@ const icons = {
   PhEye,
   PhEyeSlash,
   PhGear,
+  PhGlobeSimple,
   PhMoon,
   PhSquaresFour,
   PhSun,
