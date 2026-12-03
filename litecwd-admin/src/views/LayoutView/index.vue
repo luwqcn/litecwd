@@ -20,7 +20,7 @@
           </select>
         </div>
         <div class="layout-actions">
-          <a class="layout-button" href="https://cwd.js.org" target="_blank">
+          <a class="layout-button" :href="DOCS_URL" target="_blank">
             {{ t('layout.docs') }}
           </a>
           <a class="layout-button" href="https://github.com/luwqcn/litecwd" target="_blank">
@@ -193,6 +193,8 @@ import packageJson from '../../../package.json';
 
 const API_BASE_URL_KEY = 'litecwd_admin_api_base_url';
 const SITE_TITLE_KEY = 'litecwd_admin_site_title';
+// 后台「使用文档」指向 LiteCWD 自己的文档站，不再跳回上游 CWD
+const DOCS_URL = 'https://litecwd.luwq.cn';
 
 const router = useRouter();
 const route = useRoute();
@@ -370,7 +372,7 @@ function goSettings() {
 }
 
 function openDocs() {
-  window.open('https://cwd.js.org', '_blank');
+  window.open(DOCS_URL, '_blank');
   closeActions();
 }
 
