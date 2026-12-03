@@ -33,7 +33,7 @@
 
 ** 文档
 
-- 新增[[./admin/sites.html][站点管理接口]]文档（=GET /admin/sites=、=PUT /admin/sites/rename=、=DELETE /admin/sites=）。
+- 新增[[../api/admin/sites.html][站点管理接口]]文档（=GET /admin/sites=、=PUT /admin/sites/rename=、=DELETE /admin/sites=）。
 - 「后台设置」补站点管理说明；「前端配置」更新占位文案优先级。
 - 文档站改为 Org 源文件 + 自建导出（=docs/scripts/build-docs.el=），CI 用 Org 9.8 构建后发布到 gh-pages。
 
