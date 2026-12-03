@@ -467,6 +467,31 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 .doc-footer p { margin: 0.2rem 0; }
 .muted { color: var(--text-3); font-size: 0.8rem; }
 
+/* ---------------------------------------------------------------- 评论 */
+
+.doc-comments {
+  grid-column: 1;
+  min-width: 0;
+  margin-top: 3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.doc-comments-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 0 0 0.4rem;
+}
+
+.doc-comments-hint {
+  margin: 0 0 1.2rem;
+  font-size: 0.84rem;
+  color: var(--text-3);
+}
+
+/* 组件挂载前先占住高度，免得滚到底时页面往上跳一下 */
+.doc-comments-body { min-height: 120px; }
+
 /* ---------------------------------------------------------------- 首页 */
 
 .home-main {
@@ -673,6 +698,6 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 }
 
 @media print {
-  .topbar, .sidebar, .page-toc-wrap, .pager, .doc-meta, .search-mask, .search-box { display: none; }
+  .topbar, .sidebar, .page-toc-wrap, .pager, .doc-meta, .doc-comments, .search-mask, .search-box { display: none; }
   .doc-main { display: block; }
 }

@@ -10,6 +10,9 @@ on:
       - 'docs/assets/**'
       - 'docs/public/**'
       - 'docs/scripts/**'
+      - 'docs/widget/src/**'
+      - 'docs/widget/*.js'
+      - 'docs/widget/*.json'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -26,6 +29,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # 文档页的评论区加载组件产物（docs/widget/dist/litecwd.js），
+      # 顺手保证文档演示的永远是最新构建，不会拿着一份陈旧的拷贝。
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: docs/widget/package-lock.json
+
+      - name: Build widget
+        run: |
+          cd docs/widget
+          npm ci
+          npm run build
 
       - name: Set up Emacs
         uses: jcs090218/setup-emacs@master

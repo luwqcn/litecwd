@@ -31,6 +31,12 @@
 (defconst docs-gh-edit "https://github.com/luwqcn/litecwd/blob/main/docs/")
 (defconst docs-gh-repo "https://github.com/luwqcn/litecwd")
 
+;;; 评论区：文档站自己也用 LiteCWD，和博客一个后端，靠 siteId 与博客分开。
+(defconst docs-comments-api "https://litecwd.weiqiang.org")
+(defconst docs-comments-site "docs")
+(defconst docs-widget-dist (expand-file-name "docs/widget/dist/litecwd.js" docs-repo-root)
+  "评论组件构建产物。在就拷进 assets/，文档页才有得加载。")
+
 (defconst docs-skip-dirs '("dist" "widget" "scripts" "assets" "node_modules"
                            ".vitepress" "public" "cache"))
 
@@ -288,6 +294,30 @@
    "<div class=\"doc-meta\"><a href=\"%s%s.org\" target=\"_blank\" rel=\"noopener\">在 GitHub 上编辑此页</a></div>"
    docs-gh-edit rel))
 
+(defun docs--widget-stamp ()
+  "组件产物的内容指纹（md5 前 8 位），拼进 ?v= 躲开静态资源的强缓存。"
+  (when (file-exists-p docs-widget-dist)
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert-file-contents-literally docs-widget-dist)
+      (substring (secure-hash 'md5 (current-buffer)) 0 8))))
+
+(defun docs--comments-html (rel)
+  "正文末尾的评论区。REL 是去掉 .org 的页面路径，同时当 postSlug 用。"
+  (let ((stamp (docs--widget-stamp)))
+    (concat
+     "<section class=\"doc-comments\" id=\"comments\" aria-label=\"评论\">\n"
+     "<h2 class=\"doc-comments-title\">评论</h2>\n"
+     "<p class=\"doc-comments-hint\">读到这里有想法？可以直接写下来，"
+     "也欢迎到 <a href=\"" docs-gh-repo "\">GitHub</a> 提 issue。</p>\n"
+     (format (concat "<div class=\"doc-comments-body\" id=\"doc-comments\""
+                     " data-slug=\"/%s\" data-api=\"%s\""
+                     " data-site=\"%s\" data-css=\"/assets/litecwd-comments.css\""
+                     " data-src=\"/assets/litecwd.js%s\"></div>\n")
+             rel docs-comments-api docs-comments-site
+             (if stamp (concat "?v=" stamp) ""))
+     "</section>\n")))
+
 (defun docs--head (title desc canonical)
   "公共 head。"
   (concat
@@ -308,7 +338,8 @@
   "公共脚本。"
   (concat
    "<script src=\"/assets/highlight.min.js\"></script>\n"
-   "<script src=\"/assets/app.js\"></script>\n"))
+   "<script src=\"/assets/app.js\"></script>\n"
+   "<script src=\"/assets/comments.js\" defer></script>\n"))
 
 (defun docs--search-modal ()
   "搜索浮层（每页都带）。"
@@ -340,6 +371,7 @@
        (concat "<aside class=\"page-toc-wrap\">" toc "</aside>\n"))
      (docs--docmeta-html rel)
      (docs--pager-html rel)
+     (docs--comments-html rel)
      "<footer class=\"doc-footer\">"
      "<p>LiteCWD 是 <a href=\"https://cwd.js.org\">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
      "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">litecwd.luwq.cn</a></p>"
@@ -464,7 +496,11 @@
     (when (file-directory-p assets)
       (docs--copy-tree assets (expand-file-name "assets" docs-out-dir)))
     (when (file-directory-p public)
-      (docs--copy-tree public docs-out-dir))))
+      (docs--copy-tree public docs-out-dir))
+    ;; 评论组件：有构建产物才拷，没有就只是评论区不出现，别让文档站构建失败
+    (when (file-exists-p docs-widget-dist)
+      (copy-file docs-widget-dist
+                 (expand-file-name "assets/litecwd.js" docs-out-dir) t))))
 
 (defun docs--write-search-index (entries)
   "写 search.json。"

@@ -396,8 +396,16 @@
         closeSearch();
         return;
       }
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
+      /* 输入框里打斜杠是正常输入，别抢成搜索。评论区在 Shadow DOM 里，
+         e.target 会被重定向到宿主元素，得看 composedPath。 */
+      var path = typeof e.composedPath === 'function' ? e.composedPath() : [e.target];
+      for (var i = 0; i < path.length; i++) {
+        var node = path[i];
+        if (!node || node.nodeType !== 1) continue;
+        var tag = (node.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (node.isContentEditable) return;
+      }
       if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k')) {
         e.preventDefault();
         openSearch();
