@@ -21,16 +21,16 @@
 | D1 绑定 | =CWD_DB= | =LITECWD_DB= |
 | KV 绑定 | =CWD_AUTH_KV= | =LITECWD_AUTH_KV= |
 
-::: warning 升级注意
-- CSS 类名（=.litecwd-*=）和 CSS 变量（=--litecwd-*=）*没有改名*，已有的自定义样式表可以继续使用。
+#+BEGIN_WARNING
+- CSS 类名（如 ~.litecwd-*~）和 CSS 变量（如 ~--litecwd-*~）*没有改名*，已有的自定义样式表可以继续使用。
 - 更换绑定名后，需要在 =wrangler.jsonc= 里同步修改 =binding=。=database_name= 和 =id= 保持不变，数据不会丢。
 - 组件包的引用地址要改成 =litecwd-widget=，UMD 全局变量要改成 =LiteCWDComments=。
-:::
+#+END_WARNING
 
 ** 移除的功能
 
-- *Cloudflare Turnstile 人机验证*：整块删除。服务端不再校验 token，前端不再渲染验证码，=/api/config/comments= 不再下发 =turnstileSiteKey=，=TURNSTILE_SITE_KEY= / =TURNSTILE_SECRET_KEY= / =TURNSTILE_ALLOWED_HOSTNAMES= 三个环境变量作废。留言防刷改由「IP 频率限制 + IP/邮箱黑名单 + 审核开关」承担。
-- *文章点赞*：整块删除。=/api/like=、=/admin/likes/*= 路由、后台「点赞排行」卡片、=enableArticleLike= 开关全部移除。
+- *Cloudflare Turnstile 人机验证*：整块删除。服务端不再校验 token，前端不再渲染验证码，接口 =/api/config/comments= 不再下发 =turnstileSiteKey=，=TURNSTILE_SITE_KEY= / =TURNSTILE_SECRET_KEY= / =TURNSTILE_ALLOWED_HOSTNAMES= 三个环境变量作废。留言防刷改由「IP 频率限制 + IP/邮箱黑名单 + 审核开关」承担。
+- *文章点赞*：整块删除。接口 ~/api/like~、路由 ~/admin/likes/*~、后台「点赞排行」卡片、开关 =enableArticleLike= 全部移除。
 - *留言点赞没有移除*，=enableCommentLike= 开关仍然有效。
 
 ** 措辞调整
@@ -39,14 +39,13 @@
 
 - 标题「写下留言」、按钮「提交留言」、统计「共 N 条留言」
 - 输入框默认占位符为「*雁过留痕...*」
-- 昵称、邮箱字段标签补上必填星号 =*=
+- 昵称、邮箱字段标签补上必填星号 ~*~
 - 留言系统后端返回的提示语（如「留言频繁」「留言内容不能为空」）、通知邮件标题与 Telegram 消息一并改为「留言」
 - 管理后台（=zh-CN= 语言包）与文档全站的「评论」措辞同步改为「留言」
 
-::: tip 未改动的部分
-接口路径（=/api/comments=）、数据库表名、字段名（=enableCommentLike=、=commentPlaceholder= 等）、
-CSS 类名与变量前缀*全部保持原样*，仅调整面向人的中文文案。
-:::
+#+BEGIN_TIP
+接口路径（=/api/comments=）、数据库表名、字段名（=enableCommentLike=、=commentPlaceholder= 等）、CSS 类名与变量前缀*全部保持原样*，仅调整面向人的中文文案。
+#+END_TIP
 
 ** 样式
 
