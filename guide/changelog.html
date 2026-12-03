@@ -66,7 +66,7 @@
 <h3 id="sec-5">文档</h3>
 <div class="outline-text-3" id="text-sec-5">
 <ul class="org-ul">
-<li>新增<a href="./admin/sites.html">站点管理接口</a>文档（<code>GET /admin/sites</code>、<code>PUT /admin/sites/rename</code>、<code>DELETE /admin/sites</code>）。</li>
+<li>新增<a href="../api/admin/sites.html">站点管理接口</a>文档（<code>GET /admin/sites</code>、<code>PUT /admin/sites/rename</code>、<code>DELETE /admin/sites</code>）。</li>
 <li>「后台设置」补站点管理说明；「前端配置」更新占位文案优先级。</li>
 <li>文档站改为 Org 源文件 + 自建导出（<code>docs/scripts/build-docs.el</code>），CI 用 Org 9.8 构建后发布到 gh-pages。</li>
 </ul>
@@ -166,7 +166,7 @@
 </tbody>
 </table>
 
-<div class="WARNING" id="orge879856">
+<div class="WARNING" id="org41b611e">
 <ul class="org-ul">
 <li>CSS 类名（如 <code>.litecwd-*</code>）和 CSS 变量（如 <code>--litecwd-*</code>）<strong>没有改名</strong>，已有的自定义样式表可以继续使用。</li>
 <li>更换绑定名后，需要在 <code>wrangler.jsonc</code> 里同步修改 <code>binding</code>。<code>database_name</code> 和 <code>id</code> 保持不变，数据不会丢。</li>
@@ -201,7 +201,7 @@
 <li>管理后台（<code>zh-CN</code> 语言包）与文档全站的「评论」措辞同步改为「留言」</li>
 </ul>
 
-<div class="TIP" id="orgf98ee41">
+<div class="TIP" id="orga043391">
 <p>
 接口路径（<code>/api/comments</code>）、数据库表名、字段名（<code>enableCommentLike</code>、<code>commentPlaceholder</code> 等）、CSS 类名与变量前缀<strong>全部保持原样</strong>，仅调整面向人的中文文案。
 </p>
