@@ -55,6 +55,12 @@ Token 通过登录接口获取，有效期为 48 小时。
 - *获取留言统计数据* =GET /admin/stats/comments= - 用于管理后台「数据看板」展示留言整体统计
 - *获取站点列表* =GET /admin/stats/sites= - 后台顶部站点下拉框的数据来源
 
+** [[./admin/sites.html][站点管理相关]]
+
+- *获取站点总览* =GET /admin/sites= - 聚合四张表，列出每个站点的留言、页面、点赞与活跃时间
+- *站点改名* =PUT /admin/sites/rename= - 把四张表里的 =site_id= 一起换成新名字
+- *清空站点数据* =DELETE /admin/sites= - 删除该站点的全部留言、点赞与访问统计
+
 ** [[./admin/analytics.html][访问统计相关]]
 
 - *获取访问统计概览* =GET /admin/analytics/overview= - 用于管理后台「访问统计」页面展示整体访问数据

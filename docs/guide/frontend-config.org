@@ -57,20 +57,21 @@ npm run build
 ** 参数说明
 
 | 参数           | 类型                    | 必填 | 默认值                     | 说明                                     |
-| =el=           | =string \| HTMLElement= | 是   | -                          | 挂载元素选择器或 DOM 元素                |
+| =el=           | =string= / =HTMLElement= | 是   | -                          | 挂载元素选择器或 DOM 元素                |
 | =apiBaseUrl=   | =string=                | 是   | -                          | API 基础地址                             |
 | =siteId=       | =string=                | 否   | -                          | 站点 ID，用于多站点数据隔离，推荐配置    |
 | =postSlug=     | =string=                | 否   | =window.location.pathname= | 自定义留言标识符，用于跨路径/多语言聚合  |
 | =lang=         | =string=                | 否   | =auto=                     | 组件语言，支持 =zh-CN=、=zh-TW=、=en-US=、=auto= |
-| =theme=        | ='light' \| 'dark'=     | 否   | ='light'=                  | 主题模式                                 |
+| =theme=        | ='light'= / ='dark'=     | 否   | ='light'=                  | 主题模式                                 |
 | =pageSize=     | =number=                | 否   | =20=                       | 每页显示留言数                           |
 | =customCssUrl= | =string=                | 否   | -                          | 追加到 Shadow DOM 底部的覆盖样式表       |
-| =emotionJson=  | =string \| object=      | 否   | -                          | 表情包 JSON 的链接或对象，留空则不显示表情按钮 |
+| =emotionJson=  | =string= / =object=      | 否   | -                          | 表情包 JSON 的链接或对象，留空则不显示表情按钮 |
 
 补充说明：
 
 - =postTitle=、=postUrl= 不需要传，组件会自动取 =document.title= 与当前页面 URL。
-- 当前版本*没有* =enableCommentLike= / =enableImageLightbox= 这类前端开关。留言点赞、图片灯箱、表情包、留言框占位文案统一由后端「功能设置」下发，在前端传参不会生效。
+- 当前版本*没有* =enableCommentLike= / =enableImageLightbox= 这类前端开关，这些由后端「功能设置」统一控制，前端传参不起作用。
+  例外是 =commentPlaceholder=：页面显式传入时优先于后台全局设置（见下一节），方便不同页面写贴合上下文的提示语。
 
 ** 和后端配置的关系
 
@@ -79,11 +80,13 @@ npm run build
 | 配置项 | 生效顺序 |
 | =lang= | 前端 =lang= → 后端 =widgetLanguage= → 浏览器语言 |
 | =emotionJson= | 后端设置 → 前端 =emotionJson= |
-| =commentPlaceholder= | 后端设置 → 前端 =commentPlaceholder= → 内置默认文案「雁过留痕...」 |
+| =commentPlaceholder= | 前端 =commentPlaceholder=（非空时）→ 后端设置 → 内置默认文案「雁过留痕...」 |
 | =enableCommentLike= / =enableImageLightbox= | 只认后端设置 |
 | =avatarPrefix= / =adminEmail= / =adminBadge= / =allowedDomains= | 只认后端设置 |
 
 所以同一个后端服务多个站点时，外观类开关在后台统一改即可，不用逐个站点调前端参数。
+
+占位文案是唯一的例外：它更贴近具体页面语境，所以前端传了非空值就用前端的，没传才跟随后台。传空串或干脆不传，效果与只配后台一致。
 
 ** 多语言配置说明
 

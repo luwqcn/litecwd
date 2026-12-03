@@ -29,7 +29,7 @@ const routes: RouteRecordRaw[] = [
         name: 'comments',
         component: CommentsView,
         meta: {
-          title: '评论管理',
+          title: '留言管理',
         },
       },
       {

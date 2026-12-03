@@ -100,7 +100,7 @@ npm install
 
 #+BEGIN_SRC json
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "data": "成功部署 LiteCWD 留言系统 API！"
 }
 #+END_SRC
@@ -134,7 +134,7 @@ npm install
 在 Cloudflare 控制台中配置方式：
 
 - 打开 Worker 项目 -> =Settings= -> =Variables and Secrets=
-- 添加 =ADMIN_NAME=、=ADMIN_PASSWORD=
+- 添加 =ADMIN_NAME=、@@html:<code>ADMIN_PASSWORD</code>@@
 - 在 =D1 Databases= 中绑定 =LITECWD_DB=
 - 在 =KV Namespaces= 中绑定 =LITECWD_AUTH_KV=
 

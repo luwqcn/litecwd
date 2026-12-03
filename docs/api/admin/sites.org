@@ -1,0 +1,175 @@
+#+TITLE: 站点管理相关
+#+DESCRIPTION: 站点总览、改名与清空接口，对应管理后台的「站点管理」页面。
+
+站点总览、改名与清空接口，对应管理后台的「站点管理」页面。
+
+#+BEGIN_NOTE
+站点在数据模型里*不是实体*，它只是 =Comment=、@@html:<code>Likes</code>@@、=page_stats=、@@html:<code>page_visit_daily</code>@@ 四张表里的一个 =site_id= 字符串。
+所以没有「新建站点」接口，也没有真正的「注销」：列表是聚合出来的，改名是把四张表的字符串一起搬走，清空是把该站点的行删掉。
+页面里的 =siteId= 没跟着改的话，之后还会重新冒出一个同名站点。
+#+END_NOTE
+
+* 获取站点列表
+
+#+BEGIN_SRC text
+GET /admin/sites
+#+END_SRC
+
+把四张表按 =site_id= 聚合，返回所有出现过的站点及其计数。管理后台「站点管理」页面就用的这个接口。
+
+- 方法：=GET=
+- 路径：=/admin/sites=
+- 鉴权：需要 Bearer Token
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "sites": [
+    {
+      "id": "default",
+      "total": 54,
+      "approved": 50,
+      "pending": 3,
+      "rejected": 1,
+      "lastComment": 1764763200,
+      "pages": 12,
+      "pv": 860,
+      "likes": 24,
+      "visits": 315,
+      "lastVisit": 1764763200
+    },
+    {
+      "id": "docs",
+      "total": 2,
+      "approved": 2,
+      "pending": 0,
+      "rejected": 0,
+      "lastComment": 1764759000,
+      "pages": 3,
+      "pv": 47,
+      "likes": 0,
+      "visits": 47,
+      "lastVisit": 1764759000
+    }
+  ]
+}
+#+END_SRC
+
+字段说明：
+
+| 字段名        | 类型           | 说明                               |
+| =id=          | string         | 站点 ID，=default= 表示没有填 =siteId= 的数据 |
+| =total=       | number         | 留言总数                           |
+| =approved=    | number         | 已通过审核的留言数                 |
+| =pending=     | number         | 待审核的留言数                     |
+| =rejected=    | number         | 已拒绝的留言数                     |
+| =lastComment= | number / null | 最近一条留言的时间戳（秒）         |
+| =pages=       | number         | 产生过访问记录的页面数             |
+| =pv=          | number         | 页面浏览量合计                     |
+| =likes=       | number         | 留言点赞数合计                     |
+| =visits=      | number         | 按日访问量合计                     |
+| =lastVisit=   | number / null | 最近一次访问的时间戳（秒）         |
+
+说明：
+
+- *空字符串与 default 合并*：历史数据里 =site_id= 既有空串也有字面量 =default=，两者都视为默认站点，列表里只出现一行 =default=。
+- 排序：=default= 固定在最前，其余按留言数降序，相同再按站点名排序。
+- @@html:<code>Likes</code>@@、@@html:<code>page_visit_daily</code>@@ 两张表按需创建，不存在时对应字段为 0，不报错。
+
+* 站点改名
+
+#+BEGIN_SRC text
+PUT /admin/sites/rename
+#+END_SRC
+
+把留言、点赞、页面统计、访问统计四张表中的 =site_id= 一次性改成新名字。改名只搬数据，不改任何页面配置。
+
+- 方法：=PUT=
+- 路径：=/admin/sites/rename=
+- 鉴权：需要 Bearer Token
+
+*请求头*
+
+| 名称            | 必填 | 示例               |
+| =Content-Type=  | 是   | =application/json= |
+| =Authorization= | 是   | =Bearer <token>=   |
+
+*请求体*
+
+| 字段   | 类型   | 必填 | 说明                     |
+| =from= | string | 是   | 原站点名，空串按 =default= 处理 |
+| =to=   | string | 是   | 新站点名，最多 64 个字符 |
+
+#+BEGIN_SRC json
+{
+  "from": "docs",
+  "to": "manual"
+}
+#+END_SRC
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "message": "已改名",
+  "from": "docs",
+  "to": "manual"
+}
+#+END_SRC
+
+*错误响应*
+
+| 状态码 | 说明                                                     |
+| 400    | 新站点名为空、超过 64 字符、与原名称相同，或新名是保留字 =default= |
+| 404    | 四张表都不存在，没有可改的数据                           |
+| 409    | 目标站点名已有数据                                       |
+
+说明：
+
+- *不自动合并*：目标名只要在任意一张表里已有数据，就直接返回 =409=。合并要处理留言树、点赞唯一键、页面 PV 去重，容易把数据搅乱。
+- *改名* =default=：会把空串与字面量 =default= 两批数据一起搬走。
+- *改名不会改前端*：页面里仍在使用旧 =siteId= 的话，之后会重新出现一个旧站点。要真正迁移，改名的同时得改页面配置。
+
+* 清空站点数据
+
+#+BEGIN_SRC text
+DELETE /admin/sites?id=<站点名>
+#+END_SRC
+
+删除该站点在留言、点赞、页面统计、访问统计四张表里的全部数据，不可恢复。
+
+- 方法：=DELETE=
+- 路径：=/admin/sites=
+- 鉴权：需要 Bearer Token
+
+*查询参数*
+
+| 名称 | 位置  | 类型   | 必填 | 说明                                       |
+| =id= | query | string | 是   | 要清空的站点名，=default= 不允许           |
+
+*成功响应*
+
+- 状态码：=200=
+
+#+BEGIN_SRC json
+{
+  "message": "已清空该站点的数据",
+  "id": "docs"
+}
+#+END_SRC
+
+*错误响应*
+
+| 状态码 | 说明                                     |
+| 400    | 缺少 =id= 参数，或试图清空 =default=     |
+| 404    | 四张表都不存在                           |
+
+说明：
+
+- =default= 不能清空——它就是所有没填 =siteId= 的数据混在一起，误删无法区分来源。
+- 清空同样不拦截后续请求：页面继续上报，数据会重新积累。

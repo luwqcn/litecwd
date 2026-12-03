@@ -81,6 +81,7 @@
      ("api/admin/telegram-notify" "Telegram 通知")
      ("api/admin/s3-backup" "S3 备份")
      ("api/admin/stats" "留言统计")
+     ("api/admin/sites" "站点管理")
      ("api/admin/analytics" "访问统计")
      ("api/admin/data-migration" "数据管理"))
     ("其它"
@@ -174,25 +175,45 @@
 `=` 后面跟着非 ASCII 标点（全角括号、逗号、句号等）。后者必须连边界一起
 判断，否则表格里的 `=中文=（=zh-CN=）` 会把闭标记当成开标记。"
   (let ((codes nil))
-    ;; 先摘出 =代码=，避免其中星号被当成粗体
+    ;; 先摘出 =代码=，避免其中星号被当成粗体。
+    ;; 用 append 而不是 push：索引要与出现顺序一致，push 是前插，三个以上就串位了。
+    ;; 跑多轮：连续出现的 `=a=、=b=` 里，后一段的前置字符会被上一次匹配吃掉，
+    ;; 占位符 \x00 也放进前置集，第二轮才接得上。行尾（$）同样算合法收尾。
+    (let ((round 0) (prev nil))
+      (while (and (< round 4) (not (string= prev s)))
+        (setq prev s)
+        (setq s (replace-regexp-in-string
+                 "\\(^\\|[ \t（，。、；：！？「」『』【】《》,.;:!?()\x00]\\)=\\([^= \t\n][^=\n]*?\\)=\\([^.,;:!?'\")}\\[\\-]\\|$\\)"
+                 (lambda (m)
+                   (setq codes (append codes (list (match-string 2 m))))
+                   (concat (match-string 1 m)
+                           (format "\x00%d\x00" (1- (length codes)))
+                           (match-string 3 m)))
+                 s t t))
+        (setq round (1+ round))))
+    ;; ① 开标记紧贴中文（`目前*没有发布到 npm*=...` 这种最常见）。
+    ;; 强调内容允许含空格，但不能含星号，所以不会跨到下一对标记去。
     (setq s (replace-regexp-in-string
-             "\\(^\\|[ \t（，。、；：！？「」『』【】《》,.;:!?()]\\)=\\([^= \t\n][^=\n]*?\\)=\\([^ \t.,;:!?'\")}\\[\\-]\\)"
-             (lambda (m)
-               (push (match-string 2 m) codes)
-               (concat (match-string 1 m)
-                       (format "\x00%d\x00" (1- (length codes)))
-                       (match-string 3 m)))
-             s t t))
-    (setq s (replace-regexp-in-string
-             "\\([^ \t*]\\)\\*\\([^*\n]+\\)\\*"
+             "\\([[:multibyte:]]\\)\\*\\([^*\n]+\\)\\*"
              "\\1@@html:<strong>\\2</strong>@@"
              s t))
+    ;; ② 标记前是行首或空白，后面紧跟非空白字符或行尾。
+    ;; 列表项 `- *粗体*：说明`、`- *粗体*紧跟汉字` 都是这种，此前全部原样输出星号。
+    ;; 中间不含空白、闭标记后不能是空格，`2 * 3` 这类算式不会被误判。
     (setq s (replace-regexp-in-string
-             "\x00\\([0-9]+\\)\x00"
-             (lambda (m)
-               (format "@@html:<code>%s</code>@@"
-                       (nth (string-to-number (match-string 1 m)) codes)))
+             "\\(^\\|[ \t]\\)\\*\\([^ \t*\n=][^*\n=]*?\\)\\*\\([^ \t*]\\|$\\)"
+             "\\1@@html:<strong>\\2</strong>@@\\3"
              s t))
+    ;; 还原代码：手工拼接，不走 replace-match——
+    ;; 它会把替换文本里的反斜杠当转义，代码里的 \| 之类会报错或串位。
+    (let ((start 0) (out ""))
+      (while (string-match "\x00\\([0-9]+\\)\x00" s start)
+        (setq out (concat out
+                          (substring s start (match-beginning 0))
+                          (format "@@html:<code>%s</code>@@"
+                                  (nth (string-to-number (match-string 1 s)) codes))))
+        (setq start (match-end 0)))
+      (setq s (concat out (substring s start))))
     s))
 
 (defun docs--assign-ids ()
@@ -426,7 +447,9 @@
            (org-html-head-include-default-style nil)
            (org-html-head-include-scripts nil)
            (org-html-validation-link nil)
-           (org-html-container-element nil)
+           ;; 必须是字符串：设成 nil 时 Org 会把 "nil" 原样写进标签名（<nil …>），
+           ;; 浏览器按未知行内元素处理，段落边距会跟着塌。
+           (org-html-container-element "div")
            (org-html-self-link-headlines nil)
            (org-export-with-broken-links 'mark)
            (org-export-preserve-breaks nil))

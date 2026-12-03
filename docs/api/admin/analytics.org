@@ -152,10 +152,10 @@ GET /admin/analytics/pages
 | =itemsByPv=         | Array  | 按 =order=pv= 规则排序后的前 20 条数据   |
 | =itemsByLatest=     | Array  | 按 =order=latest= 规则排序后的前 20 条数据 |
 | =postSlug=          | string | 文章唯一标识符                           |
-| =postTitle=         | string \| null | 文章标题                    |
-| =postUrl=           | string \| null | 文章 URL                   |
+| =postTitle=         | string / null | 文章标题                    |
+| =postUrl=           | string / null | 文章 URL                   |
 | =pv=                | number | 访问量（PV）                             |
-| =lastVisitAt=       | number \| null | 最后访问时间戳（毫秒）      |
+| =lastVisitAt=       | number / null | 最后访问时间戳（毫秒）      |
 
 *错误响应*
 

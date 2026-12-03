@@ -1,6 +1,42 @@
 #+TITLE: 更新记录
 #+DESCRIPTION: 本次是一次比较大的精简与重构，核心目标是减体积、去冗余、统一叫法。
 
+* 0.1.2
+
+本次补上后台的*站点管理*，把输入框改成富文本，并让文档站自己用上了 LiteCWD。
+
+** 新增
+
+- *站点管理*（管理后台）：左侧新增「站点管理」页，一行一个站点，列出留言数（含待审）、页面数与 PV、点赞数、最近活跃时间。
+  - *改名*：把留言、点赞、页面统计、访问统计四张表里的 =site_id= 一次性换成新名字。
+  - *清空*：删除该站点的全部数据，需要手动输入站点名才能提交。
+  - 目标名已有数据时拒绝改名（不自动合并）；=default= 不能作为改名目标，也不能被清空。
+- *留言一键置顶*：后台留言管理里可设置置顶权重，数值越大越靠前。
+- *S3 自动备份*：支持把数据定时备份到兼容 S3 的对象存储，可查看、下载、删除历史备份。
+- *文档站自带留言*：https://litecwd.luwq.cn 每页底部都有留言区，用的就是 LiteCWD 组件本身，=siteId= 为 =docs=。
+
+** 改进
+
+- *输入框改为富文本*（=contenteditable=）：表情以真实图片节点插入，所见即所得，再也不会在框里显示 HTML 源码；
+  光标位置、换行与提交内容都按富文本读取，回显也一致。
+- *表情按钮*并入操作行，与提交按钮同排；表情包异步加载到达后自动补挂选择器，不必刷新页面。
+- *表情包弹出层*：点面板外部任意位置即可收起，不必再点一次笑脸图标。
+- *文档页页尾*的「在 GitHub 上编辑此页」、上一页/下一页、页脚与正文同宽，不再横跨右侧目录列。
+
+** 修复
+
+- *输入框聚焦后占位文字消失*：删掉组件内置的 =:focus::placeholder{color:transparent}=，
+  现在点进输入框提示文字仍在，输入第一个字符才消失。
+- *占位文案优先级*：由「后端全局 > 页面传参」改为「页面显式传入 > 后端全局 > 内置默认」，
+  文档站这类需要贴合上下文的站点不会再被后台文案盖掉；页面不传时仍跟随后台设置。
+- *文档页页尾错位*：修正页面里未闭合的强调标记，它会让页尾各块被挤进右侧目录列。
+
+** 文档
+
+- 新增[[./admin/sites.html][站点管理接口]]文档（=GET /admin/sites=、=PUT /admin/sites/rename=、=DELETE /admin/sites=）。
+- 「后台设置」补站点管理说明；「前端配置」更新占位文案优先级。
+- 文档站改为 Org 源文件 + 自建导出（=docs/scripts/build-docs.el=），CI 用 Org 9.8 构建后发布到 gh-pages。
+
 * 0.1.1
 
 本次是一次比较大的精简与重构，核心目标是*减体积、去冗余、统一叫法*。
@@ -22,15 +58,15 @@
 | KV 绑定 | =CWD_AUTH_KV= | =LITECWD_AUTH_KV= |
 
 #+BEGIN_WARNING
-- CSS 类名（如 ~.litecwd-*~）和 CSS 变量（如 ~--litecwd-*~）*没有改名*，已有的自定义样式表可以继续使用。
-- 更换绑定名后，需要在 =wrangler.jsonc= 里同步修改 =binding=。=database_name= 和 =id= 保持不变，数据不会丢。
+- CSS 类名（如 =.litecwd-*=）和 CSS 变量（如 =--litecwd-*=）*没有改名*，已有的自定义样式表可以继续使用。
+- 更换绑定名后，需要在 =wrangler.jsonc= 里同步修改 =binding=。@@html:<code>database_name</code>@@ 和 =id= 保持不变，数据不会丢。
 - 组件包的引用地址要改成 =litecwd-widget=，UMD 全局变量要改成 =LiteCWDComments=。
 #+END_WARNING
 
 ** 移除的功能
 
-- *Cloudflare Turnstile 人机验证*：整块删除。服务端不再校验 token，前端不再渲染验证码，接口 =/api/config/comments= 不再下发 =turnstileSiteKey=，=TURNSTILE_SITE_KEY= / =TURNSTILE_SECRET_KEY= / =TURNSTILE_ALLOWED_HOSTNAMES= 三个环境变量作废。留言防刷改由「IP 频率限制 + IP/邮箱黑名单 + 审核开关」承担。
-- *文章点赞*：整块删除。接口 ~/api/like~、路由 ~/admin/likes/*~、后台「点赞排行」卡片、开关 =enableArticleLike= 全部移除。
+- *Cloudflare Turnstile 人机验证*：整块删除。服务端不再校验 token，前端不再渲染验证码，接口 =/api/config/comments= 不再下发 =turnstileSiteKey=，@@html:<code>TURNSTILE_SITE_KEY</code>@@ / @@html:<code>TURNSTILE_SECRET_KEY</code>@@ / =TURNSTILE_ALLOWED_HOSTNAMES= 三个环境变量作废。留言防刷改由「IP 频率限制 + IP/邮箱黑名单 + 审核开关」承担。
+- *文章点赞*：整块删除。接口 =/api/like=、路由 =/admin/likes/*=、后台「点赞排行」卡片、开关 =enableArticleLike= 全部移除。
 - *留言点赞没有移除*，=enableCommentLike= 开关仍然有效。
 
 ** 措辞调整

@@ -59,8 +59,8 @@ GET /admin/settings/s3
 | =backupWeekday=   | number | 星期几（1-7），仅 =week= 频率使用   |
 | =backupMonthDay=  | number | 每月几号（1-31），仅 =month= 频率使用 |
 | =backupRetention= | number | 保留最近几份备份，=0= 表示不清理     |
-| =lastBackupAt=    | number \| null | 上次备份时间（毫秒时间戳）   |
-| =nextBackupAt=    | number \| null | 下次计划备份时间（毫秒时间戳） |
+| =lastBackupAt=    | number / null | 上次备份时间（毫秒时间戳）   |
+| =nextBackupAt=    | number / null | 下次计划备份时间（毫秒时间戳） |
 
 *错误响应*
 

@@ -38,9 +38,9 @@ GET /api/config/comments
 字段说明：
 
 | 字段名                | 类型             | 说明                                                             |
-| =adminEmail=          | string \| null   | 博主邮箱，匹配这条邮箱的留言显示博主标识，并触发管理员密钥验证        |
-| =adminBadge=          | string \| null   | 博主标识文字，例如 ="博主"=；为空时组件用默认图标                    |
-| =avatarPrefix=        | string \| null   | 头像服务前缀，例如 Cravatar 或 Gravatar 镜像地址                    |
+| =adminEmail=          | string / null   | 博主邮箱，匹配这条邮箱的留言显示博主标识，并触发管理员密钥验证        |
+| =adminBadge=          | string / null   | 博主标识文字，例如 ="博主"=；为空时组件用默认图标                    |
+| =avatarPrefix=        | string / null   | 头像服务前缀，例如 Cravatar 或 Gravatar 镜像地址                    |
 | =adminEnabled=        | boolean          | 是否显示博主标识                                                 |
 | =allowedDomains=      | string[]         | 允许调用组件的域名列表，空数组表示不限制                            |
 | =requireReview=       | boolean          | 新留言是否先审核再显示                                            |

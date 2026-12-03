@@ -48,7 +48,7 @@ GET /admin/settings/comments
 | =avatarPrefix=   | string          | 头像地址前缀，如 Gravatar 或 Cravatar 镜像地址            |
 | =adminEnabled=   | boolean         | 是否启用博主标识相关展示                                  |
 | =allowedDomains= | Array\<string\> | 允许调用组件的域名列表，留空则不限制                      |
-| =adminKey=       | string\|null    | 管理员留言密钥（明文），仅通过管理后台接口返回            |
+| =adminKey=       | string / null    | 管理员留言密钥（明文），仅通过管理后台接口返回            |
 | =adminKeySet=    | boolean         | 是否已经设置过管理员管理员留言密钥                              |
 | =requireReview=  | boolean         | 是否开启新留言先审核再显示（true 表示新留言默认为待审核） |
 | =blockedIps=     | Array\<string\> | IP 黑名单列表，匹配到的 IP 提交留言将被拒绝               |

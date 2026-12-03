@@ -83,19 +83,19 @@ GET /api/comments
 | =id=        | number | 留言 ID                    |
 | =name=      | string | 留言者昵称                 |
 | =email=     | string | 留言者邮箱（明文，组件用它算头像） |
-| =url=       | string \| null | 留言者个人主页地址  |
+| =url=       | string / null | 留言者个人主页地址  |
 | =contentText= | string | 留言内容（纯文本）        |
 | =contentHtml= | string | 留言内容（后端渲染的 HTML，Markdown 已转换、XSS 已过滤） |
 | =created=   | number | 发布时间，毫秒时间戳       |
 | =postSlug=  | string | 文章标识                   |
-| =postUrl=   | string \| null | 文章完整 URL        |
+| =postUrl=   | string / null | 文章完整 URL        |
 | =avatar=    | string | 头像 URL                   |
 | =isAdmin=   | boolean | 是否为博主本人（邮箱匹配后台配置的博主邮箱） |
 | =priority=  | number | 置顶权重，数值越大排序越靠前 |
 | =likes=     | number | 点赞数，默认为 0           |
-| =parentId=  | number \| null | 父留言 ID（回复时） |
+| =parentId=  | number / null | 父留言 ID（回复时） |
 | =replies=   | array  | 子留言列表（嵌套结构时）   |
-| =replyToAuthor= | string \| null | 被回复者的昵称（回复时） |
+| =replyToAuthor= | string / null | 被回复者的昵称（回复时） |
 
 说明：
 

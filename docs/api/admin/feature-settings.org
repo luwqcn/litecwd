@@ -36,11 +36,11 @@ GET /admin/settings/features
 | 字段名               | 类型     | 说明                                                                 |
 | =enableCommentLike=   | boolean  | 是否启用留言点赞功能                                                 |
 | =enableImageLightbox= | boolean  | 是否启用留言图片灯箱预览功能                                         |
-| =commentPlaceholder=  | string \| null | 留言输入框的占位符文本，留空则使用默认文案                        |
+| =commentPlaceholder=  | string / null | 留言输入框的占位符文本，留空则使用默认文案                        |
 | =visibleDomains=      | string[] | 允许显示留言组件的域名列表                                           |
-| =adminLanguage=       | string \| null | 管理后台界面语言代码，如 =zh-CN=、=en-US=，为空则使用默认语言 |
-| =widgetLanguage=      | string \| null | 留言组件默认语言代码，支持 =auto= 自动根据浏览器语言选择       |
-| =emotionJson=         | string \| null | 表情包 JSON 文件地址，空字符串表示不显示表情按钮                |
+| =adminLanguage=       | string / null | 管理后台界面语言代码，如 =zh-CN=、=en-US=，为空则使用默认语言 |
+| =widgetLanguage=      | string / null | 留言组件默认语言代码，支持 =auto= 自动根据浏览器语言选择       |
+| =emotionJson=         | string / null | 表情包 JSON 文件地址，空字符串表示不显示表情按钮                |
 
 语言相关字段说明：
 
