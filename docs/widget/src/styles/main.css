@@ -296,11 +296,15 @@
   box-shadow: 0 12px 28px rgba(61, 43, 31, 0.16);
 }
 
-/* 触发器在操作行（表单底部），弹层改向上开，否则整块盖在评论列表上 */
-.litecwd-form-actions .litecwd-emotion-popover,
-.litecwd-reply-actions .litecwd-emotion-popover {
-  top: auto;
-  bottom: calc(100% + 8px);
+/* 触发器在操作行（表单底部），弹层改向上开，否则整块盖在评论列表上。
+   仅限桌面：手机端弹层是 fixed 贴底，若也套 bottom:calc(100%+8px)，
+   这里的 100% 会取视口高度，把整个弹层顶到屏幕上方。 */
+@media (min-width: 641px) {
+  .litecwd-form-actions .litecwd-emotion-popover,
+  .litecwd-reply-actions .litecwd-emotion-popover {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
 }
 
 .litecwd-emotion-tabs {
@@ -389,6 +393,7 @@
 @media (max-width: 640px) {
   .litecwd-emotion-popover {
     position: fixed;
+    top: auto;
     left: 12px;
     right: 12px;
     bottom: 12px;
