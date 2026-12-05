@@ -112,7 +112,7 @@
 <code>default</code> 不能清空——它是所有没填 <code>siteId</code> 的数据混在一起，误删无法区分来源。
 </p>
 
-<div class="WARNING" id="orgfe976d8">
+<div class="WARNING" id="org3e92d09">
 <p>
 站点不是账号，没有注册与注销。改名与清空都只作用于已有数据，不拦截后续上报：
 页面继续用旧 <code>siteId</code> 发请求，站点就会重新出现。要彻底停用某个站点，得先把页面上的组件摘掉或改掉 <code>siteId</code>。
@@ -212,7 +212,7 @@
 登录页填入你自己的 API 地址、管理员账号和密码即可，API 地址会存到 <code>localStorage</code>，下次不用再填。
 </p>
 
-<div class="NOTE" id="orgcdc6f42">
+<div class="NOTE" id="orgdb50159">
 <p>
 用别人的后台登录自己的 API 是安全的：账号密码直接发往你的 Worker，不经过后台页面所属的服务器。介意的话还是自己部署一份。
 </p>
@@ -227,7 +227,7 @@
 支持单条留言的修改，包括状态、内容等。
 </p>
 
-<div class="WARNING" id="orga39fb66">
+<div class="WARNING" id="org1f603f8">
 <p>
 如若批量修改留言信息，请前往 Cloudflare D1 SQL 控制台执行 SQL 语句。
 高危操作，请保证你熟悉 SQL 语句，避免对留言数据造成不可逆的损失。建议使用前先导出留言数据备份。

@@ -127,83 +127,17 @@
 </div>
 </div>
 <div id="outline-container-sec-8" class="outline-3">
-<h3 id="sec-8">表情 JSON</h3>
+<h3 id="sec-8">表情面板</h3>
 <div class="outline-text-3" id="text-sec-8">
 <p>
-填写一个 <strong>OwO 格式的 JSON 文件地址</strong>（不是把 JSON 内容粘进来），组件挂载后会去拉取它来渲染表情面板。留空则不显示表情按钮。
-</p>
-
-<p>
-地址格式要求：
-</p>
-
-<ul class="org-ul">
-<li>必须以 <code>http://</code>、<code>https://</code> 或 <code>/</code> 开头</li>
-<li>路径必须以 <code>.json</code> 结尾（带 <code>?v</code>1= 这类查询串也可以）</li>
-</ul>
-
-<p>
-两种用法：
-</p>
-
-<div class="org-src-container">
-<pre class="src src-text"><code># 用别人托管好的表情包
-https://cwd.js.org/emotion/OwO.json
-
-# 放在自己站点根目录（同源，推荐）
-/emotion/OwO.json
-</code></pre>
-</div>
-
-<div class="WARNING" id="orgb711953">
-<p>
-同源路径是相对<strong>博客页面</strong>解析的，不是相对 API 域名。所以 <code>/emotion/OwO.json</code> 里的文件和图片要放在你的博客站点上，而不是 Worker 上。跨域使用别人的 JSON 时，对方服务器需要带 <code>Access-Control-Allow-Origin</code>。
-</p>
-
-</div>
-
-<p>
-JSON 结构（顶层 key 就是面板上的分组名）：
-</p>
-
-<div class="org-src-container">
-<pre class="src src-json"><code>{
-  "颜文字": {
-    "type": "emoticon",
-    "container": [
-      { "icon": "OωO", "text": "惊讶" },
-      { "icon": "(๑•̀ㅁ•́ฅ)", "text": "Hi" }
-    ]
-  },
-  "小表情": {
-    "type": "image",
-    "name": "twemoji",
-    "baseUrl": "/emotion/twemoji",
-    "container": [
-      { "icon": "smile", "text": "微笑", "url": "/emotion/twemoji/smile.png" }
-    ]
-  }
-}
-</code></pre>
-</div>
-
-<ul class="org-ul">
-<li><code>type: "emoticon"</code>：点击插入 <code>icon</code> 文本</li>
-<li><code>type: "image"</code>：点击插入 <code>&lt;img class</code>"tk-owo-emotion"&gt;=，后端 XSS 白名单只放行这个 class，改了就显示不出来</li>
-<li><code>icon</code> 必填，<code>text</code> 是悬停提示</li>
-<li>图片地址优先级：<code>item.url</code> → <code>baseUrl</code> + <code>/</code> + <code>icon</code> + <code>.png</code> → <code>/emotion/<name>/<icon>.png</code></li>
-<li><code>name</code> 和 <code>icon</code> 拼路径时只保留 <code>[a-zA-Z0-9_-]</code>，中文名会被洗空，这时必须显式写 <code>url</code></li>
-</ul>
-
-<p>
-仓库里的 <code>emotion/</code> 目录带了生成脚本：把图片放进 <code>emotion/twemoji/</code>、<code>emotion/aru/</code> 之类的子目录，跑 <code>node emotion/generate-owo.cjs</code> 就会扫出新的 <code>OwO.json</code>。
+表情面板是组件内置的 Unicode emoji（笑脸、手势、爱心、动物、生活五组）加颜文字组，用系统 emoji 字体渲染，<strong>不加载任何图片，也不需要外部配置</strong>。选中后往正文插入的是 Unicode 字符，历史评论里存过的 <code>&lt;img class</code>"tk-owo-emotion"&gt;= 仍照常显示，不受影响。
 </p>
 </div>
 </div>
 </div>
 
 </article>
-<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">点赞功能</a></li><li class="toc-l2"><a href="#sec-2">留言点赞</a></li><li class="toc-l1"><a href="#sec-3">图片预览</a></li><li class="toc-l2"><a href="#sec-4">图片灯箱预览</a></li><li class="toc-l1"><a href="#sec-5">个性化设置</a></li><li class="toc-l2"><a href="#sec-6">留言框提示文案（Placeholder）</a></li><li class="toc-l2"><a href="#sec-7">组件语言</a></li><li class="toc-l2"><a href="#sec-8">表情 JSON</a></li></ul></nav></aside>
+<aside class="page-toc-wrap"><nav class="page-toc"><div class="toc-title">本页目录</div><ul><li class="toc-l1"><a href="#sec-1">点赞功能</a></li><li class="toc-l2"><a href="#sec-2">留言点赞</a></li><li class="toc-l1"><a href="#sec-3">图片预览</a></li><li class="toc-l2"><a href="#sec-4">图片灯箱预览</a></li><li class="toc-l1"><a href="#sec-5">个性化设置</a></li><li class="toc-l2"><a href="#sec-6">留言框提示文案（Placeholder）</a></li><li class="toc-l2"><a href="#sec-7">组件语言</a></li><li class="toc-l2"><a href="#sec-8">表情面板</a></li></ul></nav></aside>
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/feature-settings.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/function/security-settings.html"><span>上一篇</span>安全设置</a><a class="pager-next" href="/function/data-statistics.html"><span>下一篇</span>数据看板</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>

@@ -19,7 +19,7 @@
 站点总览、改名与清空接口，对应管理后台的「站点管理」页面。
 </p>
 
-<div class="NOTE" id="org28ae623">
+<div class="NOTE" id="org534a425">
 <p>
 站点在数据模型里<strong>不是实体</strong>，它只是 <code>Comment</code>、<code>Likes</code>、<code>page_stats</code>、<code>page_visit_daily</code> 四张表里的一个 <code>site_id</code> 字符串。
 所以没有「新建站点」接口，也没有真正的「注销」：列表是聚合出来的，改名是把四张表的字符串一起搬走，清空是把该站点的行删掉。

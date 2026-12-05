@@ -51,8 +51,7 @@
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
   "adminLanguage": "zh-CN",
-  "widgetLanguage": "auto",
-  "emotionJson": "/emotion/OwO.json"
+  "widgetLanguage": "auto"
 }
 </code></pre>
 </div>
@@ -112,12 +111,6 @@
 <td class="org-left"><code>widgetLanguage</code></td>
 <td class="org-left">string / null</td>
 <td class="org-left">留言组件默认语言代码，支持 <code>auto</code> 自动根据浏览器语言选择</td>
-</tr>
-
-<tr>
-<td class="org-left"><code>emotionJson</code></td>
-<td class="org-left">string / null</td>
-<td class="org-left">表情包 JSON 文件地址，空字符串表示不显示表情按钮</td>
 </tr>
 </tbody>
 </table>
@@ -200,8 +193,7 @@
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
   "adminLanguage": "zh-CN",
-  "widgetLanguage": "auto",
-  "emotionJson": "/emotion/OwO.json"
+  "widgetLanguage": "auto"
 }
 </code></pre>
 </div>
@@ -271,13 +263,6 @@
 <td class="org-left">否</td>
 <td class="org-left">留言组件默认语言代码，支持 <code>auto</code> 表示自动根据浏览器语言选择</td>
 </tr>
-
-<tr>
-<td class="org-left"><code>emotionJson</code></td>
-<td class="org-left">string</td>
-<td class="org-left">否</td>
-<td class="org-left">表情包 JSON 文件地址，传空字符串表示关闭表情按钮</td>
-</tr>
 </tbody>
 </table>
 
@@ -291,7 +276,6 @@
 <li><code>visibleDomains</code>：设置后，只有列表中的域名（含其子域名）可以正常显示留言组件，否则组件提示未授权。留空或为 <code>null</code> 表示不限制</li>
 <li><code>adminLanguage</code>：仅影响管理后台界面，不影响留言组件语言。可选 <code>zh-CN</code> / <code>zh-TW</code> / <code>en-US</code></li>
 <li><code>widgetLanguage</code>：作为留言组件默认语言，当前端未主动传入 <code>lang</code> 时才生效。可选 <code>zh-CN</code> / <code>zh-TW</code> / <code>en-US</code> / <code>auto</code></li>
-<li><code>emotionJson</code>：必须是 <code>http(s)://</code> 或 <code>/</code> 开头、且以 <code>.json</code> 结尾的地址，传 JSON 文本会被拒绝（400）</li>
 </ul>
 
 <p>
