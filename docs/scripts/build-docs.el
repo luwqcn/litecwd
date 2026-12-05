@@ -405,7 +405,7 @@ WITH-COMMENTS 为真才加载评论区引导脚本 —— 首页与 404 没有�
      (docs--pager-html rel)
      (docs--comments-html rel)
      "<footer class=\"doc-footer\">"
-     "<p>LiteCWD 是 <a href=\"https://cwd.js.org\">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
+     "<p>LiteCWD 是基于 <a href=\"https://cwd.js.org\">CWD</a> 的精简修改版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
      "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">litecwd.luwq.cn</a></p>"
      "</footer>\n"
      "</main>\n</div>\n"
@@ -432,7 +432,7 @@ WITH-COMMENTS 为真才加载评论区引导脚本 —— 首页与 404 没有�
      "</div></header>\n"
      "<main class=\"home-main\">\n" body "\n</main>\n"
      "<footer class=\"home-footer\">"
-     "<p>LiteCWD 是 <a href=\"https://cwd.js.org\">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
+     "<p>LiteCWD 是基于 <a href=\"https://cwd.js.org\">CWD</a> 的精简修改版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
      "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">litecwd.luwq.cn</a> · "
      "<a href=\"" docs-gh-repo "\">GitHub</a></p>"
      "</footer>\n"

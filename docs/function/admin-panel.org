@@ -72,8 +72,7 @@
 
 后台是纯静态 SPA，作者部署了一份在线版本，可以直接拿来用：
 
-- =https://cwd.weiqiang.org=（作者自用实例，API 指向 =litecwd.weiqiang.org=）
-- =https://litecwd-admin.pages.dev=（Cloudflare Pages 上的同名实例）
+- =[[https://cwd.luwq.cn]]= （作者自用实例）
 
 登录页填入你自己的 API 地址、管理员账号和密码即可，API 地址会存到 =localStorage=，下次不用再填。
 
