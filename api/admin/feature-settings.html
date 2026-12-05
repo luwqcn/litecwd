@@ -47,6 +47,7 @@
 <div class="org-src-container">
 <pre class="src src-json"><code>{
   "enableCommentLike": true,
+  "enableEmotion": true,
   "enableImageLightbox": true,
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
@@ -81,6 +82,12 @@
 <td class="org-left"><code>enableCommentLike</code></td>
 <td class="org-left">boolean</td>
 <td class="org-left">是否启用留言点赞功能</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>enableEmotion</code></td>
+<td class="org-left">boolean</td>
+<td class="org-left">是否显示表情按钮（不传保持原值；缺省为 <code>true</code>）</td>
 </tr>
 
 <tr>
@@ -189,6 +196,7 @@
 <div class="org-src-container">
 <pre class="src src-json"><code>{
   "enableCommentLike": true,
+  "enableEmotion": true,
   "enableImageLightbox": true,
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
@@ -227,6 +235,13 @@
 <td class="org-left">boolean</td>
 <td class="org-left">否</td>
 <td class="org-left">是否启用留言点赞功能</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>enableEmotion</code></td>
+<td class="org-left">boolean</td>
+<td class="org-left">否</td>
+<td class="org-left">是否显示表情按钮；不传保持原值</td>
 </tr>
 
 <tr>
@@ -271,6 +286,7 @@
 </p>
 
 <ul class="org-ul">
+<li><code>enableEmotion</code>：关闭后留言框与回复框不再显示表情按钮，历史评论里已有的表情字符不受影响</li>
 <li><code>enableImageLightbox</code>：启用后，留言内容中的图片可以点击放大预览</li>
 <li><code>commentPlaceholder</code>：自定义留言输入框的占位符文本，留空则使用默认文本</li>
 <li><code>visibleDomains</code>：设置后，只有列表中的域名（含其子域名）可以正常显示留言组件，否则组件提示未授权。留空或为 <code>null</code> 表示不限制</li>
@@ -326,7 +342,7 @@
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/api/admin/feature-settings.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/admin/settings.html"><span>上一篇</span>留言设置</a><a class="pager-next" href="/api/admin/email-notify.html"><span>下一篇</span>邮件通知</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/api/admin/feature-settings" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=1d88526b"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/api/admin/feature-settings" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=b7de6933"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
