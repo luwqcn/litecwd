@@ -7,9 +7,9 @@
 <meta name="description" content="在管理后台「设置 → 功能开关」中，可以控制前台组件的功能与个性化配置。这一页的设置在保存后会通过 GET /api/config/comments 下发给组件，前端实例化时的同名参数会被这里的值覆盖。">
 <link rel="canonical" href="https://litecwd.luwq.cn/function/feature-settings.html">
 <link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://litecwd.weiqiang.org" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/docs.css">
-<link rel="stylesheet" href="/assets/highlight.css">
 </head>
 <body>
 <header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="active" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
@@ -145,15 +145,14 @@
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/function/feature-settings.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/function/security-settings.html"><span>上一篇</span>安全设置</a><a class="pager-next" href="/function/data-statistics.html"><span>下一篇</span>数据看板</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/function/feature-settings" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=b7de6933"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/function/feature-settings" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=af64f8e9"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
 </div>
 <div class="search-mask" id="search-mask" hidden></div>
 <div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
-<script src="/assets/highlight.min.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/app.js" defer></script>
 <script src="/assets/comments.js" defer></script>
 </body>
 </html>

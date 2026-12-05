@@ -9,7 +9,6 @@
 <link rel="icon" href="/icon.png">
 <script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/docs.css">
-<link rel="stylesheet" href="/assets/highlight.css">
 </head>
 <body class="page-home">
 <header class="topbar"><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header>
@@ -24,7 +23,7 @@
       <a class="btn" href="/common-problems.html">常见问题</a>
     </div>
   </div>
-  <div class="hero-art"><img src="/logo.png" alt="LiteCWD"></div>
+  <div class="hero-art"><img src="/logo.webp" srcset="/logo-300.webp 300w, /logo.webp 512w" sizes="min(300px, 100vw)" width="512" height="512" alt="LiteCWD" fetchpriority="high" decoding="async"></div>
 </section>
 
 <section class="features">
@@ -35,7 +34,7 @@
   <div class="feature"><div class="f-icon">🛡️</div><h3>内容风控</h3><p>手动审核、IP 屏蔽、邮箱黑名单，有效拦截垃圾留言。</p></div>
   <div class="feature"><div class="f-icon">🔄</div><h3>数据迁移</h3><p>一键导入 Twikoo / Artalk / Valine 的留言数据，保留历史互动。</p></div>
   <div class="feature"><div class="f-icon">🔒</div><h3>安全防护</h3><p>管理员鉴权与留言密钥、XSS 过滤、参数化查询防注入。</p></div>
-  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 21 KB，也可按 REST API 自行实现前端。</p></div>
+  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 25 KB，也可按 REST API 自行实现前端。</p></div>
 </section>
 
 <div class="home-note">
@@ -46,8 +45,6 @@
 <footer class="home-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a> · <a href="https://github.com/luwqcn/litecwd">GitHub</a></p></footer>
 <div class="search-mask" id="search-mask" hidden></div>
 <div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
-<script src="/assets/highlight.min.js"></script>
-<script src="/assets/app.js"></script>
-<script src="/assets/comments.js" defer></script>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 <meta name="description" content="留言相关的公开接口，包括获取留言列表、提交留言、留言点赞等。">
 <link rel="canonical" href="https://litecwd.luwq.cn/api/public/comments.html">
 <link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://litecwd.weiqiang.org" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/docs.css">
 <link rel="stylesheet" href="/assets/highlight.css">
@@ -127,7 +128,6 @@
     {
       "id": 1,
       "name": "张三",
-      "email": "zhangsan@example.com",
       "url": "https://example.com",
       "contentText": "很棒的文章！",
       "contentHtml": "很棒的文章！",
@@ -143,7 +143,6 @@
         {
           "id": 2,
           "name": "李四",
-          "email": "lisi@example.com",
           "url": null,
           "contentText": "同感！",
           "contentHtml": "同感！",
@@ -204,12 +203,6 @@
 </tr>
 
 <tr>
-<td class="org-left"><code>email</code></td>
-<td class="org-left">string</td>
-<td class="org-left">留言者邮箱（明文，组件用它算头像）</td>
-</tr>
-
-<tr>
 <td class="org-left"><code>url</code></td>
 <td class="org-left">string / null</td>
 <td class="org-left">留言者个人主页地址</td>
@@ -248,7 +241,7 @@
 <tr>
 <td class="org-left"><code>avatar</code></td>
 <td class="org-left">string</td>
-<td class="org-left">头像 URL</td>
+<td class="org-left">头像 URL，由后端按邮箱在服务端算好；响应不含 <code>email</code></td>
 </tr>
 
 <tr>
@@ -478,7 +471,7 @@
 <td class="org-left"><code>content</code></td>
 <td class="org-left">string</td>
 <td class="org-left">是</td>
-<td class="org-left">留言内容，内部会过滤 <code><script>...</script></code> 片段，其余按 Markdown 渲染</td>
+<td class="org-left">留言内容，内部会过滤脚本标签等危险片段，其余按 Markdown 渲染</td>
 </tr>
 
 <tr>
@@ -1026,15 +1019,15 @@
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/api/public/comments.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/overview.html"><span>上一篇</span>概览</a><a class="pager-next" href="/api/public/config.html"><span>下一篇</span>配置接口</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/api/public/comments" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=b7de6933"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/api/public/comments" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=af64f8e9"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
 </div>
 <div class="search-mask" id="search-mask" hidden></div>
 <div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
-<script src="/assets/highlight.min.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/highlight.min.js" defer></script>
+<script src="/assets/app.js" defer></script>
 <script src="/assets/comments.js" defer></script>
 </body>
 </html>

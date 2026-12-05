@@ -7,9 +7,9 @@
 <meta name="description" content="本次是一次比较大的精简与重构，核心目标是减体积、去冗余、统一叫法。">
 <link rel="canonical" href="https://litecwd.luwq.cn/guide/changelog.html">
 <link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://litecwd.weiqiang.org" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/docs.css">
-<link rel="stylesheet" href="/assets/highlight.css">
 </head>
 <body>
 <header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="active" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="active" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
@@ -42,6 +42,16 @@
 <h3 id="sec-3">改进</h3>
 <div class="outline-text-3" id="text-sec-3">
 <ul class="org-ul">
+<li><strong>加载更快</strong>：组件把「拉配置」和「拉留言列表」改成并行，跨域部署少一个往返；评论列表接口加了 30 秒
+浏览器缓存，翻页与返回上一页几乎不再等网络；后端把每条留言要读的四五次设置查询合并成一次，
+并给 <code>post_slug + status</code> 补了索引。</li>
+<li><strong>文档站瘦身</strong>：highlight.js 换成只注册文档实际用到的七种语言（121 KB → 50 KB），没有代码块的页面
+干脆不加载；首页 Logo 由 120 KB 的 PNG 换成 23 KB 的 WebP（另带 300px 小图），脚本一律 <code>defer</code>。</li>
+<li><strong>隐私</strong>：公开留言接口不再返回留言者 <code>email</code>，头像与「是否博主」都由后端算好，
+响应字段显式白名单输出；配置接口也不再下发博主邮箱，只给 <code>adminKeyRequired</code>，
+管理员密钥验证改由提交返回的 <code>401 requireAuth</code> 触发，验证通过后自动重试这次提交。
+列表接口带公共缓存，邮箱也不再随缓存扩散。</li>
+<li><strong>参数统一</strong>：页面 PV 查询改用 <code>site_id</code>（与留言、统计接口一致），旧的 <code>siteId</code> 仍兼容。</li>
 <li><strong>输入框改为富文本</strong>（<code>contenteditable</code>）：表情以真实图片节点插入，所见即所得，再也不会在框里显示 HTML 源码；
 光标位置、换行与提交内容都按富文本读取，回显也一致。</li>
 <li><strong>表情按钮</strong>并入操作行，与提交按钮同排；表情包异步加载到达后自动补挂选择器，不必刷新页面。</li>
@@ -166,7 +176,7 @@
 </tbody>
 </table>
 
-<div class="WARNING" id="org92acb59">
+<div class="WARNING" id="org1307199">
 <ul class="org-ul">
 <li>CSS 类名（如 <code>.litecwd-*</code>）和 CSS 变量（如 <code>--litecwd-*</code>）<strong>没有改名</strong>，已有的自定义样式表可以继续使用。</li>
 <li>更换绑定名后，需要在 <code>wrangler.jsonc</code> 里同步修改 <code>binding</code>。<code>database_name</code> 和 <code>id</code> 保持不变，数据不会丢。</li>
@@ -201,7 +211,7 @@
 <li>管理后台（<code>zh-CN</code> 语言包）与文档全站的「评论」措辞同步改为「留言」</li>
 </ul>
 
-<div class="TIP" id="orgb02a9ab">
+<div class="TIP" id="orga23f333">
 <p>
 接口路径（<code>/api/comments</code>）、数据库表名、字段名（<code>enableCommentLike</code>、<code>commentPlaceholder</code> 等）、CSS 类名与变量前缀<strong>全部保持原样</strong>，仅调整面向人的中文文案。
 </p>
@@ -286,15 +296,14 @@
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/guide/changelog.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/guide/update-version.html"><span>上一篇</span>更新部署</a><a class="pager-next" href="/function/admin-panel.html"><span>下一篇</span>后台设置</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/guide/changelog" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=b7de6933"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/guide/changelog" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=af64f8e9"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
 </div>
 <div class="search-mask" id="search-mask" hidden></div>
 <div class="search-box" id="search-box" hidden><input id="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false"><div class="search-results" id="search-results"></div><div class="search-hint">↑↓ 选择 · Enter 打开 · Esc 关闭</div></div>
-<script src="/assets/highlight.min.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/app.js" defer></script>
 <script src="/assets/comments.js" defer></script>
 </body>
 </html>
