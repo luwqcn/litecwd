@@ -87,7 +87,7 @@ GET /api/analytics/pv
 
 | 名称        | 位置  | 类型   | 必填 | 说明                                      |
 | =post_slug= | query | string | 是   | 文章唯一标识符                            |
-| =siteId=    | query | string | 否   | 站点 ID，用于多站点数据隔离，默认 =default= |
+| =site_id=   | query | string | 否   | 站点 ID，用于多站点数据隔离，默认 =default=（旧写法 =siteId= 仍兼容） |
 
 *成功响应*
 

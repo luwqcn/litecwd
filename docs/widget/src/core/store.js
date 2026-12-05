@@ -145,15 +145,21 @@ export function createCommentStore(config, fetchComments, submitComment, likeCom
 	/**
 	 * 加载留言列表
 	 * @param {number} page - 页码
+	 * @param {Promise|null} pending - 已经发出的请求（与配置请求并行取时用）
 	 */
-	async function loadComments(page = 1) {
+	async function loadComments(page = 1, pending = null) {
 		store.setState({
 			loading: true,
 			error: null,
 		});
 
 		try {
-			const response = await fetchComments(page, store.getState().pagination.limit);
+			const response = pending
+				? await pending
+				: await fetchComments(page, store.getState().pagination.limit);
+			if (response && response.__error) {
+				throw response.__error;
+			}
 			store.setState({
 				comments: response.data,
 				pagination: {
@@ -297,12 +303,14 @@ export function createCommentStore(config, fetchComments, submitComment, likeCom
 			await loadComments(state.pagination.page);
 			return { success: true };
 		} catch (e) {
+			// 需要管理员密钥时不开错误条，交给表单弹验证框
+			const requireAuth = !!(e && e.requireAuth);
 			store.setState({
-				error: e instanceof Error ? e.message : '提交留言失败',
+				error: requireAuth ? null : e instanceof Error ? e.message : '提交留言失败',
 				submitting: false,
 				successMessage: '',
 			});
-			return { success: false };
+			return { success: false, requireAuth };
 		}
 	}
 
@@ -355,11 +363,12 @@ export function createCommentStore(config, fetchComments, submitComment, likeCom
 			await loadComments(state.pagination.page);
 			return { success: true };
 		} catch (e) {
+			const requireAuth = !!(e && e.requireAuth);
 			store.setState({
-				error: e instanceof Error ? e.message : '提交回复失败',
+				error: requireAuth ? null : e instanceof Error ? e.message : '提交回复失败',
 				submitting: false,
 			});
-			return { success: false };
+			return { success: false, requireAuth };
 		}
 	}
 

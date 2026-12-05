@@ -56,19 +56,29 @@ export const postComment = async (c: Context<{ Bindings: Bindings }>) => {
     return c.json({ message: "留言频繁，等10s后再试" }, 429);
   }
 
-  const adminEmail = await c.env.LITECWD_DB.prepare('SELECT value FROM Settings WHERE key = ?')
-    .bind('comment_admin_email')
-    .first<string>('value');
+  // 设置项一次读齐：原来分五次单条 SELECT，每次都吃一次 D1 往返。
+  const settingsRows = await c.env.LITECWD_DB.prepare(
+    'SELECT key, value FROM Settings WHERE key IN (?, ?, ?, ?, ?)'
+  )
+    .bind(
+      'comment_admin_email',
+      'comment_require_review',
+      'comment_blocked_ips',
+      'comment_blocked_emails',
+      'comment_admin_key_hash'
+    )
+    .all<{ key: string; value: string }>();
 
-  const requireReviewRaw = await c.env.LITECWD_DB.prepare('SELECT value FROM Settings WHERE key = ?')
-    .bind('comment_require_review')
-    .first<string>('value');
-  const requireReview = requireReviewRaw === '1';
+  const settings = new Map<string, string>();
+  for (const row of settingsRows.results || []) {
+    if (row && row.key) settings.set(row.key, row.value);
+  }
 
-  const blockedIpsRow = await c.env.LITECWD_DB.prepare('SELECT value FROM Settings WHERE key = ?')
-    .bind('comment_blocked_ips')
-    .first<{ value: string }>();
-  const blockedIpsValue = blockedIpsRow?.value || '';
+  const adminEmail = settings.get('comment_admin_email') || null;
+  const requireReview = settings.get('comment_require_review') === '1';
+  const adminKeyHash = settings.get('comment_admin_key_hash') || null;
+
+  const blockedIpsValue = settings.get('comment_blocked_ips') || '';
   const blockedIps = blockedIpsValue
     ? blockedIpsValue.split(',').map((d) => d.trim()).filter(Boolean)
     : [];
@@ -76,10 +86,7 @@ export const postComment = async (c: Context<{ Bindings: Bindings }>) => {
     return c.json({ message: '当前 IP 已被限制留言，请联系站长进行处理' }, 403);
   }
 
-  const blockedEmailsRow = await c.env.LITECWD_DB.prepare('SELECT value FROM Settings WHERE key = ?')
-    .bind('comment_blocked_emails')
-    .first<{ value: string }>();
-  const blockedEmailsValue = blockedEmailsRow?.value || '';
+  const blockedEmailsValue = settings.get('comment_blocked_emails') || '';
   const blockedEmails = blockedEmailsValue
     ? blockedEmailsValue.split(',').map((d) => d.trim()).filter(Boolean)
     : [];
@@ -90,11 +97,7 @@ export const postComment = async (c: Context<{ Bindings: Bindings }>) => {
   let isAdminComment = false;
 
   if (adminEmail && email === adminEmail) {
-    const adminKey = await c.env.LITECWD_DB.prepare('SELECT value FROM Settings WHERE key = ?')
-      .bind('comment_admin_key_hash')
-      .first<string>('value');
-
-    if (adminKey) {
+    if (adminKeyHash) {
       const lockKey = `admin_lock:${ip}`;
       const isLocked = await c.env.LITECWD_AUTH_KV.get(lockKey);
       if (isLocked) {
@@ -105,7 +108,7 @@ export const postComment = async (c: Context<{ Bindings: Bindings }>) => {
         return c.json({ message: "请输入管理员密钥", requireAuth: true }, 401);
       }
 
-      if (adminToken !== adminKey) {
+      if (adminToken !== adminKeyHash) {
         const failKey = `admin_fail:${ip}`;
         const failsStr = await c.env.LITECWD_AUTH_KV.get(failKey);
         let fails = failsStr ? parseInt(failsStr) : 0;

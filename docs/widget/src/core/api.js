@@ -89,12 +89,15 @@ export function createApiClient(config) {
 
 		if (!response.ok) {
 			let msg = response.statusText;
+			let requireAuth = false;
 			try {
 				const json = await response.json();
 				if (json.message) msg = json.message;
+				requireAuth = !!json.requireAuth;
 			} catch (e) {}
 			const error = new Error(msg);
 			error.status = response.status;
+			error.requireAuth = requireAuth;
 			throw error;
 		}
 		return response.json();
@@ -164,7 +167,7 @@ export function createApiClient(config) {
 		});
 
 		if (config.siteId) {
-			params.set('siteId', config.siteId);
+			params.set('site_id', config.siteId);
 		}
 
 		const response = await fetch(`${baseUrl}/api/analytics/pv?${params}`);

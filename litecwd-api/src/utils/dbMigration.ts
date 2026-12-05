@@ -141,6 +141,10 @@ export async function ensureSchema(env: Bindings) {
 		await env.LITECWD_DB.prepare('CREATE INDEX IF NOT EXISTS idx_likes_site_id ON Likes(site_id)').run();
         // Also ensure Comment index exists (just in case)
         await env.LITECWD_DB.prepare('CREATE INDEX IF NOT EXISTS idx_site_id ON Comment(site_id)').run();
+        // 评论列表按 post_slug + status 过滤再排序，没这个索引就是全表扫
+        await env.LITECWD_DB.prepare('CREATE INDEX IF NOT EXISTS idx_comment_slug_status ON Comment(post_slug, status)').run();
+        // 限频查最近一条（WHERE ip_address ORDER BY created DESC LIMIT 1）
+        await env.LITECWD_DB.prepare('CREATE INDEX IF NOT EXISTS idx_comment_ip_created ON Comment(ip_address, created)').run();
 
 	} catch (e) {
 		console.error('Database migration failed:', e);

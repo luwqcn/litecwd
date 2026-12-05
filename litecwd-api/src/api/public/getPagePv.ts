@@ -6,7 +6,8 @@ export const getPagePv = async (c: Context<{ Bindings: Bindings }>) => {
 	try {
 		const rawPostSlug = c.req.query('post_slug') || '';
 		const postSlug = decodePostSlug(rawPostSlug);
-		const rawSiteId = c.req.query('siteId') || '';
+		// 统一用 snake_case；siteId 是旧版组件的写法，保留兼容
+		const rawSiteId = c.req.query('site_id') || c.req.query('siteId') || '';
 		const siteId = rawSiteId && rawSiteId !== 'default' ? rawSiteId : '';
 
 		if (!postSlug) {

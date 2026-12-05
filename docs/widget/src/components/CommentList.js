@@ -30,7 +30,6 @@ export class CommentList extends Component {
    * @param {Function} props.onPrevPage - 上一页回调
    * @param {Function} props.onNextPage - 下一页回调
    * @param {Function} props.onGoToPage - 跳转页码回调
-   * @param {string} props.adminEmail - 博主邮箱（可选）
    * @param {string} props.adminBadge - 博主标识文字（可选）
    * @param {boolean} props.enableCommentLike - 是否开启评论点赞
    * @param {Array} props.emotionGroups - 表情分组
@@ -99,7 +98,6 @@ export class CommentList extends Component {
           submitting: this.props.submitting,
           currentUser: this.props.currentUser,
           onUpdateUserInfo: this.props.onUpdateUserInfo,
-          // adminEmail 已移除，改用 comment.isAdmin 字段
           adminBadge: this.props.adminBadge,
           enableCommentLike: this.props.enableCommentLike,
           replyPlaceholder: this.props.replyPlaceholder,

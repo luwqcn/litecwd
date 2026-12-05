@@ -75,7 +75,7 @@ export const listComments = async (c: Context<{ Bindings: Bindings }>) => {
 					: 0,
 			ua: row.ua,
 			avatar: await getCravatar(row.email, row.name, avatarPrefix || undefined),
-			isAdmin: adminEmail && row.email === adminEmail,
+			isAdmin: !!adminEmail && row.email === adminEmail,
 			siteId: row.site_id
 		}))
 	);

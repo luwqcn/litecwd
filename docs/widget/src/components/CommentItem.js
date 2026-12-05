@@ -22,7 +22,6 @@ export class CommentItem extends Component {
 	 * @param {string} props.replyContent - 回复内容
 	 * @param {string|null} props.replyError - 回复错误
 	 * @param {boolean} props.submitting - 是否正在提交
-	 * @param {string} props.adminEmail - 博主邮箱（可选）
 	 * @param {string} props.adminBadge - 博主标识文字（可选）
 	 * @param {Function} props.onReply - 回复回调
 	 * @param {Function} props.onSubmitReply - 提交回复回调
@@ -42,7 +41,7 @@ export class CommentItem extends Component {
 		this.childCommentItems.forEach((item) => item.destroy());
 		this.replyEditor = null;
 		this.childCommentItems = [];
-		const { comment, isReply, adminEmail, adminBadge } = this.props;
+		const { comment, isReply, adminBadge } = this.props;
 		const isPinned = typeof comment.priority === 'number' && comment.priority > 1;
 		const isReplying = this.props.replyingTo === comment.id;
 		// 使用后端返回的 isAdmin 字段，不再依赖前端邮箱比对
@@ -259,7 +258,6 @@ export class CommentItem extends Component {
 						submitting: this.props.submitting,
 						currentUser: this.props.currentUser,
 						onUpdateUserInfo: this.props.onUpdateUserInfo,
-						// adminEmail 已移除
 						adminBadge: this.props.adminBadge,
 						enableCommentLike: this.props.enableCommentLike,
 						replyPlaceholder: this.props.replyPlaceholder,

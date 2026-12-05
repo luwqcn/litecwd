@@ -339,8 +339,10 @@
              (if stamp (concat "?v=" stamp) ""))
      "</section>\n")))
 
-(defun docs--head (title desc canonical)
-  "公共 head。"
+(defun docs--head (title desc canonical &optional with-code with-comments)
+  "公共 head。
+WITH-CODE 为真才带 highlight.css —— 配色表只服务代码块，没代码的页面不必多一个请求。
+WITH-COMMENTS 为真时提前跟评论 API 建连，省掉滚到评论区才握手的一次往返。"
   (concat
    "<meta charset=\"utf-8\">\n"
    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
@@ -349,18 +351,26 @@
    (when canonical
      (format "<link rel=\"canonical\" href=\"%s\">\n" canonical))
    "<link rel=\"icon\" href=\"/icon.png\">\n"
+   (when with-comments
+     (format "<link rel=\"preconnect\" href=\"%s\" crossorigin>\n" docs-comments-api))
    "<script>(function(){try{var t=localStorage.getItem('litecwd-docs-theme')||'auto';"
    "var d=t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;"
    "document.documentElement.setAttribute('data-theme',d)}catch(e){}})()</script>\n"
    "<link rel=\"stylesheet\" href=\"/assets/docs.css\">\n"
-   "<link rel=\"stylesheet\" href=\"/assets/highlight.css\">\n"))
+   (when with-code
+     "<link rel=\"stylesheet\" href=\"/assets/highlight.css\">\n")))
 
-(defun docs--scripts ()
-  "公共脚本。"
+(defun docs--scripts (&optional with-code with-comments)
+  "公共脚本。
+WITH-CODE 为真才加载 highlight.js（精简构建，约 50 KB，只注册文档用到的语言）。
+WITH-COMMENTS 为真才加载评论区引导脚本 —— 首页与 404 没有评论区，不必带。
+没代码的页面（首页、404、少数说明页）省下这次下载与解析。"
   (concat
-   "<script src=\"/assets/highlight.min.js\"></script>\n"
-   "<script src=\"/assets/app.js\"></script>\n"
-   "<script src=\"/assets/comments.js\" defer></script>\n"))
+   (when with-code
+     "<script src=\"/assets/highlight.min.js\" defer></script>\n")
+   "<script src=\"/assets/app.js\" defer></script>\n"
+   (when with-comments
+     "<script src=\"/assets/comments.js\" defer></script>\n")))
 
 (defun docs--search-modal ()
   "搜索浮层（每页都带）。"
@@ -377,10 +387,11 @@
   (let* ((title (alist-get 'title meta))
          (desc (or (alist-get 'desc meta) "LiteCWD 留言系统文档"))
          (rel (alist-get 'rel meta))
+         (has-code (and (stringp body) (string-match-p "class=\"src src-" body)))
          (canonical (format "%s/%s.html" docs-site-url rel)))
     (concat
      "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n"
-     (docs--head (format "%s · LiteCWD 文档" title) desc canonical)
+     (docs--head (format "%s · LiteCWD 文档" title) desc canonical has-code t)
      "</head>\n<body>\n"
      (docs--topbar-html rel)
      "<div class=\"layout\">\n"
@@ -399,7 +410,7 @@
      "</footer>\n"
      "</main>\n</div>\n"
      (docs--search-modal)
-     (docs--scripts)
+     (docs--scripts has-code t)
      "</body>\n</html>\n")))
 
 (defun docs--page-home (meta body)
@@ -562,6 +573,36 @@
     (docs--scripts)
     "</body>\n</html>\n")))
 
+(defun docs--write-headers ()
+  "写 _headers（Cloudflare Pages 的缓存/安全头）。
+注意：当前部署走 GitHub Actions → gh-pages，GitHub Pages 不读这个文件，
+它不生效；留着是给以后迁到 Cloudflare Pages 备用。真要改 GitHub Pages 的
+缓存，只能在 Cloudflare 侧加规则，或者给文件名带指纹。
+规则按顺序合并、后面的覆盖前面的同名头，所以通用规则必须放最前面。"
+  (docs--write
+   (expand-file-name "_headers" docs-out-dir)
+   (concat
+    "/*\n"
+    "  X-Content-Type-Options: nosniff\n"
+    "  Referrer-Policy: strict-origin-when-cross-origin\n"
+    "  X-Frame-Options: SAMEORIGIN\n"
+    "  Cache-Control: public, max-age=60, stale-while-revalidate=600\n"
+    "\n"
+    "/assets/*\n"
+    "  Cache-Control: public, max-age=3600, stale-while-revalidate=86400\n"
+    "\n"
+    "/*.webp\n"
+    "  Cache-Control: public, max-age=604800\n"
+    "\n"
+    "/*.png\n"
+    "  Cache-Control: public, max-age=604800\n"
+    "\n"
+    "/*.json\n"
+    "  Cache-Control: public, max-age=3600\n"
+    "\n"
+    "/*.xml\n"
+    "  Cache-Control: public, max-age=3600\n")))
+
 ;;; ------------------------------------------------------------ 入口
 
 (defun docs-build ()
@@ -581,6 +622,7 @@
     (docs--write-search-index entries)
     (docs--write-sitemap entries)
     (docs--write-404)
+    (docs--write-headers)
     (message "完成：%d 页" count)))
 
 (provide 'build-docs)

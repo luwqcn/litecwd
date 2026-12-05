@@ -20,8 +20,8 @@ GET /api/config/comments
 
 #+BEGIN_SRC json
 {
-  "adminEmail": "admin@example.com",
   "adminBadge": "博主",
+  "adminKeyRequired": true,
   "avatarPrefix": "https://cravatar.cn/avatar",
   "adminEnabled": true,
   "allowedDomains": ["example.com"],
@@ -37,7 +37,7 @@ GET /api/config/comments
 字段说明：
 
 | 字段名                | 类型             | 说明                                                             |
-| =adminEmail=          | string / null   | 博主邮箱，匹配这条邮箱的留言显示博主标识，并触发管理员密钥验证        |
+| =adminKeyRequired=    | boolean          | 后台是否配置了管理员密钥；组件据此决定要不要保留本地的验证凭证。博主邮箱本身不下发 |
 | =adminBadge=          | string / null   | 博主标识文字，例如 ="博主"=；为空时组件用默认图标                    |
 | =avatarPrefix=        | string / null   | 头像服务前缀，例如 Cravatar 或 Gravatar 镜像地址                    |
 | =adminEnabled=        | boolean          | 是否显示博主标识                                                 |
@@ -53,7 +53,8 @@ GET /api/config/comments
 补充说明：
 
 - 未配置的项可能*不出现在响应里*（而不是返回 =null=），前端需要按缺省值处理。比如没填留言占位文案时就没有 =commentPlaceholder= 字段。
-- =blockedIps=、=blockedEmails= 属于风控配置，不会下发。
+- =adminEmail=、=adminKey=、=blockedIps=、=blockedEmails= 都不会下发。博主身份由服务端判定：
+  用博主邮箱提交留言时，不带密钥会返回 =401= + =requireAuth: true=，组件收到后再弹密钥框。
 - 这个接口不区分站点，多站点共用同一份配置；站点差异只体现在留言数据上。
 
 *错误响应*

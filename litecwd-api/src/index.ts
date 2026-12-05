@@ -278,9 +278,15 @@ app.get('/api/config/comments', async (c) => {
 	try {
 		const settings = await loadCommentSettings(c.env);
 		const featureSettings = await loadFeatureSettings(c.env);
-		const { adminKey, adminKeySet, blockedIps, blockedEmails, ...publicSettings } = settings as any;
+		// 博主邮箱、管理员密钥哈希与风控名单都不下发：
+		// 前端只需要知道「是否可能用到管理员密钥」，判断身份交给提交时的 401 requireAuth。
+		const { adminKey, adminKeySet, adminEmail, blockedIps, blockedEmails, ...publicSettings } = settings as any;
 
-		return c.json({ ...publicSettings, ...featureSettings });
+		return c.json({
+			...publicSettings,
+			adminKeyRequired: !!(settings.adminEnabled && settings.adminKeySet),
+			...featureSettings,
+		});
 	} catch (e: any) {
 		return c.json({ message: e.message || '加载留言配置失败' }, 500);
 	}

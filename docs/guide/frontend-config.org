@@ -80,7 +80,7 @@ npm run build
 | =lang= | 前端 =lang= → 后端 =widgetLanguage= → 浏览器语言 |
 | =commentPlaceholder= | 前端 =commentPlaceholder=（非空时）→ 后端设置 → 内置默认文案「雁过留痕...」 |
 | =enableCommentLike= / =enableImageLightbox= | 只认后端设置 |
-| =avatarPrefix= / =adminEmail= / =adminBadge= / =allowedDomains= | 只认后端设置 |
+| =avatarPrefix= / =adminBadge= / =allowedDomains= | 只认后端设置 |
 
 所以同一个后端服务多个站点时，外观类开关在后台统一改即可，不用逐个站点调前端参数。
 
@@ -98,12 +98,12 @@ npm run build
 
 ** 管理员身份
 
-当后端「留言设置」里配置了博主邮箱（=adminEmail=）后：
+当后端「留言设置」里配置了博主邮箱与管理员密钥后：
 
-- 前台组件会把这个邮箱当作管理员邮箱
-- 用该邮箱发表留言时，邮箱输入框失焦后会触发管理员密钥验证弹窗
-- 验证通过后密钥保存在浏览器本地，之后提交留言自动带上 =adminToken=
-- 带正确密钥的留言直接通过审核，不受「先审核再显示」限制
+- *博主邮箱不下发*：=GET /api/config/comments= 只返回 =adminKeyRequired=，前端拿不到邮箱本身
+- 用博主邮箱发表留言时，后端发现没带密钥会回 =401= 并附 =requireAuth: true=
+- 组件收到后弹管理员密钥框，验证通过自动保存密钥到浏览器本地并*重试刚才那次提交*
+- 之后提交留言自动带上 =adminToken=，带正确密钥的留言直接通过审核，不受「先审核再显示」限制
 - 同一 IP 连续验证失败 3 次会被锁定 30 分钟
 
 * 实例方法

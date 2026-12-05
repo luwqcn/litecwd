@@ -28,7 +28,7 @@ export class CommentForm extends Component {
 	 * @param {boolean} props.submitting - 是否正在提交
 	 * @param {Function} props.onSubmit - 提交回调
 	 * @param {Function} props.onFieldChange - 字段变化回调
-	 * @param {string} props.adminEmail - 管理员邮箱
+	 * @param {boolean} props.adminKeyRequired - 后端是否配置了管理员密钥（决定验证通过的凭证按钮）
 	 * @param {Array} props.emotionGroups - 表情分组
 	 * @param {Function} props.onVerifyAdmin - 验证管理员回调 (returns Promise)
 	 */
@@ -57,8 +57,7 @@ export class CommentForm extends Component {
 			localForm.name.trim() &&
 			localForm.email.trim() &&
 			localForm.content.trim();
-		const isAdmin = this.props.adminEmail && localForm.email.trim() === this.props.adminEmail;
-		const isVerified = isAdmin && auth.hasToken();
+		const isVerified = !!this.props.adminKeyRequired && auth.hasToken();
 		const placeholderText = this.props.placeholder || DEFAULT_PLACEHOLDER;
 		// 标签文字去掉尾部必填星号，作为无障碍名字；星号只保留在无必填约束的
 		// 字段上（昵称、邮箱由语言包自带「*」），所以这里不再剥。
@@ -344,9 +343,6 @@ export class CommentForm extends Component {
 						'aria-label': ariaLabel,
 						disabled: this.props.submitting,
 						onInput: (e) => this.handleFieldChange(fieldName, e.target.value),
-						onBlur: (e) => {
-							if (fieldName === 'email') this.handleEmailBlur(e.target.value);
-						},
 						onKeydown: (e) => this.handleContentKeydown(e),
 					},
 				}),
@@ -481,35 +477,24 @@ export class CommentForm extends Component {
 
 	async handleSubmit(e) {
 		e.preventDefault();
-		const email = this.state.localForm.email?.trim();
-		const adminEmail = this.props.adminEmail;
-		if (adminEmail && email && email === adminEmail && !auth.hasToken()) {
-			this.showAuthModal();
-			return;
-		}
 		if (this.props.onSubmit) {
 			try {
-				await this.props.onSubmit(this.state.localForm);
+				const result = await this.props.onSubmit(this.state.localForm);
+				// 后端识别到博主邮箱但没带密钥时回 401 requireAuth：
+				// 此时弹验证框，验证通过后自动重试这次提交，用户不必再点一次。
+				if (result && result.requireAuth) {
+					this.showAuthModal(() => this.props.onSubmit(this.state.localForm));
+				}
 			} catch {
 				/* 提交失败的错误由 store 统一呈现，这里不额外处理 */
 			}
 		}
 	}
 
-	async handleEmailBlur(email) {
-		if (!email || !this.props.adminEmail) return;
-		if (email.trim() === this.props.adminEmail) {
-			// Check local storage
-			if (auth.hasToken()) {
-				// Already valid
-				return;
-			}
-			// Show modal
-			this.showAuthModal();
-		}
-	}
-
-	showAuthModal() {
+	/**
+	 * 弹管理员密钥框。AFTER_VERIFY 验证通过后执行（通常是重试刚才被拒的提交）。
+	 */
+	showAuthModal(afterVerify) {
 		// Create modal container if not exists
 		let modalContainer = this.elements.root.querySelector('.litecwd-modal-container');
 		if (!modalContainer) {
@@ -527,8 +512,18 @@ export class CommentForm extends Component {
 				if (this.props.onVerifyAdmin) {
 					await this.props.onVerifyAdmin(key);
 					auth.saveToken(key);
-					this.modal.destroy();
-					this.modal = null;
+					if (this.modal) {
+						this.modal.destroy();
+						this.modal = null;
+					}
+					// 验证通过后自动重试刚才被拒的动作，不用用户再点一次
+					if (typeof afterVerify === 'function') {
+						try {
+							await afterVerify();
+						} catch {
+							/* 结果由 store 呈现 */
+						}
+					}
 				}
 			},
 			t: this.t

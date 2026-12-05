@@ -13,7 +13,7 @@
       <a class="btn" href="/common-problems.html">常见问题</a>
     </div>
   </div>
-  <div class="hero-art"><img src="/logo.png" alt="LiteCWD"></div>
+  <div class="hero-art"><img src="/logo.webp" srcset="/logo-300.webp 300w, /logo.webp 512w" sizes="min(300px, 100vw)" width="512" height="512" alt="LiteCWD" fetchpriority="high" decoding="async"></div>
 </section>
 
 <section class="features">
@@ -24,7 +24,7 @@
   <div class="feature"><div class="f-icon">🛡️</div><h3>内容风控</h3><p>手动审核、IP 屏蔽、邮箱黑名单，有效拦截垃圾留言。</p></div>
   <div class="feature"><div class="f-icon">🔄</div><h3>数据迁移</h3><p>一键导入 Twikoo / Artalk / Valine 的留言数据，保留历史互动。</p></div>
   <div class="feature"><div class="f-icon">🔒</div><h3>安全防护</h3><p>管理员鉴权与留言密钥、XSS 过滤、参数化查询防注入。</p></div>
-  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 21 KB，也可按 REST API 自行实现前端。</p></div>
+  <div class="feature"><div class="f-icon">🔌</div><h3>灵活集成</h3><p>组件 gzip 后约 25 KB，也可按 REST API 自行实现前端。</p></div>
 </section>
 
 <div class="home-note">

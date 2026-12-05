@@ -82,31 +82,49 @@ export const getComments = async (c: Context<{ Bindings: Bindings }>) => {
       ORDER BY priority DESC, created DESC
     `
     
-    const [commentsResult, adminEmailRows] = await Promise.all([
+    const [commentsResult, settingsRows] = await Promise.all([
       c.env.LITECWD_DB.prepare(query).bind(...bindParams).all(),
-      c.env.LITECWD_DB.prepare('SELECT key, value FROM Settings WHERE key IN (?, ?)')
-        .bind('comment_admin_email', 'admin_notify_email')
+      c.env.LITECWD_DB.prepare('SELECT key, value FROM Settings WHERE key IN (?, ?, ?)')
+        .bind('comment_admin_email', 'admin_notify_email', 'comment_avatar_prefix')
         .all<{ key: string; value: string }>()
         .catch(() => null)
     ]);
 
     const results = commentsResult.results;
     let adminEmail: string | null = null;
-    if (adminEmailRows && Array.isArray(adminEmailRows.results)) {
-      const commentEmailRow = adminEmailRows.results.find(
+    let configuredAvatarPrefix: string | null = null;
+    if (settingsRows && Array.isArray(settingsRows.results)) {
+      const commentEmailRow = settingsRows.results.find(
         (row) => row.key === 'comment_admin_email'
       );
-      const legacyEmailRow = adminEmailRows.results.find(
+      const legacyEmailRow = settingsRows.results.find(
         (row) => row.key === 'admin_notify_email'
       );
       adminEmail = commentEmailRow?.value || legacyEmailRow?.value || null;
+      configuredAvatarPrefix =
+        settingsRows.results.find((row) => row.key === 'comment_avatar_prefix')?.value || null;
     }
 
+    // 头像前缀：显式参数优先，其次后台配置，最后 gravatar 默认。
+    // 前端因此不必等 /api/config/comments 回来就能取列表（两个请求可并行）。
+    const avatarPrefix = avatar_prefix || configuredAvatarPrefix || undefined;
+
     // 2. 批量处理头像并格式化
-    const allComments = await Promise.all(results.map(async (row: any) => ({
-      ...row,
-      avatar: await getCravatar(row.email, row.name, avatar_prefix || undefined),
-      isAdmin: adminEmail && row.email === adminEmail,
+    // 显式列出返回字段：email 只在本函数内用于算头像/判管理员，不随响应下发。
+    const allComments = await Promise.all(results.map(async (row: any): Promise<any> => ({
+      id: row.id,
+      name: row.name,
+      url: row.url,
+      contentText: row.contentText,
+      contentHtml: row.contentHtml,
+      created: row.created,
+      parentId: row.parentId,
+      postSlug: row.postSlug,
+      postUrl: row.postUrl,
+      priority: row.priority,
+      likes: row.likes,
+      avatar: await getCravatar(row.email, row.name, avatarPrefix),
+      isAdmin: !!adminEmail && row.email === adminEmail,
       replies: []
     })))
 
@@ -158,6 +176,8 @@ export const getComments = async (c: Context<{ Bindings: Bindings }>) => {
       })
 
       // 对根评论进行分页
+      // 对匿名读者是公共内容，让浏览器/CDN 短暂缓存：翻页、返回上一页都几乎零延迟
+      c.header('Cache-Control', 'public, max-age=30, stale-while-revalidate=120')
       const paginatedData = rootComments.slice(offset, offset + limit)
       return c.json({
         data: paginatedData,
@@ -170,6 +190,7 @@ export const getComments = async (c: Context<{ Bindings: Bindings }>) => {
       })
     } else {
       // 非嵌套逻辑直接分页
+      c.header('Cache-Control', 'public, max-age=30, stale-while-revalidate=120')
       const paginatedData = allComments.slice(offset, offset + limit)
       return c.json({
         data: paginatedData,

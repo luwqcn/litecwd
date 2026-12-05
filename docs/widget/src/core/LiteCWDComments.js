@@ -43,7 +43,7 @@ export class LiteCWDComments {
 	 * - postSlug：window.location.origin + window.location.pathname
 	 * - postTitle：document.title 或 postSlug
 	 * - postUrl：window.location.origin + window.location.pathname
-	 * - avatarPrefix/adminEmail/adminBadge：通过 /api/config/comments 接口获取
+	 * - avatarPrefix/adminBadge/adminKeyRequired：通过 /api/config/comments 接口获取
 	 */
 	constructor(config) {
 		this.config = { ...config };
@@ -149,7 +149,7 @@ export class LiteCWDComments {
 			}
 			const data = await res.json();
 			return {
-				adminEmail: data.adminEmail || '',
+				adminKeyRequired: !!data.adminKeyRequired,
 				adminBadge: data.adminBadge || '',
 				adminEnabled: !!data.adminEnabled,
 				avatarPrefix: data.avatarPrefix || '',
@@ -191,6 +191,15 @@ export class LiteCWDComments {
 		}
 
 		(async () => {
+			// 列表请求与配置请求并行发出：原来先等 /api/config/comments 回来再拉列表，
+			// 跨域部署时白白多一个往返。头像前缀改由服务端按站点配置决定，
+			// 列表请求不再依赖配置结果。
+			const api = createApiClient(this.config);
+			this.api = api;
+			const prefetched = api
+				.fetchComments(1, this.config.pageSize || 20)
+				.catch((e) => ({ __error: e }));
+
 			const serverConfig = await this._loadServerConfig();
 			if (!this._mounted) {
 				return;
@@ -221,9 +230,7 @@ export class LiteCWDComments {
 			if (serverConfig.avatarPrefix) {
 				this.config.avatarPrefix = serverConfig.avatarPrefix;
 			}
-			if (serverConfig.adminEmail) {
-				this.config.adminEmail = serverConfig.adminEmail;
-			}
+			this.config.adminKeyRequired = !!serverConfig.adminKeyRequired;
 			if (serverConfig.adminEnabled) {
 				this.config.adminBadge = serverConfig.adminBadge;
 			}
@@ -257,9 +264,6 @@ export class LiteCWDComments {
 					? serverConfig.commentPlaceholder
 					: DEFAULT_PLACEHOLDER);
 
-			const api = createApiClient(this.config);
-			this.api = api;
-
 			if (this.hostElement && this.mountPoint) {
 				this.store = createCommentStore(
 					this.config,
@@ -273,7 +277,8 @@ export class LiteCWDComments {
 				});
 
 				this._render();
-				this.store.loadComments();
+				// 用已经发出的请求，不再重复拉一次
+				this.store.loadComments(1, prefetched);
 			}
 
 			// 埋点与 PV 不阻塞渲染，放到空闲时段
@@ -409,7 +414,7 @@ export class LiteCWDComments {
 				submitting: state.submitting,
 				onSubmit: () => this._handleSubmit(),
 				onFieldChange: (field, value) => this.store.updateFormField(field, value),
-				adminEmail: this.config.adminEmail,
+				adminKeyRequired: this.config.adminKeyRequired,
 				onVerifyAdmin: (key) => this.api.verifyAdminKey(key),
 				placeholder: this.config.commentPlaceholder || DEFAULT_PLACEHOLDER,
 				emotionGroups: this.emotionGroups,
@@ -454,12 +459,17 @@ export class LiteCWDComments {
 				submitting: state.submitting,
 				currentUser: state.form,
 				onUpdateUserInfo: (field, value) => this.store.updateFormField(field, value),
-				// adminEmail 已移除，前端展示改用 isAdmin 字段
 				adminBadge: this.config.adminBadge,
 				enableCommentLike: this.config.enableCommentLike !== false,
 				onRetry: () => this.store.loadComments(),
 				onReply: (commentId) => this.store.startReply(commentId),
-				onSubmitReply: (commentId) => this.store.submitReply(commentId),
+				onSubmitReply: async (commentId) => {
+					const result = await this.store.submitReply(commentId);
+					// 博主邮箱但没密钥：弹验证框，验证通过后自动重试这条回复
+					if (result && result.requireAuth && this.commentForm) {
+						this.commentForm.showAuthModal(() => this.store.submitReply(commentId));
+					}
+				},
 				onCancelReply: () => this.store.cancelReply(),
 				onUpdateReplyContent: (content) => this.store.updateReplyContent(content),
 				onClearReplyError: () => this.store.clearReplyError(),
@@ -510,7 +520,7 @@ export class LiteCWDComments {
 				form: state.form,
 				formErrors: state.formErrors,
 				submitting: state.submitting,
-				adminEmail: this.config.adminEmail,
+				adminKeyRequired: this.config.adminKeyRequired,
 				emotionGroups: this.emotionGroups,
 			});
 		}
