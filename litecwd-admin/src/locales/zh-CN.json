@@ -293,6 +293,8 @@
       "title": "功能开关",
       "commentLike": "开启留言点赞功能",
       "commentLikeHint": "开启后，留言列表中的每条留言都会显示点赞按钮。",
+      "emotion": "开启表情按钮",
+      "emotionHint": "开启后，留言框和回复框会显示内置 emoji 表情面板。",
       "imageLightbox": "留言列表图片灯箱模式",
       "imageLightboxHint": "开启后，点击留言中的图片时会全屏放大预览。",
       "placeholder": "留言框提示文案 (Placeholder)",

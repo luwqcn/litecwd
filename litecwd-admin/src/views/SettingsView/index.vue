@@ -146,6 +146,19 @@
 
                 <div class="form-item bg">
                   <div class="form-item-flex">
+                    <label class="form-label">{{ t('settings.feature.emotion') }}</label>
+                    <label class="switch">
+                      <input v-model="enableEmotion" type="checkbox" />
+                      <span class="slider" />
+                    </label>
+                  </div>
+                  <div class="form-hint">
+                    {{ t('settings.feature.emotionHint') }}
+                  </div>
+                </div>
+
+                <div class="form-item bg">
+                  <div class="form-item-flex">
                     <label class="form-label">{{ t('settings.feature.imageLightbox') }}</label>
                     <label class="switch">
                       <input v-model="enableImageLightbox" type="checkbox" />
@@ -539,6 +552,7 @@ const commentAdminKey = ref('');
 const adminKeySet = ref(false);
 const requireReview = ref(false);
 const enableCommentLike = ref(true);
+const enableEmotion = ref(true);
 const enableImageLightbox = ref(false);
 const commentPlaceholder = ref('');
 const telegramBotToken = ref('');
@@ -641,6 +655,7 @@ async function load() {
     requireReview.value = !!commentRes.requireReview;
     emailGlobalEnabled.value = !!emailNotifyRes.globalEnabled;
     enableCommentLike.value = featureRes.enableCommentLike;
+    enableEmotion.value = featureRes.enableEmotion !== false;
     enableImageLightbox.value = featureRes.enableImageLightbox;
     commentPlaceholder.value = featureRes.commentPlaceholder || '';
     // 后端历史脏数据（已下线语言码）在这里兜底，避免下次保存把旧码写回
@@ -798,6 +813,7 @@ async function saveFeature() {
     const [featureRes] = await Promise.all([
       saveFeatureSettings({
         enableCommentLike: enableCommentLike.value,
+        enableEmotion: enableEmotion.value,
         enableImageLightbox: enableImageLightbox.value,
         commentPlaceholder: commentPlaceholder.value,
         widgetLanguage: widgetLanguage.value,

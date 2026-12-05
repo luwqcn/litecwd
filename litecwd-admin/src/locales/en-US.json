@@ -293,6 +293,8 @@
       "title": "Features",
       "commentLike": "Enable Comment Likes",
       "commentLikeHint": "Show like button on each comment.",
+      "emotion": "Enable Emotion Picker",
+      "emotionHint": "Show the built-in emoji picker in the comment and reply boxes.",
       "imageLightbox": "Image Lightbox",
       "imageLightboxHint": "Enable fullscreen preview for images in comments.",
       "placeholder": "Placeholder Text",

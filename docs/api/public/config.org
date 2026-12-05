@@ -44,6 +44,7 @@ GET /api/config/comments
 | =allowedDomains=      | string[]         | 允许调用组件的域名列表，空数组表示不限制                            |
 | =requireReview=       | boolean          | 新留言是否先审核再显示                                            |
 | =enableCommentLike=   | boolean          | 是否启用留言点赞（缺省为 =true=）                                  |
+| =enableEmotion=       | boolean          | 是否显示表情按钮（缺省为 =true=）                                  |
 | =enableImageLightbox= | boolean          | 是否启用图片灯箱（缺省为 =false=）                                 |
 | =commentPlaceholder=  | string           | 留言框占位文案，响应里没有该字段时组件用内置的「雁过留痕...」         |
 | =widgetLanguage=      | string           | 组件默认语言：=zh-CN= / =zh-TW= / =en-US= / =auto=                |

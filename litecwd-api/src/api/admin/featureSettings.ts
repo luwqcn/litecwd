@@ -23,6 +23,10 @@ export const updateFeatureSettings = async (c: Context<{ Bindings: Bindings }>) 
 			typeof body.enableCommentLike === 'boolean'
 				? body.enableCommentLike
 				: undefined;
+		const enableEmotion =
+			typeof body.enableEmotion === 'boolean'
+				? body.enableEmotion
+				: undefined;
 		const enableImageLightbox =
 			typeof body.enableImageLightbox === 'boolean'
 				? body.enableImageLightbox
@@ -42,6 +46,7 @@ export const updateFeatureSettings = async (c: Context<{ Bindings: Bindings }>) 
 
 		await saveFeatureSettings(c.env, {
 			enableCommentLike,
+			enableEmotion,
 			enableImageLightbox,
 			commentPlaceholder,
 			visibleDomains,

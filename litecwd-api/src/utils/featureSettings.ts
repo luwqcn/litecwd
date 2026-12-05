@@ -1,6 +1,7 @@
 import { Bindings } from '../bindings';
 
 export const FEATURE_COMMENT_LIKE_KEY = 'comment_feature_comment_like';
+export const FEATURE_EMOTION_KEY = 'comment_feature_emotion';
 export const FEATURE_IMAGE_LIGHTBOX_KEY = 'comment_feature_image_lightbox';
 export const FEATURE_COMMENT_PLACEHOLDER_KEY = 'comment_feature_placeholder';
 export const FEATURE_VISIBLE_DOMAINS_KEY = 'admin_visible_domains';
@@ -21,6 +22,7 @@ export function normalizeWidgetLanguage(value: string | null | undefined): strin
 
 export type FeatureSettings = {
 	enableCommentLike: boolean;
+	enableEmotion: boolean;
 	enableImageLightbox: boolean;
 	commentPlaceholder?: string;
 	visibleDomains?: string[];
@@ -35,6 +37,7 @@ export async function loadFeatureSettings(env: Bindings): Promise<FeatureSetting
 
 	const keys = [
 		FEATURE_COMMENT_LIKE_KEY,
+		FEATURE_EMOTION_KEY,
 		FEATURE_IMAGE_LIGHTBOX_KEY,
 		FEATURE_COMMENT_PLACEHOLDER_KEY,
 		FEATURE_VISIBLE_DOMAINS_KEY,
@@ -42,7 +45,7 @@ export async function loadFeatureSettings(env: Bindings): Promise<FeatureSetting
 		FEATURE_WIDGET_LANGUAGE_KEY
 	];
 	const { results } = await env.LITECWD_DB.prepare(
-		'SELECT key, value FROM Settings WHERE key IN (?, ?, ?, ?, ?, ?)'
+		'SELECT key, value FROM Settings WHERE key IN (?, ?, ?, ?, ?, ?, ?)'
 	)
 		.bind(...keys)
 		.all<{ key: string; value: string }>();
@@ -57,6 +60,10 @@ export async function loadFeatureSettings(env: Bindings): Promise<FeatureSetting
 	// 开关缺省视为「开启」：老库没有这些 key，保持升级前后行为一致。
 	const enableCommentLikeRaw = map.get(FEATURE_COMMENT_LIKE_KEY);
 	const enableCommentLike = enableCommentLikeRaw !== '0'; // Default to true if missing or '1'
+
+	// 表情同样缺省视为开启：老库没有这个 key，升级前后都能看到表情按钮
+	const enableEmotionRaw = map.get(FEATURE_EMOTION_KEY);
+	const enableEmotion = enableEmotionRaw !== '0';
 
 	const enableImageLightboxRaw = map.get(FEATURE_IMAGE_LIGHTBOX_KEY);
 	const enableImageLightbox = enableImageLightboxRaw === '1';
@@ -78,6 +85,7 @@ export async function loadFeatureSettings(env: Bindings): Promise<FeatureSetting
 
 	return {
 		enableCommentLike,
+		enableEmotion,
 		enableImageLightbox,
 		commentPlaceholder,
 		visibleDomains,
@@ -100,6 +108,15 @@ export async function saveFeatureSettings(
 			value:
 				typeof settings.enableCommentLike === 'boolean'
 					? settings.enableCommentLike
+						? '1'
+						: '0'
+					: undefined
+		},
+		{
+			key: FEATURE_EMOTION_KEY,
+			value:
+				typeof settings.enableEmotion === 'boolean'
+					? settings.enableEmotion
 						? '1'
 						: '0'
 					: undefined

@@ -22,6 +22,7 @@ GET /admin/settings/features
 #+BEGIN_SRC json
 {
   "enableCommentLike": true,
+  "enableEmotion": true,
   "enableImageLightbox": true,
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
@@ -34,6 +35,7 @@ GET /admin/settings/features
 
 | 字段名               | 类型     | 说明                                                                 |
 | =enableCommentLike=   | boolean  | 是否启用留言点赞功能                                                 |
+| =enableEmotion=       | boolean  | 是否显示表情按钮（不传保持原值；缺省为 =true=）                       |
 | =enableImageLightbox= | boolean  | 是否启用留言图片灯箱预览功能                                         |
 | =commentPlaceholder=  | string / null | 留言输入框的占位符文本，留空则使用默认文案                        |
 | =visibleDomains=      | string[] | 允许显示留言组件的域名列表                                           |
@@ -70,6 +72,7 @@ PUT /admin/settings/features
 #+BEGIN_SRC json
 {
   "enableCommentLike": true,
+  "enableEmotion": true,
   "enableImageLightbox": true,
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
@@ -82,6 +85,7 @@ PUT /admin/settings/features
 
 | 字段名               | 类型     | 必填 | 说明                                                                 |
 | =enableCommentLike=   | boolean  | 否   | 是否启用留言点赞功能                                                 |
+| =enableEmotion=       | boolean  | 否   | 是否显示表情按钮；不传保持原值                                       |
 | =enableImageLightbox= | boolean  | 否   | 是否启用留言图片灯箱预览功能                                         |
 | =commentPlaceholder=  | string   | 否   | 留言输入框的占位符文本                                               |
 | =visibleDomains=      | string[] | 否   | 允许显示留言组件的域名列表                                           |
@@ -90,6 +94,7 @@ PUT /admin/settings/features
 
 *说明*：
 
+- =enableEmotion=：关闭后留言框与回复框不再显示表情按钮，历史评论里已有的表情字符不受影响
 - =enableImageLightbox=：启用后，留言内容中的图片可以点击放大预览
 - =commentPlaceholder=：自定义留言输入框的占位符文本，留空则使用默认文本
 - =visibleDomains=：设置后，只有列表中的域名（含其子域名）可以正常显示留言组件，否则组件提示未授权。留空或为 =null= 表示不限制

@@ -293,6 +293,8 @@
       "title": "功能開關",
       "commentLike": "開啟評論點贊功能",
       "commentLikeHint": "開啟後，評論列表中的每條評論都會顯示點贊按鈕。",
+      "emotion": "開啟表情按鈕",
+      "emotionHint": "開啟後，評論框和回覆框會顯示內建 emoji 表情面板。",
       "imageLightbox": "評論列表圖片灯箱模式",
       "imageLightboxHint": "開啟後，點擊評論中的圖片時會全屏放大預覽。",
       "placeholder": "評論框提示文案 (Placeholder)",

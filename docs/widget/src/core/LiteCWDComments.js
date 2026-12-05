@@ -155,6 +155,7 @@ export class LiteCWDComments {
 				avatarPrefix: data.avatarPrefix || '',
 				allowedDomains: Array.isArray(data.allowedDomains) ? data.allowedDomains : [],
 				enableCommentLike: typeof data.enableCommentLike === 'boolean' ? data.enableCommentLike : true,
+				enableEmotion: typeof data.enableEmotion === 'boolean' ? data.enableEmotion : true,
 				enableImageLightbox: typeof data.enableImageLightbox === 'boolean' ? data.enableImageLightbox : false,
 				requireReview: !!data.requireReview,
 				commentPlaceholder: typeof data.commentPlaceholder === 'string' ? data.commentPlaceholder : undefined,
@@ -229,6 +230,12 @@ export class LiteCWDComments {
 			this.config.requireReview = !!serverConfig.requireReview;
 			this.config.enableCommentLike = serverConfig.enableCommentLike;
 			this.config.enableImageLightbox = serverConfig.enableImageLightbox;
+
+			// 后台「功能设置」可关闭表情按钮：关掉后不给表单/回复框传表情组，
+			// CommentForm.renderEmotionPicker 会因空数组而不渲染按钮。
+			if (serverConfig.enableEmotion === false) {
+				this.emotionGroups = [];
+			}
 
 			if (this.config.enableImageLightbox === true) {
 				if (this.mountPoint && !this.imagePreview) {
