@@ -30,8 +30,7 @@ GET /api/config/comments
   "enableImageLightbox": false,
   "commentPlaceholder": "雁过留痕...",
   "widgetLanguage": "auto",
-  "adminLanguage": "zh-CN",
-  "emotionJson": "/emotion/OwO.json"
+  "adminLanguage": "zh-CN"
 }
 #+END_SRC
 
@@ -49,7 +48,6 @@ GET /api/config/comments
 | =commentPlaceholder=  | string           | 留言框占位文案，响应里没有该字段时组件用内置的「雁过留痕...」         |
 | =widgetLanguage=      | string           | 组件默认语言：=zh-CN= / =zh-TW= / =en-US= / =auto=                |
 | =adminLanguage=       | string           | 管理后台语言，只有后台会读                                        |
-| =emotionJson=         | string           | 表情包 JSON 地址，为空字符串表示不显示表情按钮                      |
 
 补充说明：
 

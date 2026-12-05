@@ -65,7 +65,6 @@ npm run build
 | =theme=        | ='light'= / ='dark'=     | 否   | ='light'=                  | 主题模式                                 |
 | =pageSize=     | =number=                | 否   | =20=                       | 每页显示留言数                           |
 | =customCssUrl= | =string=                | 否   | -                          | 追加到 Shadow DOM 底部的覆盖样式表       |
-| =emotionJson=  | =string= / =object=      | 否   | -                          | 表情包 JSON 的链接或对象，留空则不显示表情按钮 |
 
 补充说明：
 
@@ -79,7 +78,6 @@ npm run build
 
 | 配置项 | 生效顺序 |
 | =lang= | 前端 =lang= → 后端 =widgetLanguage= → 浏览器语言 |
-| =emotionJson= | 后端设置 → 前端 =emotionJson= |
 | =commentPlaceholder= | 前端 =commentPlaceholder=（非空时）→ 后端设置 → 内置默认文案「雁过留痕...」 |
 | =enableCommentLike= / =enableImageLightbox= | 只认后端设置 |
 | =avatarPrefix= / =adminEmail= / =adminBadge= / =allowedDomains= | 只认后端设置 |

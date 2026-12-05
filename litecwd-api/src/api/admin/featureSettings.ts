@@ -1,7 +1,6 @@
 import { Context } from 'hono';
 import { Bindings } from '../../bindings';
 import {
-	assertValidEmotionJsonUrl,
 	loadFeatureSettings,
 	normalizeAdminLanguage,
 	normalizeWidgetLanguage,
@@ -40,8 +39,6 @@ export const updateFeatureSettings = async (c: Context<{ Bindings: Bindings }>) 
 		// 未提供时保持原值；提供了则按三语言白名单归一化，挡住已下线的语言码
 		const adminLanguage = typeof body.adminLanguage === 'string' ? normalizeAdminLanguage(body.adminLanguage) : undefined;
 		const widgetLanguage = typeof body.widgetLanguage === 'string' ? normalizeWidgetLanguage(body.widgetLanguage) : undefined;
-		const emotionJson =
-			typeof body.emotionJson === 'string' ? assertValidEmotionJsonUrl(body.emotionJson) : undefined;
 
 		await saveFeatureSettings(c.env, {
 			enableCommentLike,
@@ -49,8 +46,7 @@ export const updateFeatureSettings = async (c: Context<{ Bindings: Bindings }>) 
 			commentPlaceholder,
 			visibleDomains,
 			adminLanguage,
-			widgetLanguage,
-			emotionJson
+			widgetLanguage
 		});
 
 		return c.json({ message: '保存成功！' });

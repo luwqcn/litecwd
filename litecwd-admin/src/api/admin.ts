@@ -128,7 +128,6 @@ export type FeatureSettingsResponse = {
   visibleDomains?: string[];
   adminLanguage?: string;
   widgetLanguage?: string;
-  emotionJson?: string;
 };
 
 export type AdminDisplaySettingsResponse = {
@@ -395,7 +394,6 @@ export function saveFeatureSettings(data: {
   visibleDomains?: string[];
   adminLanguage?: string;
   widgetLanguage?: string;
-  emotionJson?: string;
 }): Promise<{ message: string }> {
   return put<{ message: string }>('/admin/settings/features', data);
 }

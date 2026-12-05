@@ -26,8 +26,7 @@ GET /admin/settings/features
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
   "adminLanguage": "zh-CN",
-  "widgetLanguage": "auto",
-  "emotionJson": "/emotion/OwO.json"
+  "widgetLanguage": "auto"
 }
 #+END_SRC
 
@@ -40,7 +39,6 @@ GET /admin/settings/features
 | =visibleDomains=      | string[] | 允许显示留言组件的域名列表                                           |
 | =adminLanguage=       | string / null | 管理后台界面语言代码，如 =zh-CN=、=en-US=，为空则使用默认语言 |
 | =widgetLanguage=      | string / null | 留言组件默认语言代码，支持 =auto= 自动根据浏览器语言选择       |
-| =emotionJson=         | string / null | 表情包 JSON 文件地址，空字符串表示不显示表情按钮                |
 
 语言相关字段说明：
 
@@ -76,8 +74,7 @@ PUT /admin/settings/features
   "commentPlaceholder": "雁过留痕...",
   "visibleDomains": ["example.com", "blog.example.com"],
   "adminLanguage": "zh-CN",
-  "widgetLanguage": "auto",
-  "emotionJson": "/emotion/OwO.json"
+  "widgetLanguage": "auto"
 }
 #+END_SRC
 
@@ -90,7 +87,6 @@ PUT /admin/settings/features
 | =visibleDomains=      | string[] | 否   | 允许显示留言组件的域名列表                                           |
 | =adminLanguage=       | string   | 否   | 管理后台界面语言代码，留空则不修改当前配置                           |
 | =widgetLanguage=      | string   | 否   | 留言组件默认语言代码，支持 =auto= 表示自动根据浏览器语言选择        |
-| =emotionJson=         | string   | 否   | 表情包 JSON 文件地址，传空字符串表示关闭表情按钮                     |
 
 *说明*：
 
@@ -99,7 +95,6 @@ PUT /admin/settings/features
 - =visibleDomains=：设置后，只有列表中的域名（含其子域名）可以正常显示留言组件，否则组件提示未授权。留空或为 =null= 表示不限制
 - =adminLanguage=：仅影响管理后台界面，不影响留言组件语言。可选 =zh-CN= / =zh-TW= / =en-US=
 - =widgetLanguage=：作为留言组件默认语言，当前端未主动传入 =lang= 时才生效。可选 =zh-CN= / =zh-TW= / =en-US= / =auto=
-- =emotionJson=：必须是 =http(s)://= 或 =/= 开头、且以 =.json= 结尾的地址，传 JSON 文本会被拒绝（400）
 
 *成功响应*
 

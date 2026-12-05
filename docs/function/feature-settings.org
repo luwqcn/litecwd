@@ -45,55 +45,6 @@
 
 这个值只在站点没有通过 =lang= 参数指定语言时生效。优先级：前端 =lang= > 这里的设置 > 浏览器语言。
 
-** 表情 JSON
+** 表情面板
 
-填写一个 *OwO 格式的 JSON 文件地址*（不是把 JSON 内容粘进来），组件挂载后会去拉取它来渲染表情面板。留空则不显示表情按钮。
-
-地址格式要求：
-
-- 必须以 =http://=、=https://= 或 =/= 开头
-- 路径必须以 =.json= 结尾（带 =?v=1= 这类查询串也可以）
-
-两种用法：
-
-#+BEGIN_SRC text
-# 用别人托管好的表情包
-https://cwd.js.org/emotion/OwO.json
-
-# 放在自己站点根目录（同源，推荐）
-/emotion/OwO.json
-#+END_SRC
-
-#+BEGIN_WARNING
-同源路径是相对*博客页面*解析的，不是相对 API 域名。所以 =/emotion/OwO.json= 里的文件和图片要放在你的博客站点上，而不是 Worker 上。跨域使用别人的 JSON 时，对方服务器需要带 =Access-Control-Allow-Origin=。
-#+END_WARNING
-
-JSON 结构（顶层 key 就是面板上的分组名）：
-
-#+BEGIN_SRC json
-{
-  "颜文字": {
-    "type": "emoticon",
-    "container": [
-      { "icon": "OωO", "text": "惊讶" },
-      { "icon": "(๑•̀ㅁ•́ฅ)", "text": "Hi" }
-    ]
-  },
-  "小表情": {
-    "type": "image",
-    "name": "twemoji",
-    "baseUrl": "/emotion/twemoji",
-    "container": [
-      { "icon": "smile", "text": "微笑", "url": "/emotion/twemoji/smile.png" }
-    ]
-  }
-}
-#+END_SRC
-
-- =type: "emoticon"=：点击插入 =icon= 文本
-- =type: "image"=：点击插入 =<img class="tk-owo-emotion">=，后端 XSS 白名单只放行这个 class，改了就显示不出来
-- =icon= 必填，=text= 是悬停提示
-- 图片地址优先级：=item.url= → =baseUrl= + =/= + =icon= + =.png= → =/emotion/<name>/<icon>.png=
-- =name= 和 =icon= 拼路径时只保留 =[a-zA-Z0-9_-]=，中文名会被洗空，这时必须显式写 =url=
-
-仓库里的 =emotion/= 目录带了生成脚本：把图片放进 =emotion/twemoji/=、=emotion/aru/= 之类的子目录，跑 =node emotion/generate-owo.cjs= 就会扫出新的 =OwO.json=。
+表情面板是组件内置的 Unicode emoji（笑脸、手势、爱心、动物、生活五组）加颜文字组，用系统 emoji 字体渲染，*不加载任何图片，也不需要外部配置*。选中后往正文插入的是 Unicode 字符，历史评论里存过的 =<img class="tk-owo-emotion">= 仍照常显示，不受影响。

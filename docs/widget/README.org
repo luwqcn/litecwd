@@ -66,7 +66,6 @@ comments.mount();
 | =enableCommentLike= | =boolean=                                   | ❌   | =true=                     | 是否启用评论点赞                                         |
 | =enableImageLightbox= | =boolean=                                 | ❌   | =false=                    | 是否启用图片灯箱                                         |
 | =commentPlaceholder= | =string=                                   | ❌   | ='雁过留痕...'=            | 留言框占位文案                                           |
-| =emotionJson=       | =string | Record<string, unknown>=         | ❌   | -                         | 表情包 JSON 链接或对象，留空则不显示表情按钮            |
 
 * 方法
 

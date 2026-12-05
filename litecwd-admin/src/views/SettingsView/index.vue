@@ -183,19 +183,6 @@
                   </div>
                 </div>
 
-                <div class="form-item">
-                  <label class="form-label">{{ t('settings.feature.emotionJson') }}</label>
-                  <textarea
-                    v-model="emotionJson"
-                    class="form-input form-textarea-code"
-                    rows="10"
-                    :placeholder="t('settings.feature.emotionJsonHint')"
-                  ></textarea>
-                  <div class="form-hint">
-                    {{ t('settings.feature.emotionJsonHint') }}
-                  </div>
-                </div>
-
                 <div class="card-actions">
                   <button class="card-button" :disabled="savingFeature" @click="saveFeature">
                     <span v-if="savingFeature">{{ t('settings.feature.saving') }}</span>
@@ -554,7 +541,6 @@ const requireReview = ref(false);
 const enableCommentLike = ref(true);
 const enableImageLightbox = ref(false);
 const commentPlaceholder = ref('');
-const emotionJson = ref('');
 const telegramBotToken = ref('');
 const telegramChatId = ref('');
 const telegramNotifyEnabled = ref(false);
@@ -657,7 +643,6 @@ async function load() {
     enableCommentLike.value = featureRes.enableCommentLike;
     enableImageLightbox.value = featureRes.enableImageLightbox;
     commentPlaceholder.value = featureRes.commentPlaceholder || '';
-    emotionJson.value = featureRes.emotionJson || '';
     // 后端历史脏数据（已下线语言码）在这里兜底，避免下次保存把旧码写回
     adminLanguage.value = normalizeLocale(featureRes.adminLanguage);
     widgetLanguage.value = normalizeWidgetLocale(featureRes.widgetLanguage);
@@ -816,7 +801,6 @@ async function saveFeature() {
         enableImageLightbox: enableImageLightbox.value,
         commentPlaceholder: commentPlaceholder.value,
         widgetLanguage: widgetLanguage.value,
-        emotionJson: emotionJson.value,
       }),
     ]);
 
