@@ -15,7 +15,7 @@
 <header class="topbar"><button class="menu-btn" id="menu-toggle" type="button" aria-label="菜单">☰</button><a class="brand" href="/">Lite<span>CWD</span><em>文档</em></a><nav class="topnav"><a class="" href="/guide/getting-started.html">指南</a><a class="" href="/function/admin-panel.html">功能</a><a class="" href="/api/overview.html">API</a><a class="" href="/guide/changelog.html">更新记录</a></nav><div class="topbar-actions"><button class="icon-btn" id="search-open" type="button" aria-label="搜索"><span class="icon-btn-text">搜索</span><kbd>/</kbd></button><button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">◐</button><a class="icon-btn gh" href="https://github.com/luwqcn/litecwd" aria-label="GitHub">GitHub</a></div></header><div class="layout">
 <aside class="sidebar" id="sidebar"><nav class="sidebar-nav"><div class="nav-group"><div class="nav-title">快速开始</div><a class="nav-link" href="/guide/getting-started.html">项目介绍</a><a class="nav-link" href="/guide/backend-config.html">后端配置</a><a class="nav-link" href="/guide/frontend-config.html">前端配置</a><a class="nav-link" href="/guide/update-version.html">更新部署</a><a class="nav-link" href="/guide/changelog.html">更新记录</a></div><div class="nav-group"><div class="nav-title">功能</div><a class="nav-link" href="/function/admin-panel.html">后台设置</a><a class="nav-link" href="/function/email-reminder.html">邮箱提醒</a><a class="nav-link" href="/function/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/function/security-settings.html">安全设置</a><a class="nav-link" href="/function/feature-settings.html">功能开关</a><a class="nav-link" href="/function/data-statistics.html">数据看板</a><a class="nav-link" href="/function/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">配置</div><a class="nav-link" href="/config/site-isolation.html">站点隔离</a><a class="nav-link" href="/config/views-display.html">页面浏览量</a></div><div class="nav-group"><div class="nav-title">API 文档</div><a class="nav-link" href="/api/overview.html">概览</a><a class="nav-link" href="/api/public/comments.html">留言接口</a><a class="nav-link" href="/api/public/config.html">配置接口</a><a class="nav-link" href="/api/public/auth.html">身份验证</a><a class="nav-link" href="/api/public/analytics.html">访问统计</a><a class="nav-link" href="/api/admin.html">管理端概览</a><a class="nav-link" href="/api/admin/auth.html">身份认证</a><a class="nav-link" href="/api/admin/comments.html">留言管理</a><a class="nav-link" href="/api/admin/settings.html">留言设置</a><a class="nav-link" href="/api/admin/feature-settings.html">功能设置</a><a class="nav-link" href="/api/admin/email-notify.html">邮件通知</a><a class="nav-link" href="/api/admin/telegram-notify.html">Telegram 通知</a><a class="nav-link" href="/api/admin/s3-backup.html">S3 备份</a><a class="nav-link" href="/api/admin/stats.html">留言统计</a><a class="nav-link" href="/api/admin/sites.html">站点管理</a><a class="nav-link" href="/api/admin/analytics.html">访问统计</a><a class="nav-link" href="/api/admin/data-migration.html">数据管理</a></div><div class="nav-group"><div class="nav-title">其它</div><a class="nav-link active" href="/common-problems.html">常见问题</a><a class="nav-link" href="/guide/feedback.html">反馈</a></div></nav></aside><main class="doc-main">
 <article class="doc-content">
-<div class="TIP" id="orgf3b9f1f">
+<div class="TIP" id="org989f8f6">
 <p>
 十分抱歉！
 由于开发团队目前只有一个人，在更新功能后文档可能会滞后。如果遇到问题，请先查看文档是否有更新。
@@ -47,7 +47,7 @@ WHERE post_url LIKE '%example.com%';
 运行以上 SQL 语句后，留言区就会显示带有 <code>abc</code> siteId 的留言数据了。
 </p>
 
-<div class="NOTE" id="org628d9aa">
+<div class="NOTE" id="org1035e0f">
 <p>
 也可以在后台把 <code>siteId</code> 清空、保存一次，让旧留言继续按「无站点」归集显示；确认数据归属后再改回去。
 </p>
@@ -61,7 +61,7 @@ WHERE post_url LIKE '%example.com%';
 <div class="doc-meta"><a href="https://github.com/luwqcn/litecwd/blob/main/docs/common-problems.org" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></div><nav class="pager"><a class="pager-prev" href="/api/admin/data-migration.html"><span>上一篇</span>数据管理</a><a class="pager-next" href="/guide/feedback.html"><span>下一篇</span>反馈</a></nav><section class="doc-comments" id="comments" aria-label="评论">
 <h2 class="doc-comments-title">评论</h2>
 <p class="doc-comments-hint">读到这里有想法？可以直接写下来，也欢迎到 <a href="https://github.com/luwqcn/litecwd">GitHub</a> 提 issue。</p>
-<div class="doc-comments-body" id="doc-comments" data-slug="/common-problems" data-api="https://litecwd.weiqiang.org" data-site="docs" data-css="/assets/litecwd-comments.css" data-src="/assets/litecwd.js?v=3ab33089"></div>
+<div class="doc-comments-body" id="doc-comments" data-slug="/common-problems" data-api="https://litecwd.weiqiang.org" data-site="docs" data-src="/assets/litecwd.js?v=ad6178d0"></div>
 </section>
 <footer class="doc-footer"><p>LiteCWD 是 <a href="https://cwd.js.org">CWD</a> 的精简版，部署于 Cloudflare Workers 与全球边缘网络。</p><p class="muted">Copyright © 2026 · <a href="https://litecwd.luwq.cn">litecwd.luwq.cn</a></p></footer>
 </main>
