@@ -48,15 +48,15 @@
   /* 圆角 */
   --litecwd-radius: 0.6rem;
 
-  /* 字号基准：按浏览器默认 1rem = 16px 定值（组件在 Shadow DOM 内，
-     rem 锚定根元素，站点设的字号基准影响不到它）。数值取「10px 基准 × 0.625」，
-     即原设计意图：正文 19px、次要 17px、输入 16px、标题 18px、按钮 15px。 */
-  --litecwd-font-size: 1.2rem;
-  --litecwd-font-size-sm: 1.06rem;
-  --litecwd-font-size-xs: 1rem;
+  /* 字号基准：浏览器默认 1rem = 16px（组件在 Shadow DOM 内，rem 锚定根元素，
+     站点字号影响不到它）。按常规正文尺度取值：正文/输入 16px、次要 15px、
+     元信息 13px、标题 16px、按钮 15px——多数站点不注入 CSS 就能贴合正文。 */
+  --litecwd-font-size: 1rem;
+  --litecwd-font-size-sm: 0.9375rem;
+  --litecwd-font-size-xs: 0.8125rem;
   --litecwd-font-size-input: 1rem;
-  --litecwd-font-size-title: 1.125rem;
-  --litecwd-font-size-btn: 0.94rem;
+  --litecwd-font-size-title: 1rem;
+  --litecwd-font-size-btn: 0.9375rem;
 }
 
 /* ---------- 深色 ---------- */

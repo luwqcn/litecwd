@@ -333,7 +333,7 @@
      "也欢迎到 <a href=\"" docs-gh-repo "\">GitHub</a> 提 issue。</p>\n"
      (format (concat "<div class=\"doc-comments-body\" id=\"doc-comments\""
                      " data-slug=\"/%s\" data-api=\"%s\""
-                     " data-site=\"%s\" data-css=\"/assets/litecwd-comments.css\""
+                     " data-site=\"%s\""
                      " data-src=\"/assets/litecwd.js%s\"></div>\n")
              rel docs-comments-api docs-comments-site
              (if stamp (concat "?v=" stamp) ""))

@@ -1,7 +1,7 @@
 /* 文档页评论区：滚到附近才加载组件，跟随文档站的深浅色切换。
  *
- * 组件是 Shadow DOM 的，站点样式进不去；要让字号跟正文一致，靠
- * /assets/litecwd-comments.css 从 customCssUrl 注入。 */
+ * 组件默认字号就是常规正文尺度（16px），与文档站一致；配色用组件自带的
+ * 赤陶色。不用再往 Shadow DOM 注入站点 CSS，少一个请求。 */
 (function () {
   'use strict';
 
@@ -12,7 +12,6 @@
   var api = mount.getAttribute('data-api') || 'https://litecwd.weiqiang.org';
   var site = mount.getAttribute('data-site') || '';
   var src = mount.getAttribute('data-src') || '/assets/litecwd.js';
-  var css = mount.getAttribute('data-css') || '';
 
   var instance = null;
   var loading = false;
@@ -42,7 +41,6 @@
         lang: 'zh-CN',
         pageSize: 20,
         theme: theme(),
-        customCssUrl: css,
         commentPlaceholder: '对这一节有疑问？写下来。',
       });
       instance.mount();
