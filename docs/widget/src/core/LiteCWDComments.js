@@ -8,7 +8,7 @@ import { createCommentStore } from './store.js';
 import { CommentForm } from '@/components/CommentForm.js';
 import { CommentList } from '@/components/CommentList.js';
 import { ImagePreview } from '@/components/ImagePreview.js';
-import { loadEmotionGroups } from '@/utils/emotions.js';
+import { EMOJI_GROUPS } from '@/utils/emoji.js';
 import styles from '@/styles/main.css?inline';
 import { locales } from '@/locales/index.js';
 
@@ -38,7 +38,6 @@ export class LiteCWDComments {
 	 * @param {string} config.apiBaseUrl - API 基础地址
 	 * @param {'light'|'dark'} [config.theme] - 主题（可选）
 	 * @param {number} [config.pageSize] - 每页评论数（可选，默认 20）
-	 * @param {string|Object} [config.emotionJson] - 前端表情 JSON 文件链接，留空则不显示表情按钮
 	 *
 	 * 以下字段由组件自动推导或从后端读取，无需通过 config 传入：
 	 * - postSlug：window.location.origin + window.location.pathname
@@ -48,7 +47,8 @@ export class LiteCWDComments {
 	 */
 	constructor(config) {
 		this.config = { ...config };
-		this.emotionGroups = [];
+		// 表情用内置 Unicode emoji：系统字体渲染，零图片请求、零外部 JSON 依赖
+		this.emotionGroups = EMOJI_GROUPS;
 		if (config.siteId) {
 			this.config.siteId = config.siteId;
 		}
@@ -159,7 +159,6 @@ export class LiteCWDComments {
 				requireReview: !!data.requireReview,
 				commentPlaceholder: typeof data.commentPlaceholder === 'string' ? data.commentPlaceholder : undefined,
 				widgetLanguage: typeof data.widgetLanguage === 'string' ? data.widgetLanguage : undefined,
-				emotionJson: typeof data.emotionJson === 'string' ? data.emotionJson : undefined,
 			};
 		} catch (e) {
 			return {};
@@ -251,11 +250,6 @@ export class LiteCWDComments {
 					? serverConfig.commentPlaceholder
 					: DEFAULT_PLACEHOLDER);
 
-			const emotionSource =
-				typeof serverConfig.emotionJson === 'string' && serverConfig.emotionJson.trim()
-					? serverConfig.emotionJson
-					: this.config.emotionJson;
-
 			const api = createApiClient(this.config);
 			this.api = api;
 
@@ -273,20 +267,6 @@ export class LiteCWDComments {
 
 				this._render();
 				this.store.loadComments();
-			}
-
-			// 表情包不影响首屏，闲时再拉
-			if (emotionSource) {
-				whenIdle(() => {
-					loadEmotionGroups(emotionSource).then((groups) => {
-						if (!this._mounted || !groups || !groups.length) {
-							return;
-						}
-						this.emotionGroups = groups;
-						this.commentForm?.setProps({ emotionGroups: groups });
-						this.commentList?.setProps({ emotionGroups: groups });
-					});
-				});
 			}
 
 			// 埋点与 PV 不阻塞渲染，放到空闲时段

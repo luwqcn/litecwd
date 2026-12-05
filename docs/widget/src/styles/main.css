@@ -390,6 +390,13 @@
   white-space: nowrap;
 }
 
+/* Unicode emoji 由系统字体渲染，比正文略大才看得清；
+   带 grid 前缀以提高特异性，避免站点对 .litecwd-emotion-text 的覆盖把它压小 */
+.litecwd-emotion-grid-emoji .litecwd-emotion-emoji {
+  font-size: calc(var(--litecwd-font-size, 1rem) * 1.35);
+  line-height: 1.2;
+}
+
 @media (max-width: 640px) {
   .litecwd-emotion-popover {
     position: fixed;

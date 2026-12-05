@@ -207,7 +207,13 @@ export class EmotionPicker extends Component {
 								loading: 'lazy',
 							},
 						})
-					: this.createTextElement('span', item.icon, 'litecwd-emotion-text'),
+					: this.createTextElement(
+							'span',
+							item.icon,
+							item.type === 'emoji'
+								? 'litecwd-emotion-text litecwd-emotion-emoji'
+								: 'litecwd-emotion-text',
+						),
 			],
 		});
 	}
