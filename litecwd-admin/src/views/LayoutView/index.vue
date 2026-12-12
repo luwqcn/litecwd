@@ -205,7 +205,7 @@ import packageJson from '../../../package.json';
 const API_BASE_URL_KEY = 'litecwd_admin_api_base_url';
 const SITE_TITLE_KEY = 'litecwd_admin_site_title';
 // 后台「使用文档」指向 LiteCWD 自己的文档站，不再跳回上游 CWD
-const DOCS_URL = 'https://litecwd.luwq.cn';
+const DOCS_URL = 'https://docs.litecwd.luwq.cn';
 
 const router = useRouter();
 const route = useRoute();

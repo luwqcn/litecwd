@@ -27,7 +27,7 @@
 
 (defconst docs-src-dir (expand-file-name "docs/" docs-repo-root))
 (defconst docs-out-dir (expand-file-name "docs/dist/" docs-repo-root))
-(defconst docs-site-url "https://litecwd.luwq.cn")
+(defconst docs-site-url "https://docs.litecwd.luwq.cn")
 (defconst docs-gh-edit "https://github.com/luwqcn/litecwd/blob/main/docs/")
 (defconst docs-gh-repo "https://github.com/luwqcn/litecwd")
 
@@ -406,7 +406,7 @@ WITH-COMMENTS 为真才加载评论区引导脚本 —— 首页与 404 没有�
      (docs--comments-html rel)
      "<footer class=\"doc-footer\">"
      "<p>LiteCWD 是基于 <a href=\"https://cwd.js.org\">CWD</a> 的精简修改版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
-     "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">litecwd.luwq.cn</a></p>"
+     "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">docs.litecwd.luwq.cn</a></p>"
      "</footer>\n"
      "</main>\n</div>\n"
      (docs--search-modal)
@@ -433,7 +433,7 @@ WITH-COMMENTS 为真才加载评论区引导脚本 —— 首页与 404 没有�
      "<main class=\"home-main\">\n" body "\n</main>\n"
      "<footer class=\"home-footer\">"
      "<p>LiteCWD 是基于 <a href=\"https://cwd.js.org\">CWD</a> 的精简修改版，部署于 Cloudflare Workers 与全球边缘网络。</p>"
-     "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">litecwd.luwq.cn</a> · "
+     "<p class=\"muted\">Copyright © 2026 · <a href=\"" docs-site-url "\">docs.litecwd.luwq.cn</a> · "
      "<a href=\"" docs-gh-repo "\">GitHub</a></p>"
      "</footer>\n"
      (docs--search-modal)

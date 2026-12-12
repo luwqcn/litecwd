@@ -6,24 +6,25 @@
 
 * LiteCWD
 
-LiteCWD 是 [[https://github.com/anghunk/cwd][CWD（Cloudflare Workers Discuss）]] 的*轻量精简版*。
+LiteCWD 是基于 [[https://github.com/anghunk/cwd][CWD（Cloudflare Workers Discuss）]] 的 *轻量精简修改版* 。
 
 基于 Cloudflare Workers + D1 数据库，跑在全球边缘网络上，无需自建服务器。数据存 D1，通过 Worker 与数据库交互。
 
 * 与 CWD 的区别
 
-CWD 功能完整但体积较大、加载偏慢。LiteCWD 面向「自用、要快」的场景，用 AI 工具做了如下精简：
+CWD 功能完整但体积较大、加载偏慢。LiteCWD 面向「自用、要快」的场景，用 AI 工具做了如下精简修改：
 
-| 项目                | CWD      | LiteCWD                        |
-|---------------------+----------+--------------------------------|
-| 人机验证（Turnstile）| ✅       | ❌ 已移除                      |
-| 文章点赞            | ✅       | ❌ 已移除                      |
-| 评论点赞            | ✅       | ✅ 保留                        |
-| 表情选择器          | ✅       | ✅ 保留                        |
-| 界面语言            | 15 种    | 3 种（英 / 简中 / 繁中）       |
-| Markdown 前端预览   | ✅       | ❌ 已移除（后端服务端渲染）    |
-| 样式                | 默认     | 重新设计，暖调纸墨风           |
-| 组件体积（UMD）     | ~183 KB  | ~86 KB（gzip ~21 KB）          |
+| 项目                 | CWD     | LiteCWD                 |
+|---------------------+---------+-------------------------|
+| 人机验证（Turnstile） | ✅      | ❌ 已移除                |
+| 文章点赞             | ✅      | ❌ 已移除                |
+| 评论点赞             | ✅      | ✅ 保留                  |
+| 表情选择器            | ✅      | ✅ 修改为 unicode emoji  |
+| 界面语言             | 15 种   | 3 种（英 / 简中 / 繁中）   |
+| Markdown 前端预览    | ✅      | ❌ 已移除（后端服务端渲染） |
+| 样式                 | 默认     | 重新设计，暖调纸墨风       |
+| 组件体积（UMD）       | ~183 KB | ~86 KB（gzip ~21 KB）    |
+| 自动备份             | ❌      | ✅ 新增                  |
 
 * 项目结构
 
@@ -34,13 +35,12 @@ litecwd/
 ├── docs/            # 文档（Org 源 + ox-publish 静态站）
 │   ├── widget/      # 评论组件（前端，Vite library mode 打包）
 │   └── scripts/     # 文档站构建脚本
-├── emotion/         # 表情包资源
 └── LICENSE
 #+END_SRC
 
 - =litecwd-api/= —— 后端服务，路由入口 =src/index.ts=，公开/管理员接口在 =src/api/**=，D1 表结构 =schemas/comment.sql=。
 - =litecwd-admin/= —— 管理后台（纯静态 SPA），页面 =src/views/**=，多语言 =src/locales/*.json=。
-- =docs/= —— 文档站。源文件是 =docs/**/*.org=，用 Emacs 的 =ox-publish= 导出到 =docs/dist/=，发布在 [[https://litecwd.luwq.cn][litecwd.luwq.cn]]。
+- =docs/= —— 文档站。源文件是 =docs/**/*.org=，用 Emacs 的 =ox-publish= 导出到 =docs/dist/=，发布在 [[https://docs.litecwd.luwq.cn][docs.litecwd.luwq.cn]]。
 - =docs/widget/= —— 可发布的评论组件包，核心逻辑 =src/core/**=，组件 =src/components/**=，样式 =src/styles/**=，语言包 =src/locales/**=。
 
 * 快速开始
@@ -87,7 +87,7 @@ npm run deploy   # 构建后 wrangler pages deploy 到 litecwd-admin
 
 * 文档
 
-- 在线文档：[[https://litecwd.luwq.cn][litecwd.luwq.cn]]
+- 在线文档：[[https://docs.litecwd.luwq.cn][docs.litecwd.luwq.cn]]
 - 组件使用与配置：[[./docs/widget/README.org][组件使用与配置]]
 - 后端接口：=litecwd-api/src/index.ts= 中的路由，或后台接口封装 =litecwd-api/src/api/**=
 
