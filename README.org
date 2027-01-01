@@ -40,7 +40,7 @@ litecwd/
 
 - =litecwd-api/= —— 后端服务，路由入口 =src/index.ts=，公开/管理员接口在 =src/api/**=，D1 表结构 =schemas/comment.sql=。
 - =litecwd-admin/= —— 管理后台（纯静态 SPA），页面 =src/views/**=，多语言 =src/locales/*.json=。
-- =docs/= —— 文档站。源文件是 =docs/**/*.org=，用 Emacs 的 =ox-publish= 导出到 =docs/dist/=，发布在 [[https://docs.litecwd.luwq.cn][docs.litecwd.luwq.cn]]。
+- =docs/= —— 文档站。源文件是 =docs/**/*.org=，用 Emacs 的 =ox-publish= 导出到 =docs/dist/=，发布在 [[https://docs.litecwd.osla.cn][docs.litecwd.osla.cn]]。
 - =docs/widget/= —— 可发布的评论组件包，核心逻辑 =src/core/**=，组件 =src/components/**=，样式 =src/styles/**=，语言包 =src/locales/**=。
 
 * 快速开始
@@ -87,7 +87,7 @@ npm run deploy   # 构建后 wrangler pages deploy 到 litecwd-admin
 
 * 文档
 
-- 在线文档：[[https://docs.litecwd.luwq.cn][docs.litecwd.luwq.cn]]
+- 在线文档：[[https://docs.litecwd.osla.cn][docs.litecwd.osla.cn]]
 - 组件使用与配置：[[./docs/widget/README.org][组件使用与配置]]
 - 后端接口：=litecwd-api/src/index.ts= 中的路由，或后台接口封装 =litecwd-api/src/api/**=
 
